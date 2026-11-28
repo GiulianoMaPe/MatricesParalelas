@@ -99,3 +99,7 @@ grupos completos cada uno, con la misma candidata limpia
 provisional para el 18/11/2026, 09:00–12:00 (Lima). Véase [acta S7](sprint-07.md).
 
 El [acta S8](sprint-08.md) registra la campaña oficial integrada: 198 corridas válidas, 33 grupos, auditoría y congelación de los datos crudos. El resumen se calcula con las referencias de la misma campaña.
+
+El [acta S9](sprint-09.md) registra la integración de análisis, gráficos y
+guion, junto con 64 h consolidadas. El borrador del informe está integrado
+y la revisión final queda pendiente.
