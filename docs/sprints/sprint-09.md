@@ -1,6 +1,6 @@
 # Sprint 9 Analizar y redactar los resultados
 
-Estado: cierre de integración completado. Queda pendiente la aceptación final del informe.
+Estado: cerrado. Informe técnico revisado y aceptado.
 
 Semana 9 · 64 horas de equipo · 8 horas por integrante
 
@@ -32,10 +32,10 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 
 ## Registro de cierre del 28 de noviembre de 2026
 
-Se integraron las entregas de análisis, gráficos, guion y el borrador del
-informe. El responsable del proyecto hará la revisión final del informe en
-la [tarea #73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73).
-El PR #71 incorpora los archivos de Andrés tal como fueron entregados.
+Se integraron las entregas de análisis, gráficos, guion y el borrador de
+Andrés del PR #71. El informe revisado para la entrega se conserva en el
+Google Docs del equipo. La [tarea #73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73)
+registra la aceptación final del informe.
 
 ### Entregables y revisión técnica
 
@@ -47,7 +47,7 @@ El PR #71 incorpora los archivos de Andrés tal como fueron entregados.
 | I4 · Eva | [#66](https://github.com/GiulianoMaPe/MatricesParalelas/pull/66) | [Go paralelo](../analisis_go_paralelo.md). La regeneración de los dos lotes reprodujo 24 filas. Pasaron las pruebas Go, incluida la equivalencia del diagnóstico por valor. |
 | I5 · Fernando | [#69](https://github.com/GiulianoMaPe/MatricesParalelas/pull/69) | [Figuras reproducibles](../../resultados/graficos/s08_oficial_integrada_03/README.md). Los cuatro PNG publicados coincidieron por SHA-256 con dos regeneraciones. |
 | I6 · Gerardo | [#68](https://github.com/GiulianoMaPe/MatricesParalelas/pull/68) | [Comparación C/Go](../comparacion.md). Se comprobaron las 18 parejas paralelas de igual presupuesto. El control de otra PC queda documentado como preparación, sin mediciones publicadas. |
-| I7 · Andrés | [#71](https://github.com/GiulianoMaPe/MatricesParalelas/pull/71) · [#73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73) | Borrador integrado en [Word](../informe_final.docx) y [Markdown](../informe_final.md). Revisión final, incorporación de figuras y aceptación del informe pendientes. |
+| I7 · Andrés | [#71](https://github.com/GiulianoMaPe/MatricesParalelas/pull/71) · [#73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73) | Informe técnico revisado en el Google Docs del equipo, con siete tablas y cuatro figuras. Se conserva la entrega inicial en [Word](../informe_final.docx) y [Markdown](../informe_final.md). |
 | I8 · Roberto | [#72](https://github.com/GiulianoMaPe/MatricesParalelas/issues/72) | [Guion y trazabilidad](../guion_exposicion.md) preparados durante el cierre. El guion reparte la exposición entre ocho personas y enlaza las fuentes de cada afirmación. |
 
 Codex realizó la revisión técnica de integración solicitada por el responsable.
@@ -91,8 +91,14 @@ estimadas para consolidar la asignación del sprint.
 - En Windows pasaron `go test ./...` y `go vet ./...` para ambos módulos Go.
   Pasaron las pruebas de resumen (43), dispersión (17) y extractores S8 de
   C paralelo (13) y Go paralelo (21).
-- Los gráficos y los análisis cumplen el criterio de trazabilidad. El borrador
-  del informe queda disponible y su aceptación final se sigue en el issue #73.
+- Se revisó el informe en A4 con márgenes de 2,54 cm y portada institucional
+  basada en la del grupo. El documento incorpora
+  las cuatro figuras oficiales con pies y fuentes. Conserva cinco tablas y
+  añade dos anexos que reúnen los 33 grupos de C y Go. Se cotejaron las
+  cifras con el CSV y se comprobó la presentación en la exportación PDF.
+- La discusión distingue los resultados de la campaña de las hipótesis
+  sobre caché, comunicación y compilación. Las referencias IEEE y las
+  instrucciones de reproducción enlazan a sus fuentes.
 
 ### Correcciones de integración
 

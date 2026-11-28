@@ -1,5 +1,8 @@
 # Informe Técnico Final: Evaluación Experimental y Comparativa de Rendimiento en Multiplicación de Matrices Densas Cuadradas: Híbrido C (MPI + OpenMP) vs. Concurrente Go (Goroutines + Canales)
 
+> Borrador de integración del PR #71. La versión revisada para la entrega se
+> conserva en el Google Docs del equipo. Consultar el [acta del Sprint 9](sprints/sprint-09.md).
+
 **Curso:** Computación Paralela y Distribuida  
 **Semestre:** 2026-II · Sprint 9  
 **Fecha:** 26 de Noviembre de 2026  
