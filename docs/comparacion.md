@@ -1,7 +1,7 @@
 # Discusión comparativa C/Go y limitaciones — Sprint 9
 
 **Autor:** Integrante 6 — Gerardo (redacción asistida por Claude, 26/11/2026).
-**Estado:** entregable de I6 en S9, pendiente de la revisión de I5 (Fernando).
+**Estado:** entregable de I6, con revisión técnica de cierre registrada en el [acta del Sprint 9](sprints/sprint-09.md).
 **Fuente única de las conclusiones:** campaña oficial
 [`s08_oficial_integrada_03`](../resultados/raw/s08_oficial_integrada_03/mediciones.csv)
 (`data_sha256` `AFBBBD38…0FBD58`, estado `VERIFIED`) y su
@@ -9,8 +9,7 @@
 
 Este documento compara C y Go en tiempos absolutos medidos en las mismas
 condiciones y separa explícitamente las fuentes medidas en otras PCs o con otras
-configuraciones. No introduce mediciones nuevas en la comparación oficial: el
-control de I6 (sección 6) se usa solo como comprobación de consistencia.
+configuraciones. No introduce mediciones nuevas en la comparación oficial: la preparación del control de I6 se documenta en la sección 6.
 
 ## 1. Condiciones equivalentes de la comparación
 
@@ -93,7 +92,7 @@ Go/C es el cociente de las medianas absolutas de `total_s`.
    no implica un tiempo menor.
 3. **Coste de la versión paralela con un solo recurso.** C P1/T1 tarda 2,47×,
    2,22× y 1,33× lo que C secuencial. Go W=1 tarda 1,48×, 1,49× y 1,41× lo que
-   Go secuencial. En C, ese coste no procede de la comunicación: con
+   Go secuencial. En C, las fases fuera del núcleo explican una parte pequeña del tiempo: con
    P1/T1, `kernel_s` ya supone entre el 98 % y el 99,7 % de `total_s` (57,9 de
    58,8 ms en N=512). Apunta a una diferencia en el código del kernel OpenMP
    local frente al secuencial. En S6, la variante `static1` del kernel local mejoró
@@ -105,9 +104,9 @@ Go/C es el cociente de las medianas absolutas de `total_s`.
    (solo procesos MPI), con la mayor diferencia en N=1024 (142,7 ms frente a
    202,2 ms). Con esta implementación, los hilos de memoria compartida son
    más eficaces que los procesos MPI dentro de una misma PC.
-5. **Tamaño:** la ventaja absoluta de C se reduce al crecer N, tanto en
-   secuencial como en paralelo, por la caída de GFLOPS de C descrita en la
-   sección 2.
+5. **Tamaño:** la ventaja absoluta de C es menor en N=2048 que en N=512 en el
+   secuencial y en las seis parejas paralelas. Los cocientes paralelos pueden
+   subir entre tamaños intermedios.
 
 ## 4. Amenazas a la validez
 
@@ -121,8 +120,8 @@ Go/C es el cociente de las medianas absolutas de `total_s`.
   presentarse como un límite intrínseco de Go o de C.
 - **Contenido distinto de `total_s` paralelo** (sección 1). Comparar C y Go
   paralelos compara modelos de coordinación completos, no el mismo trabajo.
-- **Tiempos cortos.** S6 fijó en 100 ms el umbral para usar un grupo Go en
-  comparaciones, por la resolución local de su reloj. Quedan por debajo Go
+- **Tiempos cortos.** S6 usó 100 ms como referencia para interpretar
+  mediciones cortas de Go debido a la resolución observada del reloj. Quedan por debajo Go
   secuencial con N=512 (90,5 ms) y Go paralelo con W=2 y W=4 en N=512 (67,7 y
   34,8 ms). Esos grupos se muestran, pero no sostienen conclusiones por sí solos.
   Todos los grupos de C con N=512 duran menos de 60 ms; su reloj tiene más
@@ -179,12 +178,27 @@ se conservan en carpetas separadas y **no se mezclan** con ella ni entre sí.
 | S6 `s06_windows_20261112` | PC de integración S6 | `72417b9` | Candidatas de optimización | Antes/después de S6 |
 | S6 Linux y diagnóstico | Fedora | Base S6 | Diagnóstico portable | Antecedente; no son mediciones Windows |
 | Control I1 `s08_i01_c_secuencial_control` | `YESSLY-TB14G9`, Ryzen 7 250 | `5a54ede` | C secuencial | Control funcional en otro hardware |
-| Control I6 `s08_i06_go_control` | `DESKTOP-LEOFOU4`, Core i3-12100F | Fuentes Go idénticas a `97ccc98` | Go secuencial y paralelo | Consistencia cualitativa (sección 6) |
+| Control I6 `s08_i06_go_control` (plan) | `DESKTOP-LEOFOU4`, Core i3-12100F | `97ccc98` como candidata de referencia | Go secuencial y paralelo | Sin observaciones publicadas (sección 6) |
 | Datos de I4 (S6) y de I7 (S5) | Ryzen 7 3700X y Ryzen 7 8845HS | Varios | Exploración | Antecedentes históricos |
 
 ## 6. Control independiente de I6 (otra PC)
 
-<!-- CONTROL_I6 -->
+El PR de I6 aportó un [script de control](../scripts/control%20go%20i06.ps1).
+Los archivos de la entrega contenían el mismo script en dos rutas. Se
+conservó la copia ejecutable en `scripts/`. La entrega carecía de un CSV
+de observaciones y de un manifiesto de ejecución de la PC de I6.
+
+Para generar un control independiente, compilar ambos binarios Go en
+`build/Release/` de sus módulos y ejecutar desde la raíz:
+
+```powershell
+& './scripts/control go i06.ps1' -CampaignId s08_i06_go_control
+```
+
+El script registra las muestras, estado, entorno, hashes de binarios y logs
+en `resultados/control/s08_i06_go_control/`. Para comparar con S8 se debe
+verificar la procedencia de los binarios y analizar ese lote por separado.
+La comparación oficial de este documento se sustenta en la campaña integrada.
 
 ## 7. Conclusiones verificables
 
@@ -192,7 +206,7 @@ se conservan en carpetas separadas y **no se mezclan** con ella ni entre sí.
 | --- | --- | --- |
 | C1 | C es más rápido que Go en tiempo absoluto en los 3 tamaños secuenciales y en las 18 parejas paralelas con el mismo presupuesto (Go/C de 1,11 a 3,80). | Secciones 2 y 3; campaña oficial, `PCG1UL14N0`, semilla 42. |
 | C2 | La ventaja de C se reduce con N (Go/C secuencial: 3,80 → 3,58 → 1,65) porque C cae de 11,3 a 4,5 GFLOPS mientras Go se mantiene en 2,7–3,0. | Sección 2; la causa (caché) no está medida. |
-| C3 | Go escala con más eficiencia relativa (E de 0,60 a 0,71 en W=1–4) que C (0,25 a 0,75), pero sobre una referencia más lenta. | Sección 3; speedup respecto al mismo lenguaje (protocolo §7.1). |
+| C3 | En 16 de las 18 parejas, Go tiene mayor eficiencia relativa frente a la referencia de su propio lenguaje. C y Go tienen referencias de distinto rendimiento. | Sección 3; speedup respecto al mismo lenguaje (protocolo §7.1). |
 | C4 | En C, con P×T=4, P1/T4 es la mejor configuración y P4/T1 la peor en los tres N. | Sección 3; diferencias mayores que el IQR solo en N=1024 y N=2048. |
-| C5 | La versión paralela con un solo recurso cuesta más que la secuencial (C: 1,33–2,47×; Go: 1,41–1,49×). En C, el coste no procede de la comunicación. | Sección 3, punto 3; `kernel_s`/`total_s` de P1/T1 entre 0,98 y 0,997. |
+| C5 | La versión paralela con un solo recurso cuesta más que la secuencial (C: 1,33–2,47×; Go: 1,41–1,49×). En C, la mayor parte del tiempo se registra dentro de la región OpenMP. | Sección 3, punto 3; `kernel_s`/`total_s` de P1/T1 entre 0,98 y 0,997. |
 | C6 | Las diferencias absolutas dependen de la generación de código y no solo del lenguaje. | Sección 4.1; candidatas S6 `row_slices` y `static1` no promovidas. |

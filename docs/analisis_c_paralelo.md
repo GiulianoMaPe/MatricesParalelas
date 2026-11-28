@@ -1,21 +1,75 @@
 # Rendimiento de C paralelo (integrante 2 · Sebastián Malca)
 
-## Alcance y procedencia
+## Campaña oficial integrada del Sprint 8
+
+El híbrido con P=1/T=4 obtuvo el menor tiempo total mediano de C paralelo en
+los tres tamaños medidos. El mayor speedup frente a C secuencial fue 2,104×
+en N=2048. Con P=1/T=1, el híbrido tardó más que la referencia en los tres N.
+
+La fuente oficial es la campaña S8 en PCG1UL14N0 (Ryzen 5 3600, seis núcleos
+físicos, Windows 11, MSVC Release y MS-MPI). Se usaron el commit congelado
+`97ccc981e9068d8ec0753cd8a4b7572a6bece34d` y la semilla 42. Las medianas e IQR
+usan cinco corridas válidas después del calentamiento. `S` divide la mediana
+secuencial de `total_s` por la mediana híbrida del mismo N y campaña.
+`E = S/(P×T)`. [CSV crudo](../resultados/raw/s08_oficial_integrada_03/mediciones.csv) ·
+[Resumen verificable](../resultados/resumen/s08_oficial_integrada_03/resumen_estadistico.csv) ·
+[Entorno](../resultados/raw/s08_oficial_integrada_03/entorno.json).
+
+| N | P × T | Total mediano (IQR), ms | Núcleo mediano (IQR), ms | S | E |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 1 × 1 | 58,819 (0,086) | 57,867 (0,126) | 0,404 | 0,404 |
+| 512 | 1 × 2 | 30,147 (0,194) | 29,230 (0,175) | 0,789 | 0,394 |
+| 512 | 1 × 4 | 16,608 (2,012) | 15,556 (2,027) | 1,432 | 0,358 |
+| 512 | 2 × 1 | 30,477 (0,178) | 29,075 (0,066) | 0,780 | 0,390 |
+| 512 | 2 × 2 | 16,879 (0,445) | 15,275 (0,547) | 1,409 | 0,352 |
+| 512 | 4 × 1 | 17,173 (0,456) | 15,473 (0,797) | 1,385 | 0,346 |
+| 1024 | 1 × 1 | 450,073 (8,678) | 446,648 (8,594) | 0,451 | 0,451 |
+| 1024 | 1 × 2 | 276,510 (15,595) | 273,214 (15,686) | 0,734 | 0,367 |
+| 1024 | 1 × 4 | 142,718 (21,965) | 139,293 (21,939) | 1,422 | 0,355 |
+| 1024 | 2 × 1 | 306,335 (19,103) | 300,950 (19,904) | 0,662 | 0,331 |
+| 1024 | 2 × 2 | 162,847 (8,107) | 157,901 (8,006) | 1,246 | 0,312 |
+| 1024 | 4 × 1 | 202,205 (19,742) | 195,153 (20,963) | 1,004 | 0,251 |
+| 2048 | 1 × 1 | 5077,604 (71,544) | 5063,523 (69,983) | 0,752 | 0,752 |
+| 2048 | 1 × 2 | 2528,858 (97,262) | 2515,322 (96,710) | 1,509 | 0,755 |
+| 2048 | 1 × 4 | 1813,955 (18,899) | 1799,022 (19,424) | 2,104 | 0,526 |
+| 2048 | 2 × 1 | 2871,511 (77,740) | 2850,907 (74,680) | 1,329 | 0,665 |
+| 2048 | 2 × 2 | 2058,840 (48,122) | 2037,532 (46,866) | 1,854 | 0,463 |
+| 2048 | 4 × 1 | 2248,153 (78,520) | 2221,400 (78,054) | 1,698 | 0,424 |
+
+Con P×T=4, las medianas de P1/T4 frente a P4/T1 fueron 16,608 frente a
+17,173 ms (N=512), 142,718 frente a 202,205 ms (N=1024) y 1813,955 frente a
+2248,153 ms (N=2048). En N=512, la diferencia de 0,564 ms queda por debajo
+del IQR de P1/T4. La auditoría conserva la dispersión de P1/T4 en N=512
+(12,12 % de IQR/mediana) y N=1024 (15,39 %). En N=1024 el speedup de P4/T1
+es 1,004 y su IQR total es 19,742 ms. La mejora mediana de 0,729 ms frente
+al secuencial es pequeña respecto a la variación observada.
+[Auditoría de dispersión](../resultados/resumen/s08_oficial_integrada_03/auditoria_dispersion.md).
+
+El recorrido por filas y `MPI_Bcast`, `MPI_Scatterv` y `MPI_Gatherv` explican
+qué trabajo incluye el tiempo total. Con P1/T1, las medianas del núcleo
+equivalen al 98,4–99,7 % de las medianas totales. El núcleo cronometrado
+incluye la región OpenMP. El resultado limita cuánto tiempo puede atribuirse
+a fases fuera del núcleo. Las colectivas se cronometraron en conjunto con
+el resto de la ejecución. La campaña carece de contadores para cuantificar
+efectos de caché, ancho de banda o temperatura de CPU.
+[Protocolo de medición, sección 3](protocolo_medicion.md) ·
+[Gráficos](../resultados/graficos/s08_oficial_integrada_03/README.md).
+
+## Antecedentes de los pilotos del Sprint 7
+
+### Alcance y procedencia
 
 Este análisis estudia el híbrido C con MPI y OpenMP respecto de la referencia C
 secuencial. Se usan como evidencia las campañas piloto completas y verificadas
 `s07_windows_20261117_piloto_05` y
 `s07_windows_20261117_reproduccion_06`. Cada una conserva 198 observaciones y
-33 grupos; incluye N=256, 512 y 1024, semilla 42, seis versiones y cinco
+33 grupos; incluye N=256, 512 y 1024, semilla 42, cuatro versiones y cinco
 repeticiones medidas por configuración. La candidata registrada es el commit
 `97ccc981e9068d8ec0753cd8a4b7572a6bece34d`.
 
 Los CSV, resúmenes y verificaciones originales están en [piloto 05](../resultados/piloto/s07_windows_20261117_piloto_05/)
 y [reproducción 06](../resultados/piloto/s07_windows_20261117_reproduccion_06/).
-Los dos intentos se analizan por separado; sus filas no se agrupan como si
-fueran una sola muestra. No se encontró una campaña oficial S8 en
-`resultados/raw`, así que los resultados y conclusiones de este apartado son
-evidencia piloto, no resultados oficiales finales.
+Los dos pilotos se analizan por separado del lote oficial y entre sí.
 
 La PC registrada es un Ryzen 5 3600 con 6 núcleos físicos y 12 lógicos,
 Windows 11, MSVC/MS-MPI y configuración Release. La campaña comparó P=1, 2 y 4
@@ -26,7 +80,7 @@ semilla, PC, commit y compilación; eficiencia es `speedup/(P×T)`. Se excluye e
 calentamiento y se usan cinco repeticiones. Por ello eficiencia expresa mejora
 por trabajador nominal, no porcentaje de utilización de CPU.
 
-## Speedup y eficiencia observados
+### Speedup y eficiencia observados
 
 La tabla muestra el speedup de cada piloto y, entre paréntesis, su eficiencia.
 Los valores se recalcularon como cociente de las medianas de `total_s` dentro de
@@ -55,9 +109,7 @@ N=1024; no se promediaron para ocultar variabilidad.
 | 1024 | 4×1 | 1.123 (0.281) | 0.901 (0.225) |
 
 Con P=1, T=1, el híbrido es más lento que C secuencial en las tres dimensiones
-(S entre 0.375 y 0.494). Esto es coherente con pagar inicialización y
-coordinación MPI aunque solo exista un rango, además del reparto y la
-recolección de datos. El programa está diseñado para la ejecución híbrida; esta
+(S entre 0.375 y 0.494). La región de cálculo OpenMP y las colectivas dentro de la ventana medida pueden contribuir a la diferencia. El programa está diseñado para la ejecución híbrida; esta
 configuración no es una segunda implementación secuencial optimizada.
 
 Al aumentar T con P=1, el speedup mejora de forma consistente. T=4 supera la
@@ -83,7 +135,7 @@ absoluto en varios casos, pero el beneficio es sublineal. La eficiencia no
 permite identificar por sí sola qué fracción se debe a comunicación, carga
 desbalanceada o límites de memoria.
 
-## Comunicación, localidad y saturación
+### Comunicación, localidad y saturación
 
 El código distribuye bloques contiguos de filas de A con `MPI_Scatterv`, replica
 B en todos los rangos con `MPI_Bcast` y reúne bloques de C mediante
@@ -125,19 +177,3 @@ por fase ni medición térmica de CPU; por tanto, la saturación de cómputo, ca
 memoria queda como explicación plausible que requiere instrumentación adicional,
 no como hecho medido. Además, `kernel_s` usa el rango más lento y `total_s` el
 tiempo global hasta Gatherv: son métricas con alcances distintos.
-
-## Dictamen y trabajo pendiente para cierre
-
-La evidencia piloto muestra que el híbrido tiene una penalización apreciable
-con P=1/T=1, que OpenMP ofrece mejoras útiles para N medianas y grandes y que
-incrementar P no garantiza acelerar más. En N=512 los resultados son estables
-entre intentos; en N=1024 la magnitud del speedup cambia materialmente, por lo
-que el cierre debe apoyarse en la campaña oficial y conservar las dispersiones.
-Las ganancias observadas son sublineales respecto de P×T.
-
-Para completar el análisis final de Sprint 9 con la campaña oficial, actualizar
-las tablas usando sus CSV y resúmenes, comparar intentos oficiales válidos sin
-mezclarlos, añadir gráficos reproducibles con dispersión y reemplazar las
-inferencias sobre saturación solo si existen mediciones que las sostengan. No
-se inventan horas reales, revisión cruzada ni coordinación: esos datos deben
-incorporarse al registro de cierre del sprint por el equipo.

@@ -1,6 +1,6 @@
 # Sprint 9 Analizar y redactar los resultados
 
-Estado: pendiente de ejecución y revisión por el equipo. Plan de desarrollo de la [guía vigente](../guia-extraida.txt); no es evidencia de tareas realizadas.
+Estado: cierre de integración completado. Queda pendiente la aceptación final del informe.
 
 Semana 9 · 64 horas de equipo · 8 horas por integrante
 
@@ -30,19 +30,87 @@ Integrante 8  Preparar demostración y guion repartido entre ocho personas (3 h)
 
 Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en total. La evidencia y observaciones se registran en docs/sprints/sprint-09.md.
 
-## Registro de cierre
+## Registro de cierre del 28 de noviembre de 2026
 
-- Participantes y horas reales:
-  - I1 (Yessly): 3 h — análisis de tiempos, escalabilidad, implementación y límites de c_secuencial en docs/analisis_c_secuencial.md a partir de s08_oficial_integrada_03. Resto de integrantes pendiente.
-- Issues y pull requests: pendiente.
-- Pruebas y evidencias:
-  - Verificación de 18 filas oficiales de `c_secuencial` (1 calentamiento + 5 repeticiones en N=512, 1024, 2048) en `resultados/raw/s08_oficial_integrada_03/mediciones.csv` con estado `OK`.
-  - Validación del resumen estadístico (`resumen_estadistico.csv`) y de la auditoría de dispersión (`auditoria_dispersion.md`), confirmando dispersión EXCELENTE en N=512 (0,46 %), ALTA (Alerta) en N=1024 (10,11 %, conservada conforme a protocolo §6.3) y ESTABLE en N=2048 (2,61 %).
-  - Comprobación en código congelado (`97ccc981...`) del orden de bucles `i,k,j`, compilación MSVC Release (`/std:c11 /O2 /MD /fp:precise /W4 /WX /MACHINE:X64`) sin OpenMP ni MPI, buffers contiguos row-major en `double`, cronometraje con `QueryPerformanceCounter` y validación de capacidad preventiva para 4 buffers con techo `MATRIX_MAX_N = 4096`.
-- Bloqueos y decisiones:
-  - Se declaró `s08_oficial_integrada_03` como la única fuente oficial de cómputo para el informe, preservando el lote previo `resultados/raw/c_secuencial.csv` de 2026-11-19 como corrida independiente sin mezclar datos.
-  - Se separaron estrictamente los hechos medidos (tiempos, escalabilidad de 8,53× y 18,81×, caída de 11,42 a 4,51 GFLOP/s) de las hipótesis explicativas (saturación de caché L3/ancho de banda DRAM y desplanificación en N=1024), haciendo constar explícitamente que la campaña careció de contadores de hardware (cache misses).
-- Revision y criterio de aceptacion: pendiente.
+Se integraron las entregas de análisis, gráficos, guion y el borrador del
+informe. El responsable del proyecto hará la revisión final del informe en
+la [tarea #73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73).
+El PR #71 incorpora los archivos de Andrés tal como fueron entregados.
+
+### Entregables y revisión técnica
+
+| Integrante | PR o tarea | Entregable y resultado |
+| --- | --- | --- |
+| I1 · Yessly | [#70](https://github.com/GiulianoMaPe/MatricesParalelas/pull/70) | [C secuencial](../analisis_c_secuencial.md). Se cotejaron 18 filas, tres medianas y la alerta de dispersión de N=1024. |
+| I2 · Sebastián | [#67](https://github.com/GiulianoMaPe/MatricesParalelas/pull/67) | [C paralelo](../analisis_c_paralelo.md). Se añadieron sus 18 grupos oficiales con medianas, IQR, speedup y eficiencia. Se conservaron los pilotos S7 como antecedente. |
+| I3 · Giuliano | [#65](https://github.com/GiulianoMaPe/MatricesParalelas/pull/65) | [Go secuencial](../analisis_go_secuencial.md). Se contrastaron los tres grupos de cinco medidas y el alcance de las asignaciones de laboratorio. |
+| I4 · Eva | [#66](https://github.com/GiulianoMaPe/MatricesParalelas/pull/66) | [Go paralelo](../analisis_go_paralelo.md). La regeneración de los dos lotes reprodujo 24 filas. Pasaron las pruebas Go, incluida la equivalencia del diagnóstico por valor. |
+| I5 · Fernando | [#69](https://github.com/GiulianoMaPe/MatricesParalelas/pull/69) | [Figuras reproducibles](../../resultados/graficos/s08_oficial_integrada_03/README.md). Los cuatro PNG publicados coincidieron por SHA-256 con dos regeneraciones. |
+| I6 · Gerardo | [#68](https://github.com/GiulianoMaPe/MatricesParalelas/pull/68) | [Comparación C/Go](../comparacion.md). Se comprobaron las 18 parejas paralelas de igual presupuesto. El control de otra PC queda documentado como preparación, sin mediciones publicadas. |
+| I7 · Andrés | [#71](https://github.com/GiulianoMaPe/MatricesParalelas/pull/71) · [#73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73) | Borrador integrado en [Word](../informe_final.docx) y [Markdown](../informe_final.md). Revisión final, incorporación de figuras y aceptación del informe pendientes. |
+| I8 · Roberto | [#72](https://github.com/GiulianoMaPe/MatricesParalelas/issues/72) | [Guion y trazabilidad](../guion_exposicion.md) preparados durante el cierre. El guion reparte la exposición entre ocho personas y enlaza las fuentes de cada afirmación. |
+
+Codex realizó la revisión técnica de integración solicitada por el responsable.
+Las revisiones cruzadas personales no están acreditadas en GitHub. Los registros
+individuales más abajo conservan lo informado por los autores durante la entrega.
+
+### Horas consolidadas
+
+| Integrante | Declaradas | Asignadas por estimación | Total |
+| --- | ---: | ---: | ---: |
+| I1 · Yessly | 3 h | 5 h | 8 h |
+| I2 · Sebastián | — | 8 h | 8 h |
+| I3 · Giuliano | — | 8 h | 8 h |
+| I4 · Eva | — | 8 h | 8 h |
+| I5 · Fernando | — | 8 h | 8 h |
+| I6 · Gerardo | — | 8 h | 8 h |
+| I7 · Andrés | — | 8 h | 8 h |
+| I8 · Roberto | — | 8 h | 8 h |
+| **Total** | **3 h** | **61 h** | **64 h** |
+
+Donde faltaba declaración se aplicó el reparto común de 3 h por cada subtarea
+técnica, 1 h de revisión y 1 h de coordinación. El PR #70 documentó 3 h de
+trabajo técnico para I1. Las 5 h restantes de I1 se estimaron como 3 h
+técnicas, 1 h de revisión y 1 h de coordinación. El acta usa las horas
+estimadas para consolidar la asignación del sprint.
+
+### Evidencia de aceptación
+
+- Se verificó la campaña congelada mediante `scripts/verify_campaign.ps1`.
+  El CSV conserva 198 corridas OK, 33 calentamientos y 165 medidas, con cinco
+  por grupo. El SHA-256 del CSV coincide con el manifiesto S8
+  (`afbbbd38c4ee54c3fe8194501538ca542e19a7f5f2f62fc315b3517e960fbd58`).
+  [Datos crudos](../../resultados/raw/s08_oficial_integrada_03/mediciones.csv) ·
+  [Manifiesto](../../resultados/raw/manifiesto_s08.json) ·
+  [Verificación](../../resultados/raw/s08_oficial_integrada_03/verificacion.json).
+- Se recalcularon medianas, cuartiles, IQR, rangos, speedup y eficiencia desde
+  el CSV. El resumen regenerado fue idéntico al publicado. La salida del
+  análisis Go coincidió por filas y columnas, con diferencia de salto de línea.
+  [Resumen](../../resultados/resumen/s08_oficial_integrada_03/resumen_estadistico.csv) ·
+  [Tabla Go](../../resultados/resumen/s09_i04_go_paralelo/analisis_go_paralelo.csv).
+- En Windows pasaron `go test ./...` y `go vet ./...` para ambos módulos Go.
+  Pasaron las pruebas de resumen (43), dispersión (17) y extractores S8 de
+  C paralelo (13) y Go paralelo (21).
+- Los gráficos y los análisis cumplen el criterio de trazabilidad. El borrador
+  del informe queda disponible y su aceptación final se sigue en el issue #73.
+
+### Correcciones de integración
+
+- Se resolvieron los conflictos de edición del acta en los PR #66, #69, #68 y
+  #71 conservando la evidencia de cada entrega.
+- Se incorporaron los resultados de la campaña oficial al análisis de C
+  paralelo y se precisaron los rangos de speedup de Go y el alcance de la
+  comparación C/Go. Las diferencias ligadas a comunicación, caché o
+  temperatura se interpretan según la instrumentación disponible.
+- Se retiró la copia duplicada del script de I6 que figuraba bajo resultados.
+  La copia ejecutable distingue un lote incompleto sin mediciones válidas
+  de un lote completo y conserva el resultado de cada intento en los logs.
+  [Control independiente](../comparacion.md#6-control-independiente-de-i6-otra-pc).
+
+## Historial de entregas
+
+<details>
+<summary>Registros individuales previos a la integración</summary>
 
 ### Entrega de I3 · Giuliano
 
@@ -117,3 +185,4 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 - **Bloqueos y decisiones:** Se optó por mantener la redacción en Markdown y compilar a DOCX usando `python-docx` para permitir tanto control de versiones en Git como entrega académica en formato Word/Office.
 - **Revisión y criterio de aceptación:** El entregable cumple plenamente con los criterios de aceptación del sprint: integra metodología, tablas oficiales, anexos y doble vínculo IEEE. Queda disponible para la revisión cruzada de I6 (Gerardo).
 
+</details>

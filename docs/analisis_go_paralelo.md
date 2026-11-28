@@ -6,7 +6,7 @@
 ## Resumen
 
 - **El pool de goroutines escala casi linealmente frente a su propia versión con un worker.** Frente a W=1, el speedup es de 1,94–1,98 con W=2 y de 3,55–3,85 con W=4, con eficiencias de 0,89 a 0,99 (C1).
-- **El speedup frente a `go_secuencial` es menor:** 1,32–1,38 con W=2 y 2,39–2,60 con W=4. Con W=1, Go paralelo es más lento que el secuencial (0,67–0,71) (C2).
+- **El speedup frente a `go_secuencial` es menor:** 1,315–1,379 con W=2 y 2,39–2,60 con W=4. Con W=1, Go paralelo es más lento que el secuencial (0,67–0,71) (C2).
 - **La causa de esa brecha está dentro del kernel, no en la sincronización.** Con W=1, `kernel_s` es 1,41–1,49 veces mayor que en `go_secuencial`, aunque los dos ejecutan el mismo bucle `i,k,j`. El kernel paralelo recibe las matrices por puntero, y el compilador recarga las cabeceras de los slices en cada iteración del bucle interno. Un diagnóstico de laboratorio reproduce el factor (C3).
 - **La coordinación (canal, goroutines, `WaitGroup`) no es medible con el reloj de la campaña.** `total_s − kernel_s` es igual en Go paralelo y en Go secuencial, y sus valores son múltiplos del paso de ~0,5 ms de `time.Now()` (C4).
 - **Con W=4, cada worker trabaja entre un 4 % y un 17 % más lento que en solitario.** Es la principal pérdida de eficiencia interna; los datos no permiten atribuirla a una causa concreta (C5).
@@ -46,8 +46,8 @@ Campaña `s08_oficial_integrada_03`. *S(seq)* es el speedup frente a `go_secuenc
 | 2048 | W=4 | 2,497084 | 2,432433–2,584070 | 5,0 % | 2,522 | 3,549 | 0,887 | 6,880 |
 
 - **C1 · Escalabilidad del pool.** Duplicar W casi duplica el rendimiento: S(W1) es 1,94–1,98 con W=2 en los tres tamaños. Con W=4, la eficiencia baja de 0,963 (N=512) a 0,891 (N=1024) y 0,887 (N=2048). *Fuente:* columnas `speedup_w1` y `efficiency_w1`, campaña integrada.
-- **C2 · Speedup frente al secuencial.** Con W=4, Go paralelo es 2,39–2,60 veces más rápido que Go secuencial; con W=2, 1,32–1,38 veces; con W=1, más lento (0,67–0,71). El techo práctico es S(seq) ≈ S(W1) / 1,45, por lo que se explica en C3. *Fuente:* `speedup_seq`, campaña integrada.
-- **Efecto de la dimensión.** S(seq) no crece con N: con W=4 da 2,60, 2,39 y 2,52. A diferencia del híbrido C, Go no reparte ni recoge datos entre procesos, de modo que no hay un coste de comunicación que se amortice al crecer N. El coste fuera del kernel es el mismo que en el secuencial (C4).
+- **C2 · Speedup frente al secuencial.** Con W=4, Go paralelo es 2,39–2,60 veces más rápido que Go secuencial; con W=2, 1,315–1,379 veces; con W=1, más lento (0,67–0,71). El techo práctico es S(seq) ≈ S(W1) / 1,45, por lo que se explica en C3. *Fuente:* `speedup_seq`, campaña integrada.
+- **Efecto de la dimensión.** S(seq) no crece con N: con W=4 da 2,60, 2,39 y 2,52. A diferencia del híbrido C, Go no reparte ni recoge datos entre procesos, de modo que no hay un coste de comunicación que se amortice al crecer N. El indicador de tiempo fuera del kernel tiene una magnitud similar en ambas versiones (C4).
 
 ## Granularidad
 
@@ -88,7 +88,7 @@ Mediana por corrida de `total_s − kernel_s` (campaña integrada):
 | 1024 | 1,005 ms | 1,526 ms | 1,034 ms | 1,005 ms |
 | 2048 | 4,559 ms | 4,648 ms | 4,595 ms | 5,034 ms |
 
-`total_s − kernel_s` contiene el vaciado de C, que también tiene el secuencial, y además, en el paralelo, la creación del canal y de las goroutines, el despacho, el cierre y la espera. Las dos versiones dan valores del mismo orden, y crecen con N² como el vaciado de C (2, 8 y 32 MiB).
+`total_s − kernel_s` contiene el vaciado de C, que también tiene el secuencial, y además, en el paralelo, la creación del canal y de las goroutines, el despacho, el cierre y la espera. El indicador es del mismo orden en ambas versiones y aumenta con el tamaño. También aumenta el almacenamiento que se vacía, de 2 a 8 y 32 MiB.
 
 Los valores son múltiplos de ~0,5 ms, el paso de `time.Now()` observado en la PC oficial durante el cierre de S6. Por eso la coordinación, de microsegundos según los benchmarks de S6, **no se puede resolver** con el reloj de la campaña: cualquier diferencia menor que un paso queda oculta. Los grupos con mediana por debajo de 100 ms (N=512, y W=2/W=4) se interpretan como diagnóstico de tiempos cortos, según la política del cierre de S6.
 

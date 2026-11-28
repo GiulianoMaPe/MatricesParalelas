@@ -35,15 +35,19 @@ $cs = Get-CimInstance Win32_ComputerSystem
 $cpuInfo = Get-CimInstance Win32_Processor | Select-Object -First 1
 $plan = (powercfg /getactivescheme) -join ' '
 $battery = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue
+$gitCommit = $null
+if ((Test-Path -LiteralPath (Join-Path $root '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+    $gitCommit = git -C $root rev-parse HEAD
+}
 $entorno = [ordered]@{
     campaign_id = $CampaignId
     phase = 'control_independiente'
-    purpose = 'Control S8 de I6 en PC distinta de la oficial PCG1UL14N0; no interviene en comparaciones oficiales.'
+    purpose = 'Control independiente de Go para I6. Se conserva fuera de la campana oficial.'
     started_at_utc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     hostname = $env:COMPUTERNAME
     operator = $env:USERNAME
     reference_commit = '97ccc981e9068d8ec0753cd8a4b7572a6bece34d'
-    git = 'sin repositorio local (.git ausente); trazabilidad por hash de fuentes contra source-hashes.json de s08_oficial_integrada_03'
+    git = $gitCommit
     hardware = [ordered]@{
         cpu_model = $cpuInfo.Name.Trim()
         physical_cores = $cpuInfo.NumberOfCores
@@ -122,7 +126,11 @@ foreach ($n in $Sizes) {
     }
 }
 $wallTotal = ((Get-Date) - $t0).TotalSeconds
-[ordered]@{ status = if ($failures) { 'INCOMPLETE' } else { 'COMPLETE' }; planned = $order; accepted = $order - $failures; wall_s = [math]::Round($wallTotal, 3); ended_at_utc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); data_sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $csvPath).Hash } |
+$dataHash = $null
+if (Test-Path -LiteralPath $csvPath) {
+    $dataHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $csvPath).Hash
+}
+[ordered]@{ status = if ($failures) { 'INCOMPLETE' } else { 'COMPLETE' }; planned = $order; accepted = $order - $failures; wall_s = [math]::Round($wallTotal, 3); ended_at_utc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); data_sha256 = $dataHash } |
     ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out 'estado.json') -Encoding UTF8
 if ($failures) { exit 1 }
 exit 0
