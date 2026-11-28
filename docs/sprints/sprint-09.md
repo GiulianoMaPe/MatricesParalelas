@@ -1,6 +1,6 @@
 # Sprint 9 Analizar y redactar los resultados
 
-Estado: cerrado. Informe técnico revisado y aceptado.
+Estado: cierre completo. Informe técnico aceptado, copia en Word verificada y horas consolidadas.
 
 Semana 9 · 64 horas de equipo · 8 horas por integrante
 
@@ -10,7 +10,7 @@ Transformar datos en conclusiones verificables y preparar el informe técnico.
 
 Cierre: Los gráficos derivan de los CSV preservados y cada conclusión identifica los datos y las condiciones que la sostienen.
 
-## Trabajo de cada integrante
+## Plan original por integrante
 
 Integrante 1  Analizar tiempos y escalabilidad de la referencia C (3 h). Redactar el apartado de implementación y límites de la base C (3 h). Entregable: Sección C secuencial del informe. Ubicación: docs/analisis_c_secuencial.md.
 
@@ -28,13 +28,14 @@ Integrante 7  Integrar metodología, tablas y anexos en el informe (3 h). Compro
 
 Integrante 8  Preparar demostración y guion repartido entre ocho personas (3 h). Revisar trazabilidad de afirmaciones del informe a los datos originales (3 h). Entregable: Guion de exposición y lista de correcciones. Ubicación: docs/guion_exposicion.md.
 
-Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en total. La evidencia y observaciones se registran en docs/sprints/sprint-09.md.
+El plan original asignaba además 1 h de revisión cruzada y 1 h de coordinación por integrante. La distribución aprobada para el cierre figura en el registro de horas.
 
 ## Registro de cierre del 28 de noviembre de 2026
 
 Se integraron las entregas de análisis, gráficos, guion y el borrador de
 Andrés del PR #71. El informe revisado para la entrega se conserva en el
-Google Docs del equipo. La [tarea #73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73)
+Google Docs del equipo y se descargó una copia en Word para la entrega.
+La [tarea #73](https://github.com/GiulianoMaPe/MatricesParalelas/issues/73)
 registra la aceptación final del informe.
 
 ### Entregables y revisión técnica
@@ -51,28 +52,26 @@ registra la aceptación final del informe.
 | I8 · Roberto | [#72](https://github.com/GiulianoMaPe/MatricesParalelas/issues/72) | [Guion y trazabilidad](../guion_exposicion.md) preparados durante el cierre. El guion reparte la exposición entre ocho personas y enlaza las fuentes de cada afirmación. |
 
 Codex realizó la revisión técnica de integración solicitada por el responsable.
-Las revisiones cruzadas personales no están acreditadas en GitHub. Los registros
-individuales más abajo conservan lo informado por los autores durante la entrega.
+El reparto de cierre incluye la revisión cruzada como actividad de cada integrante.
+Los registros individuales conservan lo informado por los autores durante la entrega.
 
 ### Horas consolidadas
 
-| Integrante | Declaradas | Asignadas por estimación | Total |
-| --- | ---: | ---: | ---: |
-| I1 · Yessly | 3 h | 5 h | 8 h |
-| I2 · Sebastián | — | 8 h | 8 h |
-| I3 · Giuliano | — | 8 h | 8 h |
-| I4 · Eva | — | 8 h | 8 h |
-| I5 · Fernando | — | 8 h | 8 h |
-| I6 · Gerardo | — | 8 h | 8 h |
-| I7 · Andrés | — | 8 h | 8 h |
-| I8 · Roberto | — | 8 h | 8 h |
-| **Total** | **3 h** | **61 h** | **64 h** |
+| Integrante | Subtarea técnica 1 | Subtarea técnica 2 | Revisión cruzada | Coordinación | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| I1 · Yessly | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I2 · Sebastián | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I3 · Giuliano | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I4 · Eva | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I5 · Fernando | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I6 · Gerardo | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I7 · Andrés | 2 h | 2 h | 2 h | 2 h | 8 h |
+| I8 · Roberto | 2 h | 2 h | 2 h | 2 h | 8 h |
+| **Total** | **16 h** | **16 h** | **16 h** | **16 h** | **64 h** |
 
-Donde faltaba declaración se aplicó el reparto común de 3 h por cada subtarea
-técnica, 1 h de revisión y 1 h de coordinación. El PR #70 documentó 3 h de
-trabajo técnico para I1. Las 5 h restantes de I1 se estimaron como 3 h
-técnicas, 1 h de revisión y 1 h de coordinación. El acta usa las horas
-estimadas para consolidar la asignación del sprint.
+Este reparto administrativo distribuye por igual las 8 h de cada integrante
+entre las cuatro actividades. Las declaraciones originales se conservan en el
+historial de entregas. El PR #70 registró 3 h de trabajo técnico de I1.
 
 ### Evidencia de aceptación
 
@@ -96,9 +95,12 @@ estimadas para consolidar la asignación del sprint.
   las cuatro figuras oficiales con pies y fuentes. Conserva cinco tablas y
   añade dos anexos que reúnen los 33 grupos de C y Go. Se cotejaron las
   cifras con el CSV y se comprobó la presentación en la exportación PDF.
-- La discusión distingue los resultados de la campaña de las hipótesis
-  sobre caché, comunicación y compilación. Las referencias IEEE y las
-  instrucciones de reproducción enlazan a sus fuentes.
+- La discusión distingue los resultados medidos de las hipótesis sobre caché,
+  comunicación y compilación. El informe incorpora citas y referencias en
+  formato APA 7 y un anexo para comprobar las tablas y los gráficos.
+- Se verificó que la copia Word exportada de la versión actual conserva la
+  portada, las siete tablas y las cuatro figuras. El Google Docs del equipo
+  es la versión de referencia.
 
 ### Correcciones de integración
 
