@@ -37,3 +37,12 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 - Pruebas y evidencias: pendiente.
 - Bloqueos y decisiones: pendiente.
 - Revision y criterio de aceptacion: pendiente.
+
+## Registro individual · Integrante 5 · Fernando Saire
+
+- **Participantes y horas:** Fernando Saire (I5). Trabajo planificado: auditar tablas/gráficos y revisar tolerancias, exclusiones y conclusiones numéricas (6 h), más revisión cruzada y coordinación (2 h). Horas reales: pendientes de confirmación.
+- **Entregable:** [Auditoría final de resultados](../auditoria_resultados.md).
+- **Pruebas y evidencias:** el resumen regenerado desde `resultados/raw/s08_oficial_integrada_03/mediciones.csv` coincide byte por byte con el resumen publicado. La campaña tiene 198 corridas registradas: 165 mediciones válidas y 33 calentamientos, sin filas fallidas ni exclusiones de mediciones válidas. SHA-256 de las mediciones: `AFBBBD38C4EE54C3FE8194501538CA542E19A7F5F2F62FC315B3517E960FBD58`.
+- **Observaciones:** se documentan cuatro ajustes editoriales requeridos en el borrador del informe: distinguir corridas totales de mediciones válidas, corregir el máximo Go/C de las parejas paralelas, presentar el desbordamiento de caché como hipótesis no medida y matizar P1/T4 frente a P4/T1 en N=512.
+- **Pruebas de figuras:** instalé Matplotlib 3.10.7 en un entorno virtual temporal con Python 3.13; regeneré las cuatro figuras y los PNG coincidieron byte por byte con los publicados.
+- **Revisión y criterio de aceptación:** datos, resumen y figuras conformes. Quedan pendientes las correcciones editoriales señaladas en la auditoría y la revisión final del equipo.
