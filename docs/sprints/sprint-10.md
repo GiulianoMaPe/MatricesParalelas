@@ -30,10 +30,36 @@ Integrante 8  Comprobar que cada entregable tenga evidencia y autoría (3 h). Co
 
 Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en total. La evidencia y observaciones se registran en docs/sprints/sprint-10.md.
 
+## Avance Integrante 2 (Sebastian) — híbrido C
+
+**Estado:** acta final redactada y entregada; revisión cruzada y confirmación del revisor asignado pendientes. Plan y handoff en [`docs/acta_c_paralelo.md`](../acta_c_paralelo.md).
+
+### Entregado
+
+- `docs/acta_c_paralelo.md`: acta final de C paralelo con la reproducción del híbrido, comprobación de procesos e hilos, guion de demostración y explicación de errores recuperables del programa.
+- Evidencia citada: `c_paralelo/status.json` (`algorithm=implemented`, `validation=passed`), `c_paralelo/README.md`, `docs/diagnostico_c_paralelo.md`, `docs/analisis_c_paralelo.md`, `c_paralelo/tests/registro_fallos.md`, `docs/sprints/sprint-08-i02-plan.md`, `docs/sprints/sprint-07-i02-plan.md`.
+- Pilotos S7 verificados como referencia: `s07_windows_20261117_piloto_05` y `s07_windows_20261117_reproduccion_06` (commit `97ccc98...`, 198 observaciones cada uno).
+
+### Pendiente (bloqueo de entorno)
+
+Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalación requiere permisos de administrador no disponibles. Por tanto:
+
+- La **ejecución runtime** del híbrido y la comprobación empírica de procesos e hilos quedan pendientes en la PC oficial (`PCG1UL14N0`, Ryzen 5 3600, MSVC 14.44, Windows SDK 10.0.26100, MS-MPI 10.1.12498.52). Procedimiento exacto en `docs/sprints/sprint-08-i02-plan.md` §5.3.
+- El CSV oficial de campaña S8 (`resultados/raw/c_paralelo.csv`) no se generó; depende de la PC oficial.
+
+### Horas
+
+| Bloque | Horas | Estado |
+|--------|-------|--------|
+| Reproducir híbrido y comprobar procesos e hilos | 3 h | Documentado en el acta (runtime pendiente) |
+| Ensayo de demostración y errores recuperables | 3 h | Documentado en el acta |
+| Revisión cruzada | 1 h | Pendiente (revisor asignado) |
+| Coordinación Sprint 10 (I2 coordina) | 1 h | Pendiente |
+
 ## Registro de cierre
 
-- Participantes y horas reales: pendiente.
-- Issues y pull requests: pendiente.
-- Pruebas y evidencias: pendiente.
-- Bloqueos y decisiones: pendiente.
-- Revision y criterio de aceptacion: pendiente.
+- Participantes y horas reales: pendiente (I2: 6 h documentadas, 2 h de revisión/coordinación pendientes).
+- Issues y pull requests: pendiente (PR de esta rama a `main`).
+- Pruebas y evidencias: pendiente (ejecución runtime en PC oficial).
+- Bloqueos y decisiones: falta MSVC/MS-MPI en esta PC; no se simulan datos; handoff a PC oficial.
+- Revision y criterio de aceptacion: pendiente (revisión cruzada del revisor asignado sobre `docs/acta_c_paralelo.md`).
