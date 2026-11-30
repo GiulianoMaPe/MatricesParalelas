@@ -1,0 +1,23 @@
+fecha: 2026-11-30T11:05:54.1340608-05:00
+equipo: FLDSMDFR (no oficial)
+comando: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\demo_go_paralelo.ps1 -Workers 1,2,4,8
+exit=0 duracion=178s
+
+Go paralelo · demostracion (N=1024, semilla 42, W=1,2,4,8, 1 calentamiento + 3 medidas)
+Ejecutable: D:\UNMSM\2026-II\PCP\MatricesParalelas\MatricesParalelas\go_paralelo\build\Release\go_paralelo.exe (SHA-256 9E72632C5FFD3854...)
+Nucleos fisicos de esta PC: 8
+  W=1: 4 corridas OK, workers=gomaxprocs=1
+  W=2: 4 corridas OK, workers=gomaxprocs=2
+  W=4: 4 corridas OK, workers=gomaxprocs=4
+  W=8: 4 corridas OK, workers=gomaxprocs=8
+Correccion: el producto es identico byte a byte en las 16 corridas (un resultado para todos los W).
+
+Escalabilidad (cocientes de medianas de total_s en esta sesion):
+   W   mediana total_s   speedup vs W=1   eficiencia
+   1        1.138252 s             1.00         1.00
+   2        0.661815 s             1.72         0.86
+   4        0.418028 s             2.72         0.68
+   8        0.236513 s             4.81         0.60
+
+Referencia oficial (PCG1UL14N0, s08_oficial_integrada_03): speedup vs W=1 de 1,94-1,98 con W=2 y 3,55-3,85 con W=4.
+Veredicto: ESCALA. El speedup crece con W y la eficiencia es de al menos 50 %.

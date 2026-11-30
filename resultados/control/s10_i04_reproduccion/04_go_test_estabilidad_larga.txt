@@ -1,0 +1,1561 @@
+comando: go test -run 'LongRepetitions|NoGoroutineLeak|Terminates' -count=5 -timeout 20m -v ./...
+directorio: go_paralelo
+exit=0 duracion=14s
+
+resumen:
+5x --- PASS: TestLongRepetitionsBitwiseStable
+5x --- PASS: TestKernelNoGoroutineLeak
+5x --- PASS: TestKernelTerminatesUnderDeadline
+
+=== RUN   TestLongRepetitionsBitwiseStable
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024
+--- PASS: TestLongRepetitionsBitwiseStable (2.55s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1024 (0.15s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W3 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W3 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024 (0.01s)
+=== RUN   TestKernelNoGoroutineLeak
+--- PASS: TestKernelNoGoroutineLeak (0.01s)
+=== RUN   TestKernelTerminatesUnderDeadline
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024
+--- PASS: TestKernelTerminatesUnderDeadline (0.06s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024 (0.02s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024 (0.03s)
+=== RUN   TestLongRepetitionsBitwiseStable
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024
+--- PASS: TestLongRepetitionsBitwiseStable (2.43s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024 (0.01s)
+=== RUN   TestKernelNoGoroutineLeak
+--- PASS: TestKernelNoGoroutineLeak (0.01s)
+=== RUN   TestKernelTerminatesUnderDeadline
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024
+--- PASS: TestKernelTerminatesUnderDeadline (0.05s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024 (0.02s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024 (0.02s)
+=== RUN   TestLongRepetitionsBitwiseStable
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024
+--- PASS: TestLongRepetitionsBitwiseStable (2.43s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1024 (0.15s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W130 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024 (0.01s)
+=== RUN   TestKernelNoGoroutineLeak
+--- PASS: TestKernelNoGoroutineLeak (0.01s)
+=== RUN   TestKernelTerminatesUnderDeadline
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024
+--- PASS: TestKernelTerminatesUnderDeadline (0.05s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024 (0.02s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024 (0.02s)
+=== RUN   TestLongRepetitionsBitwiseStable
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024
+--- PASS: TestLongRepetitionsBitwiseStable (2.40s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024 (0.12s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024 (0.15s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024 (0.01s)
+=== RUN   TestKernelNoGoroutineLeak
+--- PASS: TestKernelNoGoroutineLeak (0.01s)
+=== RUN   TestKernelTerminatesUnderDeadline
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024
+--- PASS: TestKernelTerminatesUnderDeadline (0.05s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024 (0.02s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024 (0.02s)
+=== RUN   TestLongRepetitionsBitwiseStable
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01
+=== RUN   TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01
+=== RUN   TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01
+=== RUN   TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18
+=== RUN   TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65
+=== RUN   TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed0/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed42/W1024
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130
+=== RUN   TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024
+--- PASS: TestLongRepetitionsBitwiseStable (2.52s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed0/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W2#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N1/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed0/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed42/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W3#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N2/seed4294967295/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed0/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W4#01 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N3/seed4294967295/W1024 (0.13s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed0/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W18 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed42/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W2 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W3 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W4 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W8 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W16 (0.00s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W18 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N17/seed4294967295/W1024 (0.14s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed0/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed42/W1024 (0.04s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W2 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W65 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N64/seed4294967295/W1024 (0.05s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed0/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed42/W1024 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1 (0.03s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W2 (0.02s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W3 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W4 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W8 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W16 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W130 (0.01s)
+    --- PASS: TestLongRepetitionsBitwiseStable/N129/seed4294967295/W1024 (0.01s)
+=== RUN   TestKernelNoGoroutineLeak
+--- PASS: TestKernelNoGoroutineLeak (0.01s)
+=== RUN   TestKernelTerminatesUnderDeadline
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18
+=== RUN   TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024
+--- PASS: TestKernelTerminatesUnderDeadline (0.05s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS1/W1024 (0.02s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W17 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W18 (0.00s)
+    --- PASS: TestKernelTerminatesUnderDeadline/GOMAXPROCS2/W1024 (0.03s)
+PASS
+ok  	matrices/go_paralelo	13.165s

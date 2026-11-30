@@ -37,3 +37,24 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 - Pruebas y evidencias: pendiente.
 - Bloqueos y decisiones: pendiente.
 - Revision y criterio de aceptacion: pendiente.
+
+## Registros individuales
+
+#### Integrante 4 (Eva)
+
+- **Participantes y horas reales:** Eva Moreno (I4). El plan contempla 3 h de reproducción de Go paralelo y comprobación de sincronización y trabajadores, 3 h de ensayo de la demostración de escalabilidad, 1 h de revisión cruzada a I5 (Fernando, PR #78) y 1 h de coordinación (coordina I2). Las horas reales quedan pendientes de confirmar.
+
+- **Issues y pull requests:** rama de trabajo `feature/s10-i04-acta-go-paralelo`. La revisión corresponde a I3 (Giuliano) según la rotación.
+
+- **Entregable:** [Acta final de Go paralelo](../acta_go_paralelo.md).
+  - **Reproducción con la guía de `go_paralelo`**, en el equipo de I4 (no oficial), sobre `3272c3c`, sin cambios de producción Go respecto de la candidata. Los seis pasos terminaron con código 0: `go test`, `go vet`, `go test -race` sin carreras, la corrida larga de estabilidad 5/5 y `test_windows.ps1` en Debug y Release con 5 fixtures y 14 casos de error.
+  - **Subconjunto de mediciones:** control `s10_i04_control` con el arnés oficial, 84/84 corridas, VERIFIED, y 48 filas de Go paralelo con workers efectivos y 0 críticas. Se reproducen las conclusiones C1–C4 del análisis; en particular, el kernel con W=1 es 1,47–1,53 veces más lento que el secuencial (1,48–1,49 en la PC oficial). La eficiencia es menor en esta PC: 0,66–0,76 con W=4, frente a 0,89–0,96 oficial.
+  - **Demostración:** `scripts/demo_go_paralelo.ps1` comprueba el producto idéntico byte a byte entre W y `workers = gomaxprocs = W`, y da el speedup y la eficiencia como cocientes de la misma sesión. Tiene 10 pruebas y se ensayó cinco veces, todas con veredicto "ESCALA". El ensayo mostró que con N=1024 tarda más de 2 min, más que el turno de 1:30 del guion, así que el valor por defecto pasó a N=512 (27 s).
+  - **Revisión cruzada a I5:** conforme. Se confirmaron sus cuatro hallazgos verificables y se añadieron tres correcciones para el informe de I7 (definición de `kernel_s` en Go paralelo, "MSVC AVX2" sin `/arch:AVX2` y rango de eficiencias).
+
+- **Bloqueos y decisiones:**
+  - La evidencia de reproducción queda en `resultados/control/s10_i04_*`, separada de los datos oficiales.
+  - El umbral de la demostración es del 50 % de eficiencia, porque el 75 % falla en un equipo que sí escala.
+  - Se corrigieron dos frases desactualizadas de `go_paralelo/README.md`.
+
+- **Revisión y criterio de aceptación:** el acta cumple el criterio del sprint: otra PC reproduce las pruebas y un subconjunto de mediciones, y las conclusiones del informe sobre Go paralelo son consistentes con ellas. Quedan pendientes la revisión de I3, las correcciones de I7 y la aceptación del equipo (I8).

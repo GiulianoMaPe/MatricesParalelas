@@ -1,0 +1,35 @@
+{
+    "executable":  "D:\\UNMSM\\2026-II\\PCP\\MatricesParalelas\\MatricesParalelas\\go_paralelo\\build\\Release\\go_paralelo.exe",
+    "arguments":  [
+                      "--n",
+                      "1024",
+                      "--seed",
+                      "42",
+                      "--repetition",
+                      "5",
+                      "--workers",
+                      "8"
+                  ],
+    "gomaxprocs":  "8",
+    "start_utc":  "2026-11-30T15:54:41.0376968Z",
+    "wall_s":  4.5287312,
+    "pid":  13696,
+    "exit_code":  0,
+    "status":  "OK",
+    "detail":  "",
+    "child_environment":  {
+                              "OMP_NUM_THREADS":  null,
+                              "GOMAXPROCS":  "8",
+                              "S06_DIAGNOSTICS":  null,
+                              "OMP_DYNAMIC":  null
+                          },
+    "inherited_runtime_environment":  {
+                                          "GOGC":  null,
+                                          "GOMEMLIMIT":  null,
+                                          "GODEBUG":  null,
+                                          "OMP_PROC_BIND":  null,
+                                          "OMP_PLACES":  null,
+                                          "OMP_SCHEDULE":  null,
+                                          "KMP_AFFINITY":  null
+                                      }
+}

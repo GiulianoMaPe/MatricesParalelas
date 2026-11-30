@@ -151,7 +151,8 @@ y cuatro cantidades de workers: 720 productos comparados con una referencia
 go test -run 'LongRepetitions|NoGoroutineLeak|Terminates' -count=5 -timeout 20m ./...
 ```
 
-En Windows, `-race` requiere un compilador C compatible disponible para Go.
+En Windows, `-race` requiere un compilador C compatible disponible para Go; por
+ejemplo, con TDM-GCC: `$env:CGO_ENABLED='1'; $env:CC='C:\TDM-GCC-64\bin\gcc.exe'`.
 Los scripts del repositorio fijan cachés locales; si la carpeta temporal habitual
 no permite escrituras, definir `GOTMPDIR` hacia una carpeta existente en `.cache/`.
 
@@ -166,9 +167,12 @@ El script ejecuta las pruebas Go, el smoke test, los cinco fixtures con el
 ejecutable (incluido workers>filas) y la validación del CSV. Debug y Release se
 generan en `build/`, ignorado por Git.
 
-`status.json` distingue algoritmo implementado de validación integral pendiente;
-no habilita campañas. La evidencia real y las revisiones pendientes se registran
-en [Sprint 4](../docs/sprints/sprint-04.md). Ver también el
+`status.json` declara el algoritmo implementado y la validación superada. Los
+datos oficiales son los de la campaña S8 (`resultados/raw/`), y su análisis y
+reproducción están en [docs/analisis_go_paralelo.md](../docs/analisis_go_paralelo.md)
+y [docs/acta_go_paralelo.md](../docs/acta_go_paralelo.md). Para una demostración
+de escalabilidad que no depende de tiempos exactos, usar
+`scripts/demo_go_paralelo.ps1` desde la raíz. Ver también el
 [contrato](../docs/contrato.md), [formato](../docs/formato_datos.md),
 [arquitectura S2](../docs/arquitectura.md) e
 [instalación Windows](../docs/instalacion-windows.md).

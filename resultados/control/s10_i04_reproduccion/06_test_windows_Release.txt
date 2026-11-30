@@ -1,0 +1,27 @@
+comando: powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test_windows.ps1 -Version go_paralelo -Configuration Release
+exit=0 duracion=18s
+
+OK: compare_results.ps1 (5 fixtures, tolerancias, valores cero y formato estricto).
+Compilando go_paralelo (Release)...
+ok  	matrices/go_paralelo	4.251s
+OK: producto2.output.txt; n=2; elementos=4; max_abs=0; max_rel=0
+OK: escalar.output.txt; n=1; elementos=1; max_abs=0; max_rel=0
+OK: identidad.output.txt; n=2; elementos=4; max_abs=0; max_rel=0
+OK: cero.output.txt; n=2; elementos=4; max_abs=0; max_rel=0
+OK: impar3.output.txt; n=3; elementos=9; max_abs=0; max_rel=0
+OK: go_paralelo (producto real, cinco fixtures, workers>filas y CSV validado).
+OK: go_paralelo/missing-value
+OK: go_paralelo/zero-dimension
+OK: go_paralelo/negative-dimension
+OK: go_paralelo/nonnumeric-dimension
+OK: go_paralelo/seed-overflow
+OK: go_paralelo/invalid-repetition
+OK: go_paralelo/missing-input
+OK: go_paralelo/truncated-input
+OK: go_paralelo/nonfinite-input
+OK: go_paralelo/nonfinite-product
+OK: go_paralelo/output-directory
+OK: go_paralelo/workers-0
+OK: go_paralelo/workers--1
+OK: go_paralelo/workers-1025
+OK: S05 go_paralelo Release; 14 errores controlados; evidencia: D:\UNMSM\2026-II\PCP\MatricesParalelas\MatricesParalelas\go_paralelo\build\Release\s05-errors\259082b9caf34f8b8c128e64889cfc3f

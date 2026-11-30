@@ -1,0 +1,11 @@
+{
+    "status":  "VERIFIED",
+    "campaign_id":  "s10_i04_control",
+    "verified_at_utc":  "2026-11-30T16:09:57Z",
+    "observations":  84,
+    "groups":  14,
+    "commit":  "3272c3cd649381c21e47e9a3bd1b34fe2c1073dc",
+    "native_execution_required":  "La procedencia Windows se acredita con entorno y logs; esta verificacion no ejecuta los binarios.",
+    "human_environment_review":  "Confirmar PC oficial, carga/temperatura/alimentacion y reproduccion antes de cerrar S7.",
+    "data_sha256":  "122EBC384B15011FC8DBDDEDFE473F4CC7E9170A2C7E554EED59E5F97140C623"
+}
