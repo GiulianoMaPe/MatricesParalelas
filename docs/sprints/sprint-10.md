@@ -44,7 +44,7 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 
 - **Participantes y horas reales:** Eva Moreno (I4). El plan contempla 3 h de reproducción de Go paralelo y comprobación de sincronización y trabajadores, 3 h de ensayo de la demostración de escalabilidad, 1 h de revisión cruzada a I5 (Fernando, PR #78) y 1 h de coordinación (coordina I2). Las horas reales quedan pendientes de confirmar.
 
-- **Issues y pull requests:** rama de trabajo `feature/s10-i04-acta-go-paralelo`. La revisión corresponde a I3 (Giuliano) según la rotación.
+- **Issues y pull requests:** rama de trabajo `feature/s10-i04-acta-go-paralelo`; [PR #80](https://github.com/GiulianoMaPe/MatricesParalelas/pull/80). La revisión corresponde a I3 (Giuliano) según la rotación.
 
 - **Entregable:** [Acta final de Go paralelo](../acta_go_paralelo.md).
   - **Reproducción con la guía de `go_paralelo`**, en el equipo de I4 (no oficial), sobre `3272c3c`, sin cambios de producción Go respecto de la candidata. Los seis pasos terminaron con código 0: `go test`, `go vet`, `go test -race` sin carreras, la corrida larga de estabilidad 5/5 y `test_windows.ps1` en Debug y Release con 5 fixtures y 14 casos de error.
