@@ -59,6 +59,7 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 
 ## Registro de cierre
 
+
 - Participantes y horas reales:
   - Integrante 1 (Yessly): 6 h reales (3 h de reproducción y verificación funcional de C secuencial usando solo su guía funcional + 3 h de verificación de consistencia con el informe final, síntesis técnica del algoritmo para el ensayo de exposición y redacción de `docs/acta_c_secuencial.md`). Revisión cruzada (1 h) y coordinación (1 h) pendientes para completar las 8 h del sprint.
 - Issues y pull requests: pendiente (PR de la rama `feature/s10-i01-acta-c-secuencial` a `main`).
@@ -76,3 +77,12 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 - Pruebas y evidencias: pendiente (ejecución runtime en PC oficial).
 - Bloqueos y decisiones: falta MSVC/MS-MPI en esta PC; no se simulan datos; handoff a PC oficial.
 - Revision y criterio de aceptacion: pendiente (revisión cruzada del revisor asignado sobre `docs/acta_c_paralelo.md`).
+
+## Registro individual · Integrante 5 · Fernando Saire
+
+- **Participantes y horas:** Fernando Saire (I5). Trabajo planificado: auditar tablas/gráficos y revisar tolerancias, exclusiones y conclusiones numéricas (6 h), más revisión cruzada y coordinación (2 h). Horas reales: pendientes de confirmación.
+- **Entregable:** [Auditoría final de resultados](../auditoria_resultados.md).
+- **Pruebas y evidencias:** el resumen regenerado desde `resultados/raw/s08_oficial_integrada_03/mediciones.csv` coincide byte por byte con el resumen publicado. La campaña tiene 198 corridas registradas: 165 mediciones válidas y 33 calentamientos, sin filas fallidas ni exclusiones de mediciones válidas. SHA-256 de las mediciones: `AFBBBD38C4EE54C3FE8194501538CA542E19A7F5F2F62FC315B3517E960FBD58`.
+- **Observaciones:** se documentan cuatro ajustes editoriales requeridos en el borrador del informe: distinguir corridas totales de mediciones válidas, corregir el máximo Go/C de las parejas paralelas, presentar el desbordamiento de caché como hipótesis no medida y matizar P1/T4 frente a P4/T1 en N=512.
+- **Pruebas de figuras:** instalé Matplotlib 3.10.7 en un entorno virtual temporal con Python 3.13; regeneré las cuatro figuras y los PNG coincidieron byte por byte con los publicados.
+- **Revisión y criterio de aceptación:** datos, resumen y figuras conformes. Quedan pendientes las correcciones editoriales señaladas en la auditoría y la revisión final del equipo.
