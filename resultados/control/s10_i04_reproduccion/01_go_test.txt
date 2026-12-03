@@ -1,0 +1,6 @@
+comando: go test -count=1 -timeout=60s ./...
+directorio: go_paralelo
+inicio: 2026-11-30T10:46:00.4089508-05:00
+exit=0 duracion=11s
+
+ok  	matrices/go_paralelo	5.033s

@@ -228,3 +228,19 @@ Comprueba:
 3. Detección de dispersión alta (> 10%) en $N=1024$ ($W=2$ y $W=4$).
 4. Emisión conforme del dictamen `CONSERVAR_CONFORME` según protocolo §6.3.
 5. Exportación de reportes CSV y Markdown en codificación UTF-8 sin BOM.
+
+## Sprint 10 · I4: demostración de Go paralelo
+
+`demo_go_paralelo_test.ps1` prueba `scripts/demo_go_paralelo.ps1` con un
+ejecutable falso (`.cmd`) que recibe los mismos argumentos que `go_paralelo`. Cubre:
+- escalado correcto y lista de workers pasada como texto;
+- producto distinto entre W (fallo de corrección);
+- `gomaxprocs` distinto del W pedido y código de error del ejecutable;
+- falta de escalado, informada sin `-Strict` y con código 2 con `-Strict`;
+- lista sin W=1 y ejecutable ausente.
+
+`-WithExecutable` añade una demostración corta (N=64) con el binario Release.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\demo_go_paralelo_test.ps1 -WithExecutable
+```
