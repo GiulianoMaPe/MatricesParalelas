@@ -61,6 +61,7 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 
 
 
+
 - Participantes y horas reales:
   - Integrante 1 (Yessly): 6 h reales (3 h de reproducción y verificación funcional de C secuencial usando solo su guía funcional + 3 h de verificación de consistencia con el informe final, síntesis técnica del algoritmo para el ensayo de exposición y redacción de `docs/acta_c_secuencial.md`). Revisión cruzada (1 h) y coordinación (1 h) pendientes para completar las 8 h del sprint.
 - Issues y pull requests: pendiente (PR de la rama `feature/s10-i01-acta-c-secuencial` a `main`).
@@ -108,3 +109,19 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
   - Se corrigieron dos frases desactualizadas de `go_paralelo/README.md`.
 
 - **Revisión y criterio de aceptación:** el acta cumple el criterio del sprint: otra PC reproduce las pruebas y un subconjunto de mediciones, y las conclusiones del informe sobre Go paralelo son consistentes con ellas. Quedan pendientes la revisión de I3, las correcciones de I7 y la aceptación del equipo (I8).
+
+## Registro individual · I6 Gerardo · 01/12/2026
+
+- **Participantes y horas:** Gerardo (I6). Plan: 3 h de auditoría de scripts con los datos finales, 3 h del procedimiento de repetición de la demostración, 1 h de revisión a I7 y 1 h de coordinación. **Horas reales: por confirmar por Gerardo.**
+- **Issues y pull requests:** pendiente de abrir el PR del entregable.
+- **Entregable:** [Guía final de reproducción de resultados](../reproduccion_resultados.md), redactada con asistencia de Claude. Incluye la verificación de datos sin compilar (A1–A5), las pruebas funcionales, la demostración paso a paso con plan de contingencia, la medición de control y una plantilla de registro para quien reproduzca.
+- **Pruebas y evidencias:** auditoría en una PC distinta de la oficial (i3-12100F, MSVC 14.44, Go 1.27.1, sin MS-MPI Runtime), sobre un clon de `main` (`3272c3c`). Entre `97ccc98` y `main` no cambió el código de las versiones ni los scripts de prueba y medición.
+  - Manifiesto S8: 1460/1460 archivos con SHA-256 igual. `verify_campaign.ps1` sobre una copia: `VERIFIED`, 198 observaciones y 33 grupos, con el mismo `data_sha256`.
+  - Resumen estadístico, auditoría de dispersión y las cuatro figuras regenerados: idénticos a los publicados (las figuras, byte a byte).
+  - `test_windows.ps1` en Debug y Release: código 0 en C secuencial, Go secuencial y Go paralelo (5 fixtures con `max_abs=0`; 11, 11 y 14 errores controlados). Pruebas de scripts S8/S9: 17/17, 13/13 y 21 casos.
+  - C paralelo no se pudo compilar ni probar en esta PC por falta de MS-MPI Runtime. Su evidencia sigue siendo la aceptación S7/S8 en la PC oficial.
+  - [Control de medición](../../resultados/control/s10_i06_reproduccion/manifiesto.json): C secuencial, Go secuencial y Go paralelo W=1/2/4 con N=512 y 1024. Son 60 filas válidas, separadas de la campaña oficial.
+- **Bloqueos y decisiones:** se corrigió `tests/compare_results_test.ps1`, porque siete patrones de mensajes de error exigían espacios literales y fallaban cuando Windows PowerShell 5.1 partía stderr en varias líneas. Es el fallo registrado por I6 en S3. No cambia qué se comprueba. Los demás hallazgos (H2–H9 de la guía) se documentan sin modificar scripts que generaron evidencia publicada.
+- **Coordinación:** entrego a Roberto (I8) la guía y el control para el inventario y el acta de entrega, y a Sebastián (I2), coordinador de S10, la limitación de MS-MPI para planificar la demostración del híbrido.
+- **Revisión a I7 (Andrés):** pendiente hasta que publique `docs/informe_final.docx` revisado en S10.
+- **Revisión recibida de I5:** pendiente de Fernando (I5).
