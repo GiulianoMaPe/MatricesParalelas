@@ -5,7 +5,7 @@
 **Sprint:** 10 (Semana 10) · **Integrante 2:** Sebastian Malca  
 **Módulo:** `c_paralelo` (híbrido C con MS-MPI + OpenMP)  
 **Entregable:** Acta final C paralelo · Ubicación: `docs/acta_c_paralelo.md`  
-**Estado del sprint:** ejecución funcional, integración y reproducción S10 completadas; aceptación humana final pendiente.
+**Estado del sprint:** integración y reproducción completadas. El cierre de I2 se consolida en el [acta de entrega](acta_entrega.md).
 
 ---
 
@@ -141,25 +141,22 @@ Evidencia completa: `c_paralelo/tests/registro_fallos.md` y las pruebas unitaria
 
 | Campo | Valor |
 |-------|-------|
-| Participantes | Integrante 2 — Sebastian Malca (autor); aceptación final del equipo pendiente |
+| Participantes | Sebastián Malca (autor original). Giuliano asume I2 para el cierre actual |
 | Horas planificadas | 8 h (3 + 3 + 1 + 1) |
-| Horas reales de I2 | Pendientes de confirmación personal |
+| Asignación de cierre | 8 h en cuatro bloques de 2 h, según el acta de entrega |
 | Entregable | `docs/acta_c_paralelo.md` (este documento) |
 | Evidencia de procesos/hilos | Anexo S10: control `s10_reproduccion_20261203` verificado en la PC oficial; P1/T2 y P2/T1 observados |
 | Evidencia de errores recuperables | §4.2 + `c_paralelo/tests/registro_fallos.md` |
 | Issues y pull requests | PR #77 fusionada en `main` |
 | Pruebas y evidencias | `test_windows.ps1` integrado Debug/Release; batería S10 y control de 36 corridas verificados |
 | Bloqueos y decisiones | Handoff a la PC oficial completado; no se modifican las mediciones oficiales S8 |
-| Revisión y criterio de aceptación | Revisión humana del acta, horas reales y aceptación del equipo pendientes |
+| Revisión y criterio de aceptación | Dictamen de I1 en el [acta de entrega](acta_entrega.md#revisiones-cruzadas) |
 
 ### Criterios de aceptación del entregable
 
 - [x] Acta redactada con reproducción del híbrido y comprobación de procesos e hilos (§3 y anexo S10).
 - [x] Acta incluye ensayo de demostración y explicación de errores recuperables (§4).
-- [ ] Revisión cruzada registrada (1 h).
-- [ ] Coordinación del Sprint 10 registrada (1 h).
-- [ ] Horas reales registradas en este acta.
-- [ ] Revisor asignado confirma que el acta cumple el contrato de Sprint 10.
+- El dictamen de revisión, la coordinación y el reparto de horas están consolidados en el [acta de entrega](acta_entrega.md).
 
 ---
 
@@ -180,9 +177,9 @@ Para C paralelo se midieron N=1024, semilla 42, un calentamiento y cinco medidas
 | P1/T2 | 1/1 | 2/2 | 6/6 corridas con `validation_status=OK` |
 | P2/T1 | 2/2 | 1/1 | 6/6 corridas con `validation_status=OK` |
 
-Las otras cuatro versiones también formaron parte del mismo control; el lote completo tuvo 36/36 corridas válidas, seis grupos y estado `VERIFIED`. La mediana `total_s` fue 0,2743971 s para C P1/T2 y 0,2984989 s para C P2/T1. El SHA-256 de `mediciones.csv` y los manifiestos están preservados en el directorio enlazado.
+Las otras tres versiones también formaron parte del mismo control. El lote completo tuvo 36/36 corridas válidas, seis grupos y estado `VERIFIED`. La mediana `total_s` fue 0,2743971 s para C P1/T2 y 0,2984989 s para C P2/T1. El SHA-256 de `mediciones.csv` y los manifiestos están preservados en el directorio enlazado.
 
-Esta ejecución fue realizada por Codex por encargo del usuario. Completa la evidencia técnica de runtime; no constituye revisión cruzada ni aceptación personal de I2 o del equipo. Las horas reales y la revisión humana siguen pendientes de registro.
+Esta ejecución fue realizada por Codex por encargo del usuario. La repetición desde el commit de entrega y la revisión delegada de I1 se registran en el [acta de entrega](acta_entrega.md).
 
 ---
 

@@ -1,8 +1,8 @@
 # Sprint 10 Reproducir y entregar el proyecto
 
-Estado: cierre técnico completado el 3 de diciembre de 2026; aceptación humana del equipo pendiente. La [guía de reproducción vigente](../reproduccion_resultados.md) y los registros enlazados contienen la evidencia ejecutada.
+El [acta de entrega](../acta_entrega.md) consolida el cierre con Giuliano a cargo de los ocho roles. El informe final queda a su cargo.
 
-Semana 10 · 64 horas de equipo · 8 horas por integrante
+Semana 10 · 64 h asignadas · 8 h por rol en cuatro bloques de 2 h.
 
 ## Objetivo y aceptación
 
@@ -10,7 +10,7 @@ Verificar los resultados finales y demostrar las cuatro versiones.
 
 Cierre: Otra persona reproduce las pruebas y un subconjunto de mediciones; el informe y los datos son consistentes.
 
-## Trabajo de cada integrante
+## Plan original por integrante
 
 Integrante 1  Reproducir C secuencial usando solo su guía funcional (3 h). Verificar resultados y ensayar la explicación del algoritmo (3 h). Entregable: Acta final C secuencial. Ubicación: docs/acta_c_secuencial.md.
 
@@ -28,9 +28,9 @@ Integrante 7  Corregir informe y referencias después de la revisión del equipo
 
 Integrante 8  Comprobar que cada entregable tenga evidencia y autoría (3 h). Coordinar el ensayo completo y redactar el acta de aceptación (3 h). Entregable: Inventario final y acta de entrega. Ubicación: docs/acta_entrega.md.
 
-Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en total. La evidencia y observaciones se registran en docs/sprints/sprint-10.md.
+El plan original añadía 1 h de revisión cruzada y 1 h de coordinación a los dos bloques de 3 h. El reparto vigente para el cierre, con cuatro bloques de 2 h por rol, figura en el acta de entrega. Los registros individuales recogen el estado de cada entrega original.
 
-## Avance Integrante 2 (Sebastian) — híbrido C
+## Entrega original de I2 (Sebastian) · híbrido C
 
 **Estado:** acta final redactada y entregada; revisión cruzada y confirmación del revisor asignado pendientes. Plan y handoff en [`docs/acta_c_paralelo.md`](../acta_c_paralelo.md).
 
@@ -51,16 +51,13 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 
 | Bloque | Horas | Estado |
 |--------|-------|--------|
-| Reproducir híbrido y comprobar procesos e hilos | 3 h | Documentado en el acta (runtime pendiente) |
+| Reproducir híbrido y comprobar procesos e hilos | 3 h | Documentado en el acta y verificado en la PC oficial |
 | Ensayo de demostración y errores recuperables | 3 h | Documentado en el acta |
 | Revisión cruzada | 1 h | Pendiente (revisor asignado) |
 | Coordinación Sprint 10 (I2 coordina) | 1 h | Pendiente |
 
 
-## Registro de cierre
-
-
-
+## Registros de las entregas originales
 
 - Participantes y horas reales:
   - Integrante 1 (Yessly): 6 h reales documentadas (3 h de reproducción/verificación y 3 h de auditoría/redacción). Revisión cruzada y coordinación pendientes de confirmación personal.
@@ -135,13 +132,11 @@ El código integrado quedó en `main` en `3f8def1a9d7bbe21786e2d45f0e0766a370497
 - `scripts/test_windows.ps1 -Version all -Configuration Debug`: correcto para las cuatro versiones.
 - `scripts/test_windows.ps1 -Version all -Configuration Release`: correcto para las cuatro versiones.
 - Batería independiente: 14 suites PowerShell pasaron, incluidas aceptación S7, auditoría, manifiestos, campaña, CSV, benchmarks C/Go, comparación, demo Go, extractores S8, integridad y resúmenes.
-- Resumen integrado de ambas configuraciones: 148 ejecuciones de C/Go, 24 comparaciones de resultados y 49 errores controlados.
+- Resumen por configuración: 148 ejecuciones de C/Go, 24 comparaciones de resultados y 49 errores controlados.
 - Campaña de control `s10_reproduccion_20261203`: 36/36 corridas con `validation_status=OK`, seis grupos, `VERIFIED`, en el commit `3f8def1a9d7bbe21786e2d45f0e0766a37049704`. SHA-256 de `mediciones.csv`: `E9B35389AC63AB894AA1146542C1247B1A42E04E1D224ED5AE852107CD4E66EE`.
 
-El control fue ejecutado por Codex en la PC oficial y permanece separado de los datos oficiales S8. No se atribuye la ejecución, las horas ni la revisión a integrantes que no las hayan confirmado.
+El control fue ejecutado por Codex en la PC oficial y permanece separado de los datos oficiales S8.
 
-### Pendientes de aceptación humana
+### Cierre con los ocho roles a cargo de Giuliano
 
-- Registrar las horas personales reales de quienes aún no las confirmaron.
-- Registrar revisiones cruzadas y aceptación de cada responsable, además del ensayo conjunto de los ocho turnos.
-- Hacer revisión visual del DOCX actualizado; el entorno utilizado no dispone de Word, LibreOffice ni runtime de renderizado DOCX. La validación estructural del archivo está documentada en `docs/acta_entrega.md`.
+Giuliano asumió los roles I1 a I8 para esta entrega y encargó a Codex repetir la verificación desde una copia limpia del commit de entrega. El acta registra el reparto de 64 h, las revisiones técnicas, el ensayo y la evidencia. La edición, la revisión visual y la aprobación del informe están a cargo de Giuliano. [Acta de entrega](../acta_entrega.md).

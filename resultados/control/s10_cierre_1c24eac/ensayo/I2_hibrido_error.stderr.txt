@@ -1,0 +1,3 @@
+ERROR: no se pudo abrir la entrada: .cache\s10_cierre_evidencia\ensayo\entrada_inexistente.txt
+ERROR: no se pudieron preparar las matrices de entrada.
+C:\Program Files\Microsoft MPI\Bin\mpiexec.exe termino con codigo 1.

@@ -1,0 +1,4 @@
+Auditor¡a de dispersi¢n completada con ‚xito.
+  Resumen procesado:   D:\Escritorio\Proyectos\MatricesParalelas\.cache\s10-cierre-1c24eac\.cache\s10_cierre_evidencia\auditoria\resumen.csv
+  Reporte CSV:         D:\Escritorio\Proyectos\MatricesParalelas\.cache\s10-cierre-1c24eac\.cache\s10_cierre_evidencia\auditoria\dispersion.csv
+  Informe Markdown:    D:\Escritorio\Proyectos\MatricesParalelas\.cache\s10-cierre-1c24eac\.cache\s10_cierre_evidencia\auditoria\dispersion.md

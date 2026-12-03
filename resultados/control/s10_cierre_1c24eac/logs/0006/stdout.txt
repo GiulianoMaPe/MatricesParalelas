@@ -1,0 +1,2 @@
+timestamp,version,commit,hostname,cpu_model,ram_gb,os_version,configuration,n,seed,processes,threads,observed_threads,workers,gomaxprocs,repetition,is_warmup,kernel_s,total_s,validation_status
+2026-12-03T23:39:28Z,go_paralelo,1c24eac39aa9e7826bb6a8f1c0ebba8c6015b4c5,PCG1UL14N0,AMD Ryzen 5 3600 6-Core Processor,15.912,Windows 11 Pro build 26300.9974,go_paralelo_W2,1024,42,1,1,1,2,2,0,true,0.652116400,0.653121800,OK

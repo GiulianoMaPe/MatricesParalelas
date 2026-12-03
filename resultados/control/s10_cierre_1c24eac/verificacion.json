@@ -1,0 +1,11 @@
+{
+    "status":  "VERIFIED",
+    "campaign_id":  "s10_cierre_1c24eac",
+    "verified_at_utc":  "2026-12-03T23:43:13Z",
+    "observations":  36,
+    "groups":  6,
+    "commit":  "1c24eac39aa9e7826bb6a8f1c0ebba8c6015b4c5",
+    "native_execution_required":  "La procedencia Windows se acredita con entorno y logs; esta verificacion no ejecuta los binarios.",
+    "human_environment_review":  "Confirmar PC oficial, carga/temperatura/alimentacion y reproduccion antes de cerrar S7.",
+    "data_sha256":  "2F0CAF2CEBD0ED7F09E19C5EC6452C8CBB7589F317166699EACF11EBEDBF2189"
+}

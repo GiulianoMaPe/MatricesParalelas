@@ -1,0 +1,1 @@
+OK: gp.matriz.txt; n=2; elementos=4; max_abs=0; max_rel=0

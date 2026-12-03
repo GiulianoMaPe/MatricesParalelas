@@ -1,0 +1,1 @@
+OK: h.matriz.txt; n=3; elementos=9; max_abs=0; max_rel=0

@@ -209,6 +209,39 @@ Sirve para comprobar que los scripts de medición funcionan en otra PC. Ejecutar
 en Release, con la PC en reposo, conectada a la corriente y sin otras
 mediciones.
 
+### Control integrado de las cuatro versiones
+
+En una copia limpia del commit que se desea comprobar, usar un identificador
+nuevo y ejecutar desde una sesión PowerShell del proyecto:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test_windows.ps1 -Version all -Configuration Release
+if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas Release.' }
+$id = 's10_control_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+$muestra = @{
+    Version = 'all'
+    N = 1024
+    Seed = 42
+    Configurations = @('P1_T2', 'P2_T1')
+    GoWorkers = @(1, 2)
+    OutputRoot = '.cache/s10-reproduccion'
+}
+& .\scripts\bench_windows.ps1 @muestra -CampaignId "${id}_plan" -DryRun
+if ($LASTEXITCODE -ne 0) { throw 'No se pudo generar el plan.' }
+$plan = @(Import-Csv "$($muestra.OutputRoot)/${id}_plan/plan.csv")
+if ($plan.Count -ne 36) { throw 'Se esperaban 36 corridas en el plan.' }
+& .\scripts\bench_windows.ps1 @muestra -CampaignId $id
+if ($LASTEXITCODE -ne 0) { throw 'Falló la medición de control.' }
+& .\scripts\verify_campaign.ps1 -CampaignDirectory "$($muestra.OutputRoot)/$id"
+if ($LASTEXITCODE -ne 0) { throw 'No se pudo verificar el control.' }
+```
+
+Esperado: 36 filas `OK` en seis grupos, con seis calentamientos y 30 mediciones.
+Confirmar que `verificacion.json` indique `VERIFIED`, guardar el SHA-256 de
+`mediciones.csv` y conservar el plan, entorno, resumen y logs de la corrida.
+
+### Controles por versión
+
 ```powershell
 $M = Join-Path $env:TEMP 'control_s10'
 New-Item -ItemType Directory -Force $M | Out-Null

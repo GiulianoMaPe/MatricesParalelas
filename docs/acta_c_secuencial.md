@@ -256,7 +256,7 @@ Alineado con el guion oficial de exposición ([docs/guion_exposicion.md](../docs
 | **Entregable** | [docs/acta_c_secuencial.md](acta_c_secuencial.md) |
 | **Evidencia de reproducción** | Suite de tests superada (11/11 errores controlados, 5 fixtures OK, smoke-test OK, corrida $N=512$ con validación OK en host local `YESSLY-TB14G9`) |
 | **Consistencia de datos** | 100 % concordancia entre `resumen_estadistico.csv`, `analisis_c_secuencial.md`, `informe_final.md` y `guion_exposicion.md` |
-| **Revisión cruzada** | Pendiente asignación recíproca en el equipo |
+| **Revisión cruzada** | I8 registra su dictamen en el [acta de entrega](acta_entrega.md#revisiones-cruzadas) |
 | **Coordinación y entrega** | Entregable disponible para consolidación en el acta general de entrega (I8) |
 
 ---
