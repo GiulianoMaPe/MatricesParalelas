@@ -194,3 +194,37 @@ Los procesos y archivos controlados de las pruebas no son observaciones de
 rendimiento. La batería original de I4 usa `.cmd` y debe ejecutarse en Windows;
 no se considera aprobada por una ejecución Linux. Los resultados y limitaciones
 vigentes se registran en [Sprint 7](../docs/sprints/sprint-07.md).
+
+## Sprint 8 · I4: extracción y verificación del lote go_paralelo
+
+`extract_s08_go_paralelo_test.ps1` copia una campaña real ya verificada (por
+defecto, el piloto S7 `_05` de la PC oficial) a una carpeta temporal. En cada
+caso introduce un defecto y comprueba que `scripts/extract_s08_go_paralelo.ps1`
+lo detecte con la anomalía y el estado esperados. No modifica la campaña
+original ni produce observaciones.
+
+La batería comprueba que la fase oficial exija `PCG1UL14N0` y semilla `42`,
+y que un intento incompleto con `-AllowIncomplete` preserve tanto el CSV
+como el manifiesto oficiales preexistentes. La vista incompleta solo puede
+escribirse fuera de `resultados/raw/`.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\extract_s08_go_paralelo_test.ps1
+```
+
+## Sprint 8 · I7: auditoría de dispersión y resumen provisional
+
+`tests/audit_dispersion_test.ps1` valida de forma automatizada las métricas de
+dispersión y variabilidad experimental de [`scripts/audit_dispersion.ps1`](../scripts/audit_dispersion.ps1)
+sobre el resumen provisional [`resultados/resumen/resumen_provisional.csv`](../resultados/resumen/resumen_provisional.csv):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\audit_dispersion_test.ps1
+```
+
+Comprueba:
+1. Cálculo exacto de $\text{RSD}_{\text{IQR}} = (\text{IQR} / \text{mediana}) \times 100\%$.
+2. Clasificación de estabilidad (`EXCELENTE`, `ESTABLE`, `MODERADA`, `ALTA`).
+3. Detección de dispersión alta (> 10%) en $N=1024$ ($W=2$ y $W=4$).
+4. Emisión conforme del dictamen `CONSERVAR_CONFORME` según protocolo §6.3.
+5. Exportación de reportes CSV y Markdown en codificación UTF-8 sin BOM.
