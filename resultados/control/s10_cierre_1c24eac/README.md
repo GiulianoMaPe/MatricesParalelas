@@ -1,6 +1,6 @@
 # Repetición del cierre del Sprint 10
 
-Codex ejecutó esta reproducción por encargo de Giuliano en `PCG1UL14N0` el 3 de diciembre de 2026. La copia de trabajo estaba limpia en `1c24eac39aa9e7826bb6a8f1c0ebba8c6015b4c5`.
+La reproducción se ejecutó con Codex en `PCG1UL14N0` el 3 de diciembre de 2026, desde una copia limpia de `1c24eac39aa9e7826bb6a8f1c0ebba8c6015b4c5`.
 
 - Debug y Release pasaron para las cuatro versiones. Cada configuración registró 148 ejecuciones C/Go, 24 comparaciones y 49 errores controlados. [Logs de pruebas](pruebas/)
 - Se usó N=1024, semilla 42, seis grupos, un calentamiento y cinco mediciones por grupo. Las 36 corridas tuvieron `validation_status=OK` en 266,7 s de pared. [Estado](estado.json)

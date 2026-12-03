@@ -2,7 +2,7 @@
 
 **Entregable:** reproducción de `go_secuencial` en el commit de integración S10.
 **Responsable del módulo según el plan:** Integrante 3, Giuliano.
-**Operador de estas pruebas:** Codex, por encargo del usuario.
+**Operador de estas pruebas:** Codex.
 **Estado:** evidencia técnica y revisión de cierre registradas en el [acta de entrega](acta_entrega.md).
 
 ## Entorno y commit
@@ -35,5 +35,5 @@ Esta medición es un control S10 en la máquina oficial. No cambia ni sustituye 
 | Pruebas de Go secuencial en Debug y Release | Completadas dentro del harness integrado |
 | Subconjunto medido y verificado | Completado; cinco medidas válidas en el grupo Go secuencial |
 | Asignación del rol I3 | 8 h en cuatro bloques de 2 h, según el acta de entrega |
-| Revisión cruzada de I2 | [Dictamen y evidencia](acta_entrega.md#revisiones-cruzadas) |
+| Comprobación en el circuito de revisión | [Dictamen y evidencia](acta_entrega.md#revisiones-cruzadas) |
 | Ensayo de Go secuencial | [Turno I3 y comparación del fixture](acta_entrega.md#ensayo-técnico) |

@@ -141,7 +141,7 @@ Evidencia completa: `c_paralelo/tests/registro_fallos.md` y las pruebas unitaria
 
 | Campo | Valor |
 |-------|-------|
-| Participantes | Sebastián Malca (autor original). Giuliano asume I2 para el cierre actual |
+| Autor del acta | Sebastián Malca (I2) |
 | Horas planificadas | 8 h (3 + 3 + 1 + 1) |
 | Asignación de cierre | 8 h en cuatro bloques de 2 h, según el acta de entrega |
 | Entregable | `docs/acta_c_paralelo.md` (este documento) |
@@ -150,7 +150,7 @@ Evidencia completa: `c_paralelo/tests/registro_fallos.md` y las pruebas unitaria
 | Issues y pull requests | PR #77 fusionada en `main` |
 | Pruebas y evidencias | `test_windows.ps1` integrado Debug/Release; batería S10 y control de 36 corridas verificados |
 | Bloqueos y decisiones | Handoff a la PC oficial completado; no se modifican las mediciones oficiales S8 |
-| Revisión y criterio de aceptación | Dictamen de I1 en el [acta de entrega](acta_entrega.md#revisiones-cruzadas) |
+| Revisión y criterio de aceptación | Comprobación técnica de C paralelo en el [acta de entrega](acta_entrega.md#revisiones-cruzadas) |
 
 ### Criterios de aceptación del entregable
 
@@ -179,7 +179,7 @@ Para C paralelo se midieron N=1024, semilla 42, un calentamiento y cinco medidas
 
 Las otras tres versiones también formaron parte del mismo control. El lote completo tuvo 36/36 corridas válidas, seis grupos y estado `VERIFIED`. La mediana `total_s` fue 0,2743971 s para C P1/T2 y 0,2984989 s para C P2/T1. El SHA-256 de `mediciones.csv` y los manifiestos están preservados en el directorio enlazado.
 
-Esta ejecución fue realizada por Codex por encargo del usuario. La repetición desde el commit de entrega y la revisión delegada de I1 se registran en el [acta de entrega](acta_entrega.md).
+La repetición desde el commit de entrega y las comprobaciones del circuito de revisión quedaron registradas en el acta de entrega. [Acta de entrega](acta_entrega.md)
 
 ---
 

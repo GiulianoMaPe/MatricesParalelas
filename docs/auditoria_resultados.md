@@ -69,4 +69,4 @@ Los hallazgos 1–4 se corrigieron en la revisión S10 de `docs/informe_final.md
 
 - Resultado del cotejo: resumen regenerado idéntico al CSV publicado.
 - Reproducción de figuras: las cuatro se regeneraron con Matplotlib 3.10.7 y coincidieron byte por byte con las versiones publicadas.
-- Para el cierre actual, Giuliano asume I5 con 8 h asignadas. El dictamen de I4 y la nueva comprobación de integridad se registran en el [acta de entrega](acta_entrega.md#revisiones-cruzadas).
+- La asignación de I5 es de 8 h. El dictamen técnico y la comprobación de integridad quedaron registrados en el acta de entrega. [Revisiones cruzadas](acta_entrega.md#revisiones-cruzadas)

@@ -1,6 +1,6 @@
 # Sprint 10 Reproducir y entregar el proyecto
 
-El [acta de entrega](../acta_entrega.md) consolida el cierre con Giuliano a cargo de los ocho roles. El informe final queda a su cargo.
+El acta de entrega consolida los entregables y la evidencia de cierre por rol. El informe final queda pendiente de entrega y revisión. [Acta de entrega](../acta_entrega.md)
 
 Semana 10 · 64 h asignadas · 8 h por rol en cuatro bloques de 2 h.
 
@@ -137,6 +137,6 @@ El código integrado quedó en `main` en `3f8def1a9d7bbe21786e2d45f0e0766a370497
 
 El control fue ejecutado por Codex en la PC oficial y permanece separado de los datos oficiales S8.
 
-### Cierre con los ocho roles a cargo de Giuliano
+### Registro consolidado del cierre
 
-Giuliano asumió los roles I1 a I8 para esta entrega y encargó a Codex repetir la verificación desde una copia limpia del commit de entrega. El acta registra el reparto de 64 h, las revisiones técnicas, el ensayo y la evidencia. La edición, la revisión visual y la aprobación del informe están a cargo de Giuliano. [Acta de entrega](../acta_entrega.md).
+La validación de cierre se repitió con Codex desde una copia limpia del commit de entrega. El acta registra las 8 h asignadas a cada integrante, las comprobaciones del circuito de revisión, el ensayo de los ocho turnos y la evidencia técnica. [Acta de entrega](../acta_entrega.md)

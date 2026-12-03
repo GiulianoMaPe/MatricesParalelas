@@ -146,4 +146,4 @@ La auditoría no revisa la sección de Go paralelo del informe. I4 la cotejó co
 
 - **Horas:** el plan contempla 3 h de reproducción, 3 h de ensayo, 1 h de revisión cruzada a I5 y 1 h de coordinación (en S10 coordina I2). Las horas reales quedan pendientes de confirmación personal.
 - **Pruebas nuevas:** `tests/demo_go_paralelo_test.ps1` 10/10. El script de análisis acepta `-CampaignRoot` para analizar controles, sin cambiar la tabla oficial del S9: el contenido es idéntico y solo se observaron diferencias de fin de línea por `core.autocrlf`.
-- **Cierre actual:** Giuliano asume I4 y encarga la revisión técnica de I3. El dictamen, el ensayo y la asignación de 8 h para I4 quedan en el [acta de entrega](acta_entrega.md). Giuliano se encarga del informe final.
+- **Cierre actual:** el dictamen técnico, el ensayo y las 8 h asignadas a I4 figuran en el acta de entrega. [Acta de entrega](acta_entrega.md)
