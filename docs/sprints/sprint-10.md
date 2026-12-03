@@ -30,13 +30,53 @@ Integrante 8  Comprobar que cada entregable tenga evidencia y autoría (3 h). Co
 
 Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en total. La evidencia y observaciones se registran en docs/sprints/sprint-10.md.
 
+## Avance Integrante 2 (Sebastian) — híbrido C
+
+**Estado:** acta final redactada y entregada; revisión cruzada y confirmación del revisor asignado pendientes. Plan y handoff en [`docs/acta_c_paralelo.md`](../acta_c_paralelo.md).
+
+### Entregado
+
+- `docs/acta_c_paralelo.md`: acta final de C paralelo con la reproducción del híbrido, comprobación de procesos e hilos, guion de demostración y explicación de errores recuperables del programa.
+- Evidencia citada: `c_paralelo/status.json` (`algorithm=implemented`, `validation=passed`), `c_paralelo/README.md`, `docs/diagnostico_c_paralelo.md`, `docs/analisis_c_paralelo.md`, `c_paralelo/tests/registro_fallos.md`, `docs/sprints/sprint-08-i02-plan.md`, `docs/sprints/sprint-07-i02-plan.md`.
+- Pilotos S7 verificados como referencia: `s07_windows_20261117_piloto_05` y `s07_windows_20261117_reproduccion_06` (commit `97ccc98...`, 198 observaciones cada uno).
+
+### Pendiente (bloqueo de entorno)
+
+Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalación requiere permisos de administrador no disponibles. Por tanto:
+
+- La **ejecución runtime** del híbrido y la comprobación empírica de procesos e hilos quedan pendientes en la PC oficial (`PCG1UL14N0`, Ryzen 5 3600, MSVC 14.44, Windows SDK 10.0.26100, MS-MPI 10.1.12498.52). Procedimiento exacto en `docs/sprints/sprint-08-i02-plan.md` §5.3.
+- El CSV oficial de campaña S8 (`resultados/raw/c_paralelo.csv`) no se generó; depende de la PC oficial.
+
+### Horas
+
+| Bloque | Horas | Estado |
+|--------|-------|--------|
+| Reproducir híbrido y comprobar procesos e hilos | 3 h | Documentado en el acta (runtime pendiente) |
+| Ensayo de demostración y errores recuperables | 3 h | Documentado en el acta |
+| Revisión cruzada | 1 h | Pendiente (revisor asignado) |
+| Coordinación Sprint 10 (I2 coordina) | 1 h | Pendiente |
+
+
 ## Registro de cierre
 
-- Participantes y horas reales: pendiente.
-- Issues y pull requests: pendiente.
-- Pruebas y evidencias: pendiente.
-- Bloqueos y decisiones: pendiente.
-- Revision y criterio de aceptacion: pendiente.
+
+- Participantes y horas reales:
+  - Integrante 1 (Yessly): 6 h reales (3 h de reproducción y verificación funcional de C secuencial usando solo su guía funcional + 3 h de verificación de consistencia con el informe final, síntesis técnica del algoritmo para el ensayo de exposición y redacción de `docs/acta_c_secuencial.md`). Revisión cruzada (1 h) y coordinación (1 h) pendientes para completar las 8 h del sprint.
+- Issues y pull requests: pendiente (PR de la rama `feature/s10-i01-acta-c-secuencial` a `main`).
+- Pruebas y evidencias:
+  - Ejecución limpia de `scripts/test_windows.ps1 -Version c_secuencial` en Debug y Release: 11/11 errores controlados, 5/5 fixtures verificados bit a bit con `compare_results.ps1`, contratos de memoria/LCG validados y autocomprobación `--smoke-test` exitosa.
+  - Corrida de verificación funcional con `--n 512 --seed 42` generando fila estándar de 20 columnas con `validation_status = OK` en host local `YESSLY-TB14G9`.
+  - Auditoría de consistencia al 100 % entre `resumen_estadistico.csv` (campaña congelada `s08_oficial_integrada_03`), `docs/analisis_c_secuencial.md`, `docs/informe_final.md` y `docs/guion_exposicion.md` (medianas de 0.0237804 s en N=512, 0.2029335 s en N=1024 y 3.8167853 s en N=2048).
+- Bloqueos y decisiones:
+  - Se formalizó que la reproducción local en `YESSLY-TB14G9` valida reproducibilidad de la compilación, paso de tests y determinismo numérico, sin alterar las medianas oficiales congeladas obtenidas en el nodo canónico `PCG1UL14N0`.
+  - Se documentó el entregable [docs/acta_c_secuencial.md](../acta_c_secuencial.md) como soporte formal de aceptación de I1.
+- Revision y criterio de aceptacion: pendiente (revisión cruzada recíproca con el revisor asignado).
+### Registro individual · Integrante 2 (Sebastian)
+- Participantes y horas reales: pendiente (I2: 6 h documentadas, 2 h de revisión/coordinación pendientes).
+- Issues y pull requests: pendiente (PR de esta rama a `main`).
+- Pruebas y evidencias: pendiente (ejecución runtime en PC oficial).
+- Bloqueos y decisiones: falta MSVC/MS-MPI en esta PC; no se simulan datos; handoff a PC oficial.
+- Revision y criterio de aceptacion: pendiente (revisión cruzada del revisor asignado sobre `docs/acta_c_paralelo.md`).
 
 ## Registro individual · Integrante 5 · Fernando Saire
 
