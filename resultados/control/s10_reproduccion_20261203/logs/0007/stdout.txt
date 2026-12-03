@@ -1,0 +1,2 @@
+timestamp,version,commit,hostname,cpu_model,ram_gb,os_version,configuration,n,seed,processes,threads,observed_threads,workers,gomaxprocs,repetition,is_warmup,kernel_s,total_s,validation_status
+2026-12-03T22:50:56Z,c_secuencial,3f8def1a9d7bbe21786e2d45f0e0766a37049704,PCG1UL14N0,AMD Ryzen 5 3600 6-Core Processor              ,15.912,Windows 10 Pro build 26300.9974,Release,1024,42,1,1,1,1,1,1,false,0.190929300,0.191944000,OK

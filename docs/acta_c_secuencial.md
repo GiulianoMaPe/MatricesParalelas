@@ -33,7 +33,7 @@ El módulo `c_secuencial` constituye la **línea base canónica y monohilo** del
 
 - **Estándar y compilación:** C11 (`/std:c11`), compilado con MSVC en modo `Release` (`/O2 /MD /fp:precise /W4 /WX /MACHINE:X64`), sin dependencias de OpenMP ni MS-MPI.
 - **Distribución de datos:** Matrices densas almacenadas en un buffer unidimensional contiguo por filas (*row-major layout*) de elementos `double` (8 bytes, IEEE-754), indexadas aritméticamente como `data[i * n + j]`.
-- **Núcleo de cálculo (`matrix_accumulate`):** Bucles anidados en orden canónico **`i, k, j`**, asegurando acceso contiguo con paso unitario (*stride-1*) sobre las filas de $B$ y $C$ en el bucle interno, lo que facilita la autovectorización SIMD (AVX2/FMA) por el compilador MSVC.
+- **Núcleo de cálculo (`matrix_accumulate`):** Bucles anidados en orden canónico **`i, k, j`**, con acceso contiguo con paso unitario (*stride-1*) sobre las filas de $B$ y $C$ en el bucle interno. Ese patrón permite vectorización automática, pero la compilación no especifica `/arch:AVX2` y no se inspeccionaron las instrucciones emitidas; esta acta no atribuye el rendimiento a AVX2/FMA.
 - **Límites de memoria preventivos:** Constante `MATRIX_MAX_N = 4096`. Validación preventiva mediante `matrix_validate_dimension` y `matrix_validate_buffer_capacity` que garantiza que la reserva de $k=4$ buffers no desborde `SIZE_MAX` ni `PTRDIFF_MAX`.
 - **Cronometría segregada:** Temporizador de alta resolución Win32 `QueryPerformanceCounter` y `QueryPerformanceFrequency` (`timer.c`), separando estrictamente `total_s` (incluye la puesta a cero de $C$ con `memset` en `matrix_clear`) de `kernel_s` (acumulación pura $C += A \times B$).
 - **Validación determinista:** Comprobación celda a celda contra una referencia independiente ejecutada en orden canónico $i \to j \to k$, completamente externa a los intervalos cronometrados, bajo tolerancia $|C_{\text{calc}} - C_{\text{ref}}| \le 10^{-9} + 10^{-9} |C_{\text{ref}}|$.
@@ -231,18 +231,18 @@ Alineado con el guion oficial de exposición ([docs/guion_exposicion.md](../docs
 
 2. **Arquitectura del núcleo de acumulación y localidad espacial:**
    - En lugar del bucle tradicional $i \to j \to k$ (que provoca accesos dispersos por columnas en la matriz $B$), `c_secuencial` adopta el orden **`i -> k -> j`** (`matrix_accumulate`).
-   - Al iterar sobre $j$ en el bucle más interno, los punteros a $B[k, j]$ y $C[i, j]$ se desplazan linealmente con paso unitario por celdas contiguas en memoria. El valor escalar $A[i, k]$ se carga una sola vez en un registro de CPU, lo que permite al compilador MSVC emitir instrucciones vectoriales SIMD AVX2 de 256 bits (operando 4 `double` simultáneamente por ciclo).
+   - Al iterar sobre $j$ en el bucle más interno, los punteros a $B[k, j]$ y $C[i, j]$ se desplazan linealmente por celdas contiguas. El valor escalar $A[i, k]$ se carga una vez por iteración del bucle medio. El patrón es favorable a la vectorización automática; no se inspeccionó el binario y `/arch:AVX2` no figura en las opciones efectivas, por lo que no se afirma que se hayan emitido instrucciones AVX2.
 
 3. **Separación de cronometraje e instrumentación no invasiva:**
    - Uso de `QueryPerformanceCounter` y `QueryPerformanceFrequency` para garantizar resolución submicrosegundo monotónica.
    - Segregación estricta entre `total_s` (que incluye `matrix_clear` mediante `memset`) y `kernel_s` (acumulación pura).
    - La comprobación numérica (tolerancia $10^{-9}$ celda a celda contra el algoritmo de control $i \to j \to k$) se ejecuta completamente fuera de ambos cronómetros.
 
-4. **Escalabilidad observada y fenómeno *memory-bound* en $N=2048$:**
+4. **Escalabilidad observada y posible presión de memoria en $N=2048$:**
    - En $N=512$, C secuencial alcanza **11.29 GFLOP/s** con un tiempo de **23.780 ms** ($0.0237804\text{ s}$), beneficiándose de que las matrices ocupan solo $6\text{ MiB}$ y caben holgadamente en la memoria caché L3 ($32\text{ MiB}$).
    - En $N=1024$, el tiempo es de **202.934 ms** ($0.2029335\text{ s}$), con un factor de escalado de $8.53\times$ respecto a $N=512$, cercano al factor teórico ideal de $8\times$.
    - En $N=2048$, el tiempo se dispara a **3816.785 ms** ($3.8167853\text{ s}$), representando un factor empírico de **18.81×** frente a $N=1024$ y una caída del rendimiento a **4.50 GFLOP/s** (más de un 60 % de degradación).
-   - *Justificación técnica:* Las tres matrices para $N=2048$ suman $96\text{ MiB}$ (más los $32\text{ MiB}$ de referencia), desbordando la caché L3 y convirtiendo el cómputo en un proceso limitado por el ancho de banda y latencia de la memoria principal DRAM (*memory-bound*), en ausencia de técnicas de particionamiento en bloques bidimensionales (*cache tiling*).
+   - *Hipótesis:* Las tres matrices para $N=2048$ suman $96\text{ MiB}$ y el buffer de referencia añade $32\text{ MiB}$, por encima de los $32\text{ MB}$ de caché L3 del Ryzen 5 3600. El tamaño hace plausible que la jerarquía de memoria contribuya a la caída de GFLOP/s; no se midieron fallos de caché ni ancho de banda, así que la campaña no demuestra que el kernel sea limitado por DRAM.
 
 ---
 

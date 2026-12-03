@@ -5,7 +5,7 @@
 **Sprint:** 10 (Semana 10) · **Integrante 2:** Sebastian Malca  
 **Módulo:** `c_paralelo` (híbrido C con MS-MPI + OpenMP)  
 **Entregable:** Acta final C paralelo · Ubicación: `docs/acta_c_paralelo.md`  
-**Estado del sprint:** Ejecución y revisión pendientes por el equipo.
+**Estado del sprint:** ejecución funcional, integración y reproducción S10 completadas; aceptación humana final pendiente.
 
 ---
 
@@ -91,7 +91,7 @@ La comprobación se basa en la evidencia ya integrada en el repositorio (esta PC
 
 **Datos de pilotos verificados (S7):** `s07_windows_20261117_piloto_05` y `s07_windows_20261117_reproduccion_06`, cada una con 198 observaciones y 33 grupos, commit `97ccc981e9068d8ec0753cd8a4b7572a6bece34d`, Ryzen 5 3600, 6 núcleos físicos, Windows 11, MSVC/MS-MPI, Release. El diagnóstico S8-I2 sobre el piloto S7 arrojó `VERIFIED_PILOT`, 108 filas, 18 grupos, 0 anomalías críticas.
 
-**Límite de esta entrega:** esta estación de trabajo (`DESKTOP-JIHSDJ6`) no tiene `cl.exe`, Windows SDK ni `mpiexec.exe`, y su instalación requiere permisos de administrador no disponibles. Por tanto, la **ejecución runtime** del híbrido y la comprobación empírica de procesos e hilos quedan pendientes en la PC oficial (`PCG1UL14N0`, Ryzen 5 3600, MSVC 14.44, Windows SDK 10.0.26100, MS-MPI 10.1.12498.52). El procedimiento exacto está en `docs/sprints/sprint-08-i02-plan.md` §5.3.
+**Bloqueo inicial, resuelto en Sprint 10:** esta estación (`DESKTOP-JIHSDJ6`) no tiene `cl.exe`, Windows SDK ni `mpiexec.exe`. El handoff se completó en la PC oficial `PCG1UL14N0`; el anexo S10 al final de esta acta registra la ejecución runtime y la comprobación empírica de procesos e hilos.
 
 ---
 
@@ -141,21 +141,21 @@ Evidencia completa: `c_paralelo/tests/registro_fallos.md` y las pruebas unitaria
 
 | Campo | Valor |
 |-------|-------|
-| Participantes | Integrante 2 — Sebastian Malca (autor); revisor asignado pendiente |
+| Participantes | Integrante 2 — Sebastian Malca (autor); aceptación final del equipo pendiente |
 | Horas planificadas | 8 h (3 + 3 + 1 + 1) |
-| Horas reales | Pendiente de registrar |
+| Horas reales de I2 | Pendientes de confirmación personal |
 | Entregable | `docs/acta_c_paralelo.md` (este documento) |
-| Evidencia de procesos/hilos | §3.2 (estática + pilotos S7 verificados); runtime pendiente en PC oficial |
+| Evidencia de procesos/hilos | Anexo S10: control `s10_reproduccion_20261203` verificado en la PC oficial; P1/T2 y P2/T1 observados |
 | Evidencia de errores recuperables | §4.2 + `c_paralelo/tests/registro_fallos.md` |
-| Issues y pull requests | Pendiente (PR a `main` desde esta rama) |
-| Pruebas y evidencias | Pilotos S7 05 y 06 verificados; campaña oficial S8 pendiente |
-| Bloqueos y decisiones | No MSVC/MS-MPI en esta PC; no se simulan datos; handoff a PC oficial (`docs/sprints/sprint-08-i02-plan.md` §5.3) |
-| Revisión y criterio de aceptación | Pendiente: revisión cruzada (1 h) y confirmación del revisor asignado |
+| Issues y pull requests | PR #77 fusionada en `main` |
+| Pruebas y evidencias | `test_windows.ps1` integrado Debug/Release; batería S10 y control de 36 corridas verificados |
+| Bloqueos y decisiones | Handoff a la PC oficial completado; no se modifican las mediciones oficiales S8 |
+| Revisión y criterio de aceptación | Revisión humana del acta, horas reales y aceptación del equipo pendientes |
 
-### Criterios de aceptación del entregable (pendiente de confirmación por el revisor)
+### Criterios de aceptación del entregable
 
-- [ ] Acta redactada con reproducción del híbrido y comprobación de procesos e hilos (§3).
-- [ ] Acta incluye ensayo de demostración y explicación de errores recuperables (§4).
+- [x] Acta redactada con reproducción del híbrido y comprobación de procesos e hilos (§3 y anexo S10).
+- [x] Acta incluye ensayo de demostración y explicación de errores recuperables (§4).
 - [ ] Revisión cruzada registrada (1 h).
 - [ ] Coordinación del Sprint 10 registrada (1 h).
 - [ ] Horas reales registradas en este acta.
@@ -165,9 +165,24 @@ Evidencia completa: `c_paralelo/tests/registro_fallos.md` y las pruebas unitaria
 
 ## 6. Notas y handoff
 
-- La implementación del híbrido está completa en código (`status.json`: `algorithm=implemented`, `validation=passed`). Lo que falta para cerrar definitivamente es la **ejecución runtime en un entorno con MSVC, Windows SDK y MS-MPI** y la revisión formal del revisor asignado.
-- El CSV oficial de campaña S8 (`resultados/raw/c_paralelo.csv`) no se generó en esta PC; depende de la PC oficial (`docs/sprints/sprint-08-i02-plan.md` §10, ítem pendiente).
+- La implementación del híbrido está completa en código (`status.json`: `algorithm=implemented`, `validation=passed`) y su ejecución runtime quedó verificada en el control S10 del anexo.
+- El CSV histórico `resultados/raw/c_paralelo.csv` de la campaña oficial S8 no se generó. El control S10 es evidencia separada y no reemplaza ni altera la campaña S8.
 - No se inventaron horas reales, observaciones de medición ni resultados de ejecución. Toda la evidencia citada existe en el repositorio o está claramente marcada como pendiente.
+
+## 7. Actualización S10: reproducción runtime en la PC oficial
+
+El 3 de diciembre de 2026 se ejecutó la campaña de control [`s10_reproduccion_20261203`](../resultados/control/s10_reproduccion_20261203/README.md) en `PCG1UL14N0`, desde un worktree limpio de `main` en el commit `3f8def1a9d7bbe21786e2d45f0e0766a37049704`. El entorno tenía MSVC 14.44.35207, Windows SDK 10.0.26100.0 y MS-MPI 10.1.12498.52.
+
+Para C paralelo se midieron N=1024, semilla 42, un calentamiento y cinco medidas por configuración:
+
+| Configuración | Procesos esperados/observados | Hilos esperados/observados | Estado |
+| --- | ---: | ---: | --- |
+| P1/T2 | 1/1 | 2/2 | 6/6 corridas con `validation_status=OK` |
+| P2/T1 | 2/2 | 1/1 | 6/6 corridas con `validation_status=OK` |
+
+Las otras cuatro versiones también formaron parte del mismo control; el lote completo tuvo 36/36 corridas válidas, seis grupos y estado `VERIFIED`. La mediana `total_s` fue 0,2743971 s para C P1/T2 y 0,2984989 s para C P2/T1. El SHA-256 de `mediciones.csv` y los manifiestos están preservados en el directorio enlazado.
+
+Esta ejecución fue realizada por Codex por encargo del usuario. Completa la evidencia técnica de runtime; no constituye revisión cruzada ni aceptación personal de I2 o del equipo. Las horas reales y la revisión humana siguen pendientes de registro.
 
 ---
 

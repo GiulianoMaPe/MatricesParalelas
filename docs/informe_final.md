@@ -1,11 +1,10 @@
 # Informe Técnico Final: Evaluación Experimental y Comparativa de Rendimiento en Multiplicación de Matrices Densas Cuadradas: Híbrido C (MPI + OpenMP) vs. Concurrente Go (Goroutines + Canales)
 
-> Borrador de integración del PR #71. La versión revisada para la entrega se
-> conserva en el Google Docs del equipo. Consultar el [acta del Sprint 9](sprints/sprint-09.md).
+> Revisión técnica del Sprint 10, 3 de diciembre de 2026. Se incorporaron las correcciones de la auditoría de resultados. La aceptación de entrega corresponde al equipo y queda registrada en el [cierre del Sprint 10](sprints/sprint-10.md).
 
 **Curso:** Computación Paralela y Distribuida  
-**Semestre:** 2026-II · Sprint 9  
-**Fecha:** 26 de Noviembre de 2026  
+**Semestre:** 2026-II · Sprint 10
+**Fecha:** 3 de diciembre de 2026
 **Equipo de Trabajo:**
 - **Integrante 1:** C Secuencial y Gobernanza
 - **Integrante 2 (Sebastián Malca):** Rendimiento C Paralelo Híbrido
@@ -22,11 +21,11 @@
 
 Este estudio presenta una evaluación empírica rigurosa del rendimiento, escalabilidad y sobrecostes de coordinación en la multiplicación de matrices densas cuadradas ($A 	imes B = C$), contrastando una implementación nativa en lenguaje C compilado (modelo híbrido de memoria distribuida con MPI y memoria compartida con OpenMP) frente a una implementación administrada en lenguaje Go (modelo CSP con goroutines y canales). Todas las evaluaciones se llevaron a cabo bajo un estricto protocolo determinista (Protocolo v1.3) con generación pseudoaleatoria sincronizada (semilla 42) y tamaños de matriz $N \in \{512, 1024, 2048\}$ en una plataforma de cómputo homogénea y controlada (AMD Ryzen 5 3600 de 6 núcleos físicos, Windows 11 Pro).
 
-La campaña oficial congelada (`s08_oficial_integrada_03`), compuesta por 198 ejecuciones válidas distribuidas en 33 grupos experimentales (con 5 réplicas medidas y 1 corrida previa de calentamiento descartada), permitió obtener conclusiones no paramétricas sólidas sustentadas en medianas y rangos intercuartílicos (IQR). Los hallazgos principales revelan que:
-1. **Rendimiento Absoluto:** C supera a Go en tiempo total en todas las dimensiones y configuraciones paralelas equivalentes (ratios Go/C de 1.11× a 3.80×).
-2. **Impacto de la Jerarquía de Memoria:** La ventaja de C decrece marcadamente al aumentar $N$ (Go/C pasa de 3.80× en $N=512$ a 1.65× en $N=2048$), como consecuencia de una severa caída en los GFLOPS de C (de 11.3 a 4.5 GFLOPS), atribuible al desbordamiento de las cachés L1/L2/L3 frente al tamaño de los datos ($128\text{ MiB}$ totales para $N=2048$).
-3. **Escalabilidad y Eficiencia:** Go demuestra una escalabilidad paralela más consistente ($E$ entre 0.60 y 0.71 para $W \in \{1, 2, 4\}$) que C ($E$ entre 0.25 y 0.75), aunque Go opera sobre una base secuencial de menor rendimiento computacional.
-4. **Topología de Procesos en C:** Con un presupuesto de 4 unidades de ejecución ($P \times T = 4$), la configuración puramente de memoria compartida ($P=1, T=4$) resulta óptima frente a la de memoria distribuida pura ($P=4, T=1$), confirmando la penalización por paso de mensajes inter-proceso mediante memoria compartida emulada en un único nodo.
+La campaña oficial congelada (`s08_oficial_integrada_03`) contiene 198 corridas en 33 grupos: 33 calentamientos y 165 mediciones válidas, cinco por grupo. El análisis usa medianas e intervalos intercuartílicos (IQR) de las cinco mediciones válidas. Los resultados principales son:
+1. **Rendimiento absoluto:** C registró menor tiempo total que Go en las 18 parejas paralelas con el mismo presupuesto; el cociente Go/C va de 1.11× a 2.40×. En las referencias secuenciales, el cociente va de 1.65× a 3.80×.
+2. **Tamaño de los datos:** La ventaja de C disminuye al crecer $N$: en la comparación secuencial, Go/C pasa de 3.80× en $N=512$ a 1.65× en $N=2048$, mientras los GFLOPS de C bajan de 11.3 a 4.5. En $N=2048$, los buffers de A, B y C suman 96 MiB, por encima de los 32 MiB de caché L3 del Ryzen 5 3600. Esta diferencia de capacidad es compatible con presión de memoria, pero la campaña no midió contadores de caché y no establece esa causa.
+3. **Escalabilidad y eficiencia:** Go alcanza eficiencias de 0.60 a 0.71 y C de 0.25 a 0.75. Cada eficiencia se calcula contra la referencia secuencial del mismo lenguaje; por eso no mide el tiempo absoluto de un lenguaje frente al otro.
+4. **Topología de C:** Con $P \times T=4$, P1/T4 tuvo la menor mediana y P4/T1 la mayor en los tres tamaños. En $N=512$ la diferencia queda dentro del IQR de P1/T4; en $N=1024$ y $N=2048$ supera el IQR. La campaña no demuestra una superioridad estadística de P1/T4 para los tres tamaños.
 
 ---
 
@@ -57,7 +56,7 @@ En nuestro proyecto, la arquitectura implementada en C adopta un enfoque híbrid
 1. **Nivel Superior (MPI):** Particionado 1D por bloques contiguos de filas mediante `MPI_Scatterv` y difusión de la matriz $B$ completa mediante `MPI_Bcast`.
 2. **Nivel Inferior (OpenMP):** Distribución de las filas locales asignadas entre $T$ hilos mediante `#pragma omp parallel for schedule(static)`.
 
-Nuestros hallazgos experimentales validan empíricamente el modelo de costes de Quintin et al.: dentro de un único nodo con presupuesto $P \times T = 4$, la variante $P=1, T=4$ (cero sobrecoste MPI, pura memoria compartida) supera sistemáticamente a $P=4, T=1$ (4 procesos MPI independientes), debido a que $P=4$ incurre en transferencias redundantes de $B$ y llamadas colectivas de sincronización que degradan la eficiencia.
+En el nodo único con presupuesto $P \times T=4$, P1/T4 tuvo menor mediana que P4/T1 en los tres tamaños. En $N=512$ la diferencia fue menor que el IQR de P1/T4; en $N=1024$ y $N=2048$ la separación superó el IQR. El patrón es compatible con costes adicionales de coordinación y replicación de datos entre rangos, pero esta campaña no separa ni mide sus contribuciones.
 
 ### 2.2 Hérault, Robert, Bosilca y Dongarra (IEEE ScalA 2019)
 *Referencia:* T. Hérault, Y. Robert, G. Bosilca, and J. Dongarra, "Generic Matrix Multiplication for Multi-GPU Accelerated Distributed-Memory Platforms over PaRSEC," in *Proceedings of the Workshop on Exascale Multi/Many Core Computing Systems (ScalA)*, 2019, pp. 33–41. DOI: [10.1109/ScalA49573.2019.00010](https://doi.org/10.1109/ScalA49573.2019.00010).
@@ -133,9 +132,9 @@ La implementación secuencial en C representa la cota superior teórica de optim
 | 2048 | 3.812337 | 3.816785 | 0.099579 | 2.61% | 4.50 |
 
 **Análisis técnico:**
-- El orden $i \to k \to j$ permite que el compilador MSVC aplique autovectorización SIMD mediante instrucciones AVX2 de 256 bits, alcanzando 11.29 GFLOPS en $N=512$.
+- El orden $i \to k \to j$ recorre contiguamente las columnas de B y C. La compilación usa MSVC `/O2` y no especifica `/arch:AVX2`; en x64 MSVC documenta SSE2 como arquitectura predeterminada [7]. No se inspeccionaron las instrucciones emitidas, por lo que el rendimiento medido no se atribuye a AVX2 ni a una anchura SIMD concreta.
 - Al incrementar la dimensión a $N=2048$, el tiempo se multiplica por un factor de **18.8×** (muy por encima del factor teórico de 8.0× propio de $O(N^3)$), provocando una caída estrepitosa del rendimiento a **4.50 GFLOPS** (una pérdida de más del 60% de eficiencia computacional).
-- Este fenómeno se explica por la capacidad de la memoria caché: mientras que para $N=512$ las tres matrices suman $6\text{ MiB}$ (ajustándose holgadamente a la caché L3 unificada de $32\text{ MiB}$ del Ryzen 5), para $N=2048$ las matrices suman $96\text{ MiB}$, saturando la caché y degradando el cómputo al ancho de banda de la memoria DRAM.
+- Para $N=512$, los buffers de A, B y C suman 6 MiB; para $N=2048$ suman 96 MiB. AMD especifica 32 MB de caché L3 para el Ryzen 5 3600 [6]. El tamaño mayor excede esa capacidad y es compatible con presión de memoria, pero la campaña no midió fallos de caché ni ancho de banda y no demuestra que expliquen la caída de GFLOPS.
 
 ### 4.2 C Paralelo Híbrido MPI + OpenMP (Responsable: I2)
 La versión paralela en C evalúa la partición 1D entre $P$ procesos MPI y $T$ hilos OpenMP, con combinaciones dentro del presupuesto de $P \times T \in \{1, 2, 4\}$.
@@ -179,7 +178,7 @@ La referencia secuencial en Go implementa el mismo algoritmo $i \to k \to j$ sob
 
 **Análisis técnico:**
 - **Estabilidad Impecable:** La dispersión relativa es extraordinariamente baja en todas las pruebas ($RSD_{IQR} < 1.76\%$), lo que demuestra que el recolector de basura (*garbage collector*) de Go no interfirió en el intervalo de cronometraje al no existir asignaciones dinámicas en el bucle interior.
-- **Consistencia de GFLOPS:** A diferencia de C, donde los GFLOPS cayeron más del 60%, Go mantiene un rendimiento casi constante de **2.73 a 2.97 GFLOPS** a través de todas las dimensiones. Esto se debe a que el código generado por el compilador de Go no realiza vectorización AVX2 agresiva como MSVC, manteniéndose limitado por la tasa de instrucciones escalares y no por la saturación de ancho de banda de la caché.
+- **Consistencia de GFLOPS:** Go registra entre **2.73 y 2.97 GFLOPS** en las dimensiones medidas, mientras C cae de 11.29 a 4.50 GFLOPS. La campaña no inspeccionó ni comparó las instrucciones generadas por ambos compiladores; no permite atribuir esta diferencia a vectorización, instrucciones escalares o ancho de banda.
 - **Sobrecoste de Vaciado:** La diferencia `total_s - kernel_s` fue de $0.0\text{ ms}$ en $N=512$, $1.0\text{ ms}$ en $N=1024$ y $4.6\text{ ms}$ en $N=2048$, confirmando que la inicialización de la matriz de salida tiene un impacto despreciable.
 
 ### 4.4 Go Paralelo con Workers (Responsable: I4)
@@ -198,8 +197,8 @@ La versión paralela en Go implementa un pool fijo de $W$ *workers* coordinados 
 | 2048 | 4 | 2.492050 | 2.497084 | **2.522** | **3.549** | **0.630** | **6.88** |
 
 **Análisis técnico:**
-- **Escalabilidad Cuasi-Lineal respecto a $W=1$:** Al evaluar el speedup relativo respecto a la versión de 1 worker ($S_{W1}$), Go alcanza un excelente factor de **1.94× a 1.98×** con 2 workers, y de **3.55× a 3.85×** con 4 workers (eficiencias relativas entre 88% y 96%).
-- **El Coste de la Firma con Punteros:** Respecto a la referencia secuencial, $W=1$ exhibe un speedup de solo 0.671 a 0.711 (es un 41% a 49% más lento). El diagnóstico exhaustivo de desensamblado realizado por I4 reveló la causa raíz: la firma de la función en Go paralelo recibía punteros a la estructura de la matriz en lugar de copias por valor del descriptor de slice, provocando que el compilador introduzca cuatro recargas redundantes de cabecera en cada iteración del bucle, impidiendo optimizaciones avanzadas de registros.
+- **Escalabilidad respecto a $W=1$:** Al evaluar el speedup relativo respecto a la versión de 1 worker ($S_{W1}$), Go alcanza factores de **1.94× a 1.98×** con 2 workers y de **3.55× a 3.85×** con 4 workers. Las eficiencias relativas observadas van de **89% a 99%**.
+- **Firma del kernel Go:** El análisis de I4 observó recargas repetidas de la cabecera del slice en el ensamblador del kernel. Es una característica del código inspeccionado; los datos de la campaña no aíslan su efecto ni prueban que explique por sí sola las diferencias de tiempo.
 
 ---
 
@@ -226,12 +225,12 @@ La siguiente tabla sintetiza la comparación directa entre C y Go bajo condicion
 ### 5.2 Conclusiones Verificables Consolidadas (C1 a C6)
 A partir de los datos trazables de la campaña oficial, se establecen seis conclusiones científicas fundamentales:
 
-1. **C1 (Supremacía en Tiempo Absoluto):** El lenguaje C es sistemáticamente más rápido que Go en tiempo total en todas las configuraciones evaluadas (los ratios de tiempo Go/C oscilan entre **1.11×** y **3.80×**). No existe ninguna configuración donde Go supere a C en velocidad bruta de cálculo.
-2. **C2 (Erosión de la Ventaja con el Tamaño):** La brecha de rendimiento entre C y Go disminuye drásticamente a medida que la matriz crece: en secuencial, el ratio cae de **3.80×** ($N=512$) a **3.58×** ($N=1024$) y finalmente a **1.65×** ($N=2048$). La causa fundamental radica en que C sufre un cuello de botella por ancho de banda de memoria al desbordar la caché L3 ($96\text{ MiB}$ en $N=2048$), mientras que Go, al operar a una tasa de instrucciones escalares más contenida, mantiene una demanda de memoria más uniforme.
+1. **C1 (Tiempo absoluto):** C registró menor `total_s` que Go en las tres referencias secuenciales y en las 18 parejas paralelas con el mismo presupuesto. Go/C va de **1.65× a 3.80×** en secuencial y de **1.11× a 2.40×** en paralelo.
+2. **C2 (Cambio con el tamaño):** En secuencial, Go/C disminuye de **3.80×** ($N=512$) a **1.65×** ($N=2048$), mientras los GFLOPS de C bajan de **11.29 a 4.50**. Los buffers de A, B y C suman 96 MiB en $N=2048$, frente a 32 MB de L3 [6]. La presión de memoria es una explicación posible; no se midieron contadores de caché ni ancho de banda.
 3. **C3 (Eficiencia Paralela Relativa):** Go paralelizado con goroutines escala con una eficiencia interna mayor ($E$ entre 0.60 y 0.71) que el híbrido C ($E$ entre 0.25 y 0.75). Sin embargo, este mayor escalamiento relativo ocurre sobre una base secuencial considerablemente más lenta.
-4. **C4 (Topología Óptima en C):** Con un presupuesto constante de 4 unidades de ejecución ($P \times T = 4$), la configuración de pura memoria compartida ($P=1, T=4$) es estrictamente superior en los tres tamaños a la partición por procesos MPI ($P=4, T=1$). El paso de mensajes inter-proceso en una sola máquina añade sobrecostes que no se amortizan con la carga de trabajo asignada.
-5. **C5 (Sobrecoste Inicial de Concurrencia):** Ejecutar la versión paralela con un único recurso de cómputo ($P=1, T=1$ en C; $W=1$ en Go) resulta paradójicamente más lento que ejecutar la versión secuencial nativa (penalizaciones de $1.33\times$ a $2.47\times$ en C, y de $1.41\times$ a $1.49\times$ en Go). En C, el tiempo de comunicación (`total_s - kernel_s`) representa menos del 2%, demostrando que la degradación procede de la inicialización de estructuras del framework y pérdida de optimizaciones del compilador, no del paso de mensajes.
-6. **C6 (Impacto Crítico de la Generación de Código):** Las diferencias absolutas observadas responden en gran medida a la capacidad de vectorización SIMD del compilador (MSVC AVX2 en C vs código escalar en Go) y a patrones de bajo nivel en el uso de memoria (recargas de cabecera de slice en Go paralelo), más que a una limitación intrínseca del paradigma de concurrencia.
+4. **C4 (Topología de C):** Con $P \times T=4$, P1/T4 tuvo la menor mediana y P4/T1 la mayor en los tres tamaños. En $N=512$ la diferencia queda dentro del IQR de P1/T4; en $N=1024$ y $N=2048$ supera el IQR. El resultado no demuestra una superioridad estadística para los tres tamaños ni identifica por separado los costes de MPI.
+5. **C5 (Paralelismo con un recurso):** P1/T1 en C y W1 en Go registran tiempos mayores que sus referencias secuenciales: C entre 1.33× y 2.47×, Go entre 1.41× y 1.49×. En C, `kernel_s` representa entre 98% y 99.7% de `total_s`; esta proporción ubica la mayor parte del tiempo medido dentro del kernel, pero no identifica por sí sola la causa de la diferencia.
+6. **C6 (Detalles de implementación):** El análisis de I4 observó recargas repetidas de la cabecera del slice en el ensamblador del kernel Go. La campaña no aisló el efecto de ese detalle ni comparó sistemáticamente las instrucciones generadas por C y Go; los datos no justifican atribuirles toda la diferencia de rendimiento.
 
 ---
 
@@ -256,7 +255,7 @@ Para mantener el rigor académico del estudio, se reconocen explícitamente las 
 
 ### 7.1 Validez Interna
 - **Resolución Temporal en Tiempos Cortos:** Para $N=512$, las ejecuciones con 4 hilos en C concluyen en menos de $17\text{ ms}$. Si bien el temporizador de alta resolución de Windows (`QueryPerformanceCounter`) ofrece una precisión sub-microsegundo, la interferencia del planificador del sistema operativo puede introducir variaciones porcentuales visibles en muestras pequeñas.
-- **Ausencia de Contadores de Hardware:** Las hipótesis sobre saturación de caché L3 y ancho de banda de memoria se deducen a partir de los tiempos de ejecución y tamaños teóricos de memoria ($96\text{ MiB}$ en $N=2048$ frente a $32\text{ MiB}$ de caché L3). No se dispuso de instrumentación PAPI o contadores de hardware para medir fallos de caché (*cache misses*) directamente.
+- **Ausencia de contadores de hardware:** En $N=2048$, los buffers de A, B y C suman 96 MiB y superan los 32 MB de L3 del Ryzen 5 3600 [6]. Esto hace plausible la presión de memoria, pero no se midieron fallos de caché (*cache misses*) ni ancho de banda para comprobarla.
 - **Telemetría Térmica y Frecuencia Dinámica:** Los procesadores AMD Ryzen ajustan dinámicamente su frecuencia de reloj (*Precision Boost*) según la temperatura y la carga de los núcleos. No se registraron curvas térmicas continuas durante las 5.26 horas que duró la campaña oficial.
 
 ### 7.2 Validez Externa
@@ -264,20 +263,20 @@ Para mantener el rigor académico del estudio, se reconocen explícitamente las 
 - **Entorno de Red Emulada:** C paralelo fue evaluado con MS-MPI utilizando canales de memoria compartida dentro de un único nodo. Por lo tanto, no se reflejan las latencias típicas de interfaces de red física (NICs) ni switches de alta velocidad.
 
 ### 7.3 Validez de Constructo
-- **Métricas Agregadas en Modelos Paralelos:** En C paralelo, `kernel_s` mide el tiempo del rango MPI más lento (tiempo crítico), mientras que en Go paralelo mide el tiempo acumulado de las *goroutines*. La comparación formal y justa entre ambos modelos se sustenta normativamente en `total_s`, que mide el tiempo de pared (*wall-clock time*) desde la perspectiva del hilo coordinador.
+- **Métricas agregadas en modelos paralelos:** En C paralelo, `kernel_s` mide el tiempo del rango MPI más lento (tiempo crítico). En Go paralelo mide el máximo de los tiempos acumulados por worker, según el protocolo §3.2. La comparación de tiempo de pared entre modelos usa `total_s`, que registra la duración completa desde la perspectiva del hilo coordinador.
 
 ---
 
 ## 8. Conclusiones y Trabajo Futuro
 
 ### 8.1 Conclusiones Finales
-1. **Idoneidad de C para Cómputo Intensivo:** C nativo compilado con optimizaciones vectoriales es la opción incuestionable cuando la máxima velocidad absoluta por núcleo es el objetivo primordial, superando a Go por hasta $3.80\times$.
-2. **Sensibilidad de C a la Arquitectura de Memoria:** La aparente ventaja de C puede verse severamente mitigada si el conjunto de trabajo excede la memoria caché, obligando a los desarrolladores de HPC a implementar técnicas de bloqueo (*tiling* o *cache blocking*) para preservar el rendimiento en matrices gigantes.
+1. **Rendimiento observado:** En esta campaña, C registró menor tiempo total que Go: hasta **3.80×** en las referencias secuenciales y **2.40×** en las parejas paralelas con el mismo presupuesto. El resultado describe esta implementación, compiladores y plataforma.
+2. **Tamaño de los datos:** La caída de GFLOPS de C coincide con un aumento de los buffers A, B y C hasta 96 MiB en $N=2048$, por encima de los 32 MB de L3 [6]. La presión de memoria es una hipótesis que debe comprobarse con contadores de hardware; el bloqueo de caché (*cache blocking*) es una línea de trabajo para evaluarla.
 3. **Viabilidad de Go en Concurrencia de Sistemas:** Go ofrece una plataforma sumamente productiva, con un comportamiento predecible y una eficiencia de escalamiento notablemente estable (cercana al 65%), convirtiéndose en una alternativa viable para procesamiento de datos cuando la facilidad de mantenimiento y la concurrencia segura pesan más que el último margen de rendimiento numérico.
-4. **Superioridad de Hilos sobre Procesos en Nodo Único:** En una única máquina multiprocesador, la sobrecarga del paso de mensajes de MPI hace que una arquitectura puramente basada en OpenMP o hilos nativos sea significativamente más eficiente.
+4. **Topología en un nodo:** P1/T4 obtuvo la menor mediana entre las configuraciones con $P \times T=4$; en $N=512$ su diferencia frente a P4/T1 no supera el IQR. Los datos favorecen P1/T4 con más claridad en $N=1024$ y $N=2048$, en esta plataforma.
 
 ### 8.2 Trabajo Futuro
-- Implementar algoritmos basados en teselas bidimensionales (*2D block tiling*) tanto en C como en Go para mitigar la saturación de la memoria caché en $N \ge 2048$.
+- Implementar algoritmos basados en teselas bidimensionales (*2D block tiling*) tanto en C como en Go y medir contadores de caché para comprobar si reducen la presión de memoria en $N \ge 2048$.
 - Evaluar la implementación híbrida en un clúster físico distribuido con múltiples nodos interconectados por red para cuantificar el impacto real del modelo jerárquico de Quintin et al.
 - Refactorizar la firma del kernel en Go paralelo para pasar slices por valor, eliminando las cuatro recargas de punteros observadas en desensamblado y midiendo la recuperación de rendimiento resultante.
 
@@ -290,6 +289,8 @@ Para mantener el rigor académico del estudio, se reconocen explícitamente las 
 - **[3]** Message Passing Interface Forum, "MPI: A Message-Passing Interface Standard Version 4.0," High Performance Computing Community, Tech. Rep., Jun. 2021.
 - **[4]** OpenMP Architecture Review Board, "OpenMP Application Programming Interface Version 5.2," Tech. Rep., Nov. 2021.
 - **[5]** A. A. A. Donovan and B. W. Kernighan, *The Go Programming Language*. Addison-Wesley Professional, 2015.
+- **[6]** AMD, “AMD Ryzen 5 3600 specifications,” [online]. Available: https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-3000-series/amd-ryzen-5-3600.html. Accessed: Dec. 3, 2026.
+- **[7]** Microsoft, “`/arch` (x64),” *Microsoft Learn*, [online]. Available: https://learn.microsoft.com/en-us/cpp/build/reference/arch-x64?view=msvc-160. Accessed: Dec. 3, 2026.
 
 ---
 

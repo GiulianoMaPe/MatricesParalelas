@@ -5,7 +5,7 @@
 **Campaña auditada:** `s08_oficial_integrada_03`
 
 **Alcance:** trazabilidad y consistencia de la campaña oficial, resumen estadístico, figuras, reglas de exclusión y conclusiones numéricas publicadas en el borrador del informe y en la discusión comparativa.
-**Dictamen:** datos, resumen y figuras conformes en las comprobaciones reproducibles realizadas; el borrador del informe requiere correcciones puntuales antes de considerarse versión final.
+**Dictamen:** datos, resumen y figuras conformes en las comprobaciones reproducibles realizadas. Los hallazgos editoriales se incorporaron en la revisión S10 del informe; la aceptación del equipo sigue pendiente.
 
 ## 1. Fuentes y procedimiento
 
@@ -42,19 +42,19 @@ El script `scripts/graficar_resultados_s09.py` comprueba los 33 grupos esperados
 
 ## 5. Hallazgos en el informe y conclusiones
 
-1. **Conteo de medidas:** el resumen ejecutivo del borrador de `docs/informe_final.md` presenta 198 como ejecuciones válidas. Corregir a 198 corridas registradas, de las cuales 165 son mediciones válidas y 33 calentamientos.
-2. **Rango Go/C de comparaciones paralelas:** la conclusión C1 de `docs/comparacion.md` afirma que el cociente Go/C va de 1,11 a 3,80 en las 18 parejas paralelas. El mínimo 1,11 es correcto, pero el máximo paralelo de la tabla de §3 es **2,40** (N=1024, presupuesto 1). El 3,80 corresponde a la comparación secuencial de N=512 en §2. Cambiar el rango paralelo a 1,11–2,40 y mantener 3,80 solo para las referencias secuenciales.
-3. **Atribución causal a caché:** el resumen ejecutivo del borrador atribuye la caída de GFLOPS de C al desbordamiento de caché como causa. No se midieron contadores de caché; `docs/comparacion.md` correctamente la deja como explicación compatible, no demostrada. Reformular como hipótesis/posible explicación también en el resumen ejecutivo.
-4. **P1/T4 frente a P4/T1 en N=512:** las medianas de P1/T4 (16,6 ms) y P4/T1 (17,2 ms) favorecen P1/T4, pero la diferencia es menor que la dispersión IQR indicada (2,0 ms para P1/T4). No presentar esa comparación concreta como una superioridad concluyente. La tabla de `docs/comparacion.md` y sus cautelas ya explican esta limitación; alinear con ellas la afirmación de “supera sistemáticamente” del resumen ejecutivo.
+1. **Conteo de medidas:** el resumen ejecutivo original presentaba 198 como ejecuciones válidas. Se corrigió a 198 corridas registradas: 165 mediciones válidas y 33 calentamientos.
+2. **Rango Go/C de comparaciones paralelas:** la conclusión C1 original de `docs/comparacion.md` daba el rango 1,11–3,80 para las 18 parejas paralelas. Se corrigió a 1,11–2,40; 3,80 queda reservado a las referencias secuenciales.
+3. **Atribución causal a caché:** el borrador atribuía la caída de GFLOPS de C a la saturación de caché. El informe ahora la trata como hipótesis, porque no se midieron contadores de caché ni ancho de banda.
+4. **P1/T4 frente a P4/T1 en N=512:** las medianas son 16,6 ms y 17,2 ms, y el IQR de P1/T4 es 2,0 ms. El informe ahora señala que esa diferencia no supera el IQR; la diferencia sí lo supera en N=1024 y N=2048.
 5. **Eficiencias relativas:** la afirmación de I6 de que Go tiene mayor eficiencia en 16 de las 18 parejas coincide con la comparación de las filas de la tabla paralela; las definiciones mantienen bases secuenciales propias por lenguaje y no implican menor tiempo absoluto.
 
-Los hallazgos 1–4 requieren corrección editorial en el informe integrado antes de su aprobación final. No cambian las mediciones ni el resumen estadístico oficial.
+Los hallazgos 1–4 se corrigieron en la revisión S10 de `docs/informe_final.md` y `docs/informe_final.docx`: conteo, rango Go/C, causalidad de caché y comparación P1/T4 con P4/T1. No cambian las mediciones ni el resumen estadístico oficial. La revisión y aceptación final del equipo quedan pendientes.
 
 ## 6. Dictamen y acciones de cierre
 
 **Conforme:** procedencia de datos y estructura de grupos; resumen estadístico regenerado; reglas de calentamiento, tolerancia temporal y conservación de observaciones; definición de speedup/eficiencia; trazabilidad y pies de las figuras.
 
-**Pendiente antes de aceptación del informe:** corregir los cuatro puntos editoriales de la sección 5 y dejar constancia de la revisión final del equipo. El documento `docs/informe_final.md` se identifica como borrador, por lo que este dictamen no sustituye la revisión de la versión final que el equipo vaya a entregar.
+**Pendiente antes de aceptación del informe:** revisión del equipo sobre la versión corregida de `docs/informe_final.md` y `docs/informe_final.docx`. El dictamen de auditoría confirma la corrección técnica de los cuatro puntos editoriales, pero no sustituye la aprobación de entrega.
 
 ## 7. Evidencia y horas
 

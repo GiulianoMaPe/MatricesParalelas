@@ -136,11 +136,11 @@ Se revisó [`docs/auditoria_resultados.md`](https://github.com/GiulianoMaPe/Matr
 | El informe llama "ejecuciones válidas" a 198 corridas | `docs/informe_final.md`, línea 25 | Confirmado |
 
 La auditoría no revisa la sección de Go paralelo del informe. I4 la cotejó con el [análisis](analisis_go_paralelo.md): la tabla 4.4 y los speedups coinciden. Además encontró **tres correcciones para I7** en `docs/informe_final.md`:
-1. **Línea 267:** dice que en Go paralelo `kernel_s` "mide el tiempo acumulado de las goroutines". Según el protocolo es el **máximo** de los acumulados por worker.
-2. **Línea 234:** atribuye las diferencias a "MSVC AVX2", pero `build_windows.ps1` compila con `/O2` sin `/arch:AVX2` y la vectorización no se midió. Hay que quitar "AVX2" y presentar la vectorización como explicación posible, igual que el hallazgo 3 de I5 sobre la caché.
-3. **Línea 201:** da "eficiencias relativas entre 88 % y 96 %", pero los valores son 0,887–0,990. Corregir a 89–99 %.
+1. **Línea 267:** decía que en Go paralelo `kernel_s` medía el tiempo acumulado de las goroutines. Se corrigió a **máximo** de los acumulados por worker, según el protocolo.
+2. **Línea 234:** atribuía las diferencias a "MSVC AVX2", aunque `build_windows.ps1` compila con `/O2` sin `/arch:AVX2` y la vectorización no se midió. Se quitó la atribución a AVX2 y el informe dejó las diferencias de código generado como no aisladas.
+3. **Línea 201:** daba "eficiencias relativas entre 88 % y 96 %", pero los valores son 0,887–0,990. Se corrigió a 89–99 %.
 
-**Dictamen:** la auditoría de I5 es **conforme**; sus hallazgos son correctos y reproducibles. Se suman las tres correcciones anteriores para la revisión final del informe.
+**Dictamen:** la auditoría de I5 es **conforme**; sus hallazgos son correctos y reproducibles. Las tres correcciones de I4 (kernel_s, opciones SIMD y eficiencia) y las cuatro de I5 (conteo, Go/C, caché y P1/T4 frente a P4/T1) se aplicaron en la revisión técnica S10 de `docs/informe_final.md` y `docs/informe_final.docx`. La aceptación del equipo queda pendiente.
 
 ## 8. Registro de cierre (Sprint 10 · I4)
 

@@ -204,9 +204,9 @@ La comparación oficial de este documento se sustenta en la campaña integrada.
 
 | # | Conclusión | Datos y condiciones que la sostienen |
 | --- | --- | --- |
-| C1 | C es más rápido que Go en tiempo absoluto en los 3 tamaños secuenciales y en las 18 parejas paralelas con el mismo presupuesto (Go/C de 1,11 a 3,80). | Secciones 2 y 3; campaña oficial, `PCG1UL14N0`, semilla 42. |
-| C2 | La ventaja de C se reduce con N (Go/C secuencial: 3,80 → 3,58 → 1,65) porque C cae de 11,3 a 4,5 GFLOPS mientras Go se mantiene en 2,7–3,0. | Sección 2; la causa (caché) no está medida. |
+| C1 | C es más rápido que Go en tiempo absoluto en los 3 tamaños secuenciales y en las 18 parejas paralelas con el mismo presupuesto. Go/C: 1,65–3,80 en secuencial y 1,11–2,40 en paralelo. | Secciones 2 y 3; campaña oficial, `PCG1UL14N0`, semilla 42. |
+| C2 | La ventaja de C se reduce con N (Go/C secuencial: 3,80 → 3,58 → 1,65), mientras C baja de 11,3 a 4,5 GFLOPS y Go se mantiene en 2,7–3,0. | Sección 2; la causa (caché) no está medida. |
 | C3 | En 16 de las 18 parejas, Go tiene mayor eficiencia relativa frente a la referencia de su propio lenguaje. C y Go tienen referencias de distinto rendimiento. | Sección 3; speedup respecto al mismo lenguaje (protocolo §7.1). |
-| C4 | En C, con P×T=4, P1/T4 es la mejor configuración y P4/T1 la peor en los tres N. | Sección 3; diferencias mayores que el IQR solo en N=1024 y N=2048. |
+| C4 | En C, con P×T=4, P1/T4 tiene la menor mediana y P4/T1 la mayor en los tres N. La diferencia supera el IQR en N=1024 y N=2048, pero no en N=512. | Sección 3. |
 | C5 | La versión paralela con un solo recurso cuesta más que la secuencial (C: 1,33–2,47×; Go: 1,41–1,49×). En C, la mayor parte del tiempo se registra dentro de la región OpenMP. | Sección 3, punto 3; `kernel_s`/`total_s` de P1/T1 entre 0,98 y 0,997. |
 | C6 | Las diferencias absolutas dependen de la generación de código y no solo del lenguaje. | Sección 4.1; candidatas S6 `row_slices` y `static1` no promovidas. |

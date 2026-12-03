@@ -1,6 +1,6 @@
 # Sprint 10 Reproducir y entregar el proyecto
 
-Estado: pendiente de ejecución y revisión por el equipo. Plan de desarrollo de la [guía vigente](../guia-extraida.txt); no es evidencia de tareas realizadas.
+Estado: cierre técnico completado el 3 de diciembre de 2026; aceptación humana del equipo pendiente. La [guía de reproducción vigente](../reproduccion_resultados.md) y los registros enlazados contienen la evidencia ejecutada.
 
 Semana 10 · 64 horas de equipo · 8 horas por integrante
 
@@ -40,12 +40,12 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 - Evidencia citada: `c_paralelo/status.json` (`algorithm=implemented`, `validation=passed`), `c_paralelo/README.md`, `docs/diagnostico_c_paralelo.md`, `docs/analisis_c_paralelo.md`, `c_paralelo/tests/registro_fallos.md`, `docs/sprints/sprint-08-i02-plan.md`, `docs/sprints/sprint-07-i02-plan.md`.
 - Pilotos S7 verificados como referencia: `s07_windows_20261117_piloto_05` y `s07_windows_20261117_reproduccion_06` (commit `97ccc98...`, 198 observaciones cada uno).
 
-### Pendiente (bloqueo de entorno)
+### Bloqueo inicial de entorno (resuelto en Sprint 10)
 
 Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalación requiere permisos de administrador no disponibles. Por tanto:
 
-- La **ejecución runtime** del híbrido y la comprobación empírica de procesos e hilos quedan pendientes en la PC oficial (`PCG1UL14N0`, Ryzen 5 3600, MSVC 14.44, Windows SDK 10.0.26100, MS-MPI 10.1.12498.52). Procedimiento exacto en `docs/sprints/sprint-08-i02-plan.md` §5.3.
-- El CSV oficial de campaña S8 (`resultados/raw/c_paralelo.csv`) no se generó; depende de la PC oficial.
+- La ejecución runtime y la comprobación de procesos e hilos se completaron en la PC oficial; véase el anexo S10 de [`acta_c_paralelo.md`](../acta_c_paralelo.md#7-actualizaci%C3%B3n-s10-reproducci%C3%B3n-runtime-en-la-pc-oficial) y el control verificado `resultados/control/s10_reproduccion_20261203`.
+- El CSV histórico de C paralelo de S8 no se generó; el control S10 es evidencia separada y no reemplaza los resultados oficiales.
 
 ### Horas
 
@@ -63,8 +63,8 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 
 
 - Participantes y horas reales:
-  - Integrante 1 (Yessly): 6 h reales (3 h de reproducción y verificación funcional de C secuencial usando solo su guía funcional + 3 h de verificación de consistencia con el informe final, síntesis técnica del algoritmo para el ensayo de exposición y redacción de `docs/acta_c_secuencial.md`). Revisión cruzada (1 h) y coordinación (1 h) pendientes para completar las 8 h del sprint.
-- Issues y pull requests: pendiente (PR de la rama `feature/s10-i01-acta-c-secuencial` a `main`).
+  - Integrante 1 (Yessly): 6 h reales documentadas (3 h de reproducción/verificación y 3 h de auditoría/redacción). Revisión cruzada y coordinación pendientes de confirmación personal.
+- Issues y pull requests: PR #79 fusionada en `main`.
 - Pruebas y evidencias:
   - Ejecución limpia de `scripts/test_windows.ps1 -Version c_secuencial` en Debug y Release: 11/11 errores controlados, 5/5 fixtures verificados bit a bit con `compare_results.ps1`, contratos de memoria/LCG validados y autocomprobación `--smoke-test` exitosa.
   - Corrida de verificación funcional con `--n 512 --seed 42` generando fila estándar de 20 columnas con `validation_status = OK` en host local `YESSLY-TB14G9`.
@@ -72,13 +72,13 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 - Bloqueos y decisiones:
   - Se formalizó que la reproducción local en `YESSLY-TB14G9` valida reproducibilidad de la compilación, paso de tests y determinismo numérico, sin alterar las medianas oficiales congeladas obtenidas en el nodo canónico `PCG1UL14N0`.
   - Se documentó el entregable [docs/acta_c_secuencial.md](../acta_c_secuencial.md) como soporte formal de aceptación de I1.
-- Revision y criterio de aceptacion: pendiente (revisión cruzada recíproca con el revisor asignado).
+- Revisión y criterio de aceptación: revisión cruzada y aceptación del equipo pendientes de registro.
 ### Registro individual · Integrante 2 (Sebastian)
-- Participantes y horas reales: pendiente (I2: 6 h documentadas, 2 h de revisión/coordinación pendientes).
-- Issues y pull requests: pendiente (PR de esta rama a `main`).
-- Pruebas y evidencias: pendiente (ejecución runtime en PC oficial).
-- Bloqueos y decisiones: falta MSVC/MS-MPI en esta PC; no se simulan datos; handoff a PC oficial.
-- Revision y criterio de aceptacion: pendiente (revisión cruzada del revisor asignado sobre `docs/acta_c_paralelo.md`).
+- Participantes y horas reales: horas personales de I2 pendientes de confirmación.
+- Issues y pull requests: PR #77 fusionada en `main`.
+- Pruebas y evidencias: suite integrada y campaña de control S10 completas; 12 corridas de C paralelo validadas y procesos/hilos observados en P1/T2 y P2/T1.
+- Bloqueos y decisiones: handoff de entorno completado en la PC oficial; campaña documentada en `docs/acta_c_paralelo.md` y `resultados/control/s10_reproduccion_20261203`.
+- Revisión y criterio de aceptación: confirmación personal de revisión cruzada y aceptación del equipo pendientes.
 
 ## Registro individual · Integrante 5 · Fernando Saire
 
@@ -87,7 +87,7 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 - **Pruebas y evidencias:** el resumen regenerado desde `resultados/raw/s08_oficial_integrada_03/mediciones.csv` coincide byte por byte con el resumen publicado. La campaña tiene 198 corridas registradas: 165 mediciones válidas y 33 calentamientos, sin filas fallidas ni exclusiones de mediciones válidas. SHA-256 de las mediciones: `AFBBBD38C4EE54C3FE8194501538CA542E19A7F5F2F62FC315B3517E960FBD58`.
 - **Observaciones:** se documentan cuatro ajustes editoriales requeridos en el borrador del informe: distinguir corridas totales de mediciones válidas, corregir el máximo Go/C de las parejas paralelas, presentar el desbordamiento de caché como hipótesis no medida y matizar P1/T4 frente a P4/T1 en N=512.
 - **Pruebas de figuras:** instalé Matplotlib 3.10.7 en un entorno virtual temporal con Python 3.13; regeneré las cuatro figuras y los PNG coincidieron byte por byte con los publicados.
-- **Revisión y criterio de aceptación:** datos, resumen y figuras conformes. Quedan pendientes las correcciones editoriales señaladas en la auditoría y la revisión final del equipo.
+- **Revisión y criterio de aceptación:** datos, resumen y figuras conformes; las correcciones editoriales se aplicaron al informe en S10. Horas personales y aceptación final del equipo pendientes.
 
 ## Registros individuales
 
@@ -95,7 +95,7 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
 
 - **Participantes y horas reales:** Eva Moreno (I4). El plan contempla 3 h de reproducción de Go paralelo y comprobación de sincronización y trabajadores, 3 h de ensayo de la demostración de escalabilidad, 1 h de revisión cruzada a I5 (Fernando, PR #78) y 1 h de coordinación (coordina I2). Las horas reales quedan pendientes de confirmar.
 
-- **Issues y pull requests:** rama de trabajo `feature/s10-i04-acta-go-paralelo`; [PR #80](https://github.com/GiulianoMaPe/MatricesParalelas/pull/80). La revisión corresponde a I3 (Giuliano) según la rotación.
+- **Issues y pull requests:** rama de trabajo `feature/s10-i04-acta-go-paralelo`; [PR #80](https://github.com/GiulianoMaPe/MatricesParalelas/pull/80), fusionada en `main`.
 
 - **Entregable:** [Acta final de Go paralelo](../acta_go_paralelo.md).
   - **Reproducción con la guía de `go_paralelo`**, en el equipo de I4 (no oficial), sobre `3272c3c`, sin cambios de producción Go respecto de la candidata. Los seis pasos terminaron con código 0: `go test`, `go vet`, `go test -race` sin carreras, la corrida larga de estabilidad 5/5 y `test_windows.ps1` en Debug y Release con 5 fixtures y 14 casos de error.
@@ -108,12 +108,12 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
   - El umbral de la demostración es del 50 % de eficiencia, porque el 75 % falla en un equipo que sí escala.
   - Se corrigieron dos frases desactualizadas de `go_paralelo/README.md`.
 
-- **Revisión y criterio de aceptación:** el acta cumple el criterio del sprint: otra PC reproduce las pruebas y un subconjunto de mediciones, y las conclusiones del informe sobre Go paralelo son consistentes con ellas. Quedan pendientes la revisión de I3, las correcciones de I7 y la aceptación del equipo (I8).
+- **Revisión y criterio de aceptación:** las pruebas y el control de Go paralelo están documentados; las correcciones de I7 se aplicaron en S10. Horas personales y aceptación final del equipo pendientes.
 
 ## Registro individual · I6 Gerardo · 01/12/2026
 
 - **Participantes y horas:** Gerardo (I6). Plan: 3 h de auditoría de scripts con los datos finales, 3 h del procedimiento de repetición de la demostración, 1 h de revisión a I7 y 1 h de coordinación. **Horas reales: por confirmar por Gerardo.**
-- **Issues y pull requests:** pendiente de abrir el PR del entregable.
+- **Issues y pull requests:** PR #81 fusionada en `main`.
 - **Entregable:** [Guía final de reproducción de resultados](../reproduccion_resultados.md), redactada con asistencia de Claude. Incluye la verificación de datos sin compilar (A1–A5), las pruebas funcionales, la demostración paso a paso con plan de contingencia, la medición de control y una plantilla de registro para quien reproduzca.
 - **Pruebas y evidencias:** auditoría en una PC distinta de la oficial (i3-12100F, MSVC 14.44, Go 1.27.1, sin MS-MPI Runtime), sobre un clon de `main` (`3272c3c`). Entre `97ccc98` y `main` no cambió el código de las versiones ni los scripts de prueba y medición.
   - Manifiesto S8: 1460/1460 archivos con SHA-256 igual. `verify_campaign.ps1` sobre una copia: `VERIFIED`, 198 observaciones y 33 grupos, con el mismo `data_sha256`.
@@ -123,5 +123,25 @@ Esta PC (`DESKTOP-JIHSDJ6`) no tiene MSVC, Windows SDK ni MS-MPI, y su instalaci
   - [Control de medición](../../resultados/control/s10_i06_reproduccion/manifiesto.json): C secuencial, Go secuencial y Go paralelo W=1/2/4 con N=512 y 1024. Son 60 filas válidas, separadas de la campaña oficial.
 - **Bloqueos y decisiones:** se corrigió `tests/compare_results_test.ps1`, porque siete patrones de mensajes de error exigían espacios literales y fallaban cuando Windows PowerShell 5.1 partía stderr en varias líneas. Es el fallo registrado por I6 en S3. No cambia qué se comprueba. Los demás hallazgos (H2–H9 de la guía) se documentan sin modificar scripts que generaron evidencia publicada.
 - **Coordinación:** entrego a Roberto (I8) la guía y el control para el inventario y el acta de entrega, y a Sebastián (I2), coordinador de S10, la limitación de MS-MPI para planificar la demostración del híbrido.
-- **Revisión a I7 (Andrés):** pendiente hasta que publique `docs/informe_final.docx` revisado en S10.
-- **Revisión recibida de I5:** pendiente de Fernando (I5).
+- **Revisión a I7 (Andrés):** el informe fue corregido en S10; confirmación personal de revisión pendiente.
+- **Revisión recibida de I5:** horas y registro de revisión personal pendientes de confirmar.
+
+## Cierre técnico de Sprint 10
+
+El código integrado quedó en `main` en `3f8def1a9d7bbe21786e2d45f0e0766a37049704` antes de las actualizaciones documentales. Se fusionaron las cinco PR del sprint (#79, #77, #78, #80 y #81); al completar la integración no quedaron PR abiertas.
+
+### Verificación ejecutada
+
+- `scripts/test_windows.ps1 -Version all -Configuration Debug`: correcto para las cuatro versiones.
+- `scripts/test_windows.ps1 -Version all -Configuration Release`: correcto para las cuatro versiones.
+- Batería independiente: 14 suites PowerShell pasaron, incluidas aceptación S7, auditoría, manifiestos, campaña, CSV, benchmarks C/Go, comparación, demo Go, extractores S8, integridad y resúmenes.
+- Resumen integrado de ambas configuraciones: 148 ejecuciones de C/Go, 24 comparaciones de resultados y 49 errores controlados.
+- Campaña de control `s10_reproduccion_20261203`: 36/36 corridas con `validation_status=OK`, seis grupos, `VERIFIED`, en el commit `3f8def1a9d7bbe21786e2d45f0e0766a37049704`. SHA-256 de `mediciones.csv`: `E9B35389AC63AB894AA1146542C1247B1A42E04E1D224ED5AE852107CD4E66EE`.
+
+El control fue ejecutado por Codex en la PC oficial y permanece separado de los datos oficiales S8. No se atribuye la ejecución, las horas ni la revisión a integrantes que no las hayan confirmado.
+
+### Pendientes de aceptación humana
+
+- Registrar las horas personales reales de quienes aún no las confirmaron.
+- Registrar revisiones cruzadas y aceptación de cada responsable, además del ensayo conjunto de los ocho turnos.
+- Hacer revisión visual del DOCX actualizado; el entorno utilizado no dispone de Word, LibreOffice ni runtime de renderizado DOCX. La validación estructural del archivo está documentada en `docs/acta_entrega.md`.
