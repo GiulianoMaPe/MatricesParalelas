@@ -32,8 +32,14 @@ Cada integrante añade 1 h de revisión cruzada y 1 h de coordinación: 8 h en t
 
 ## Registro de cierre
 
-- Participantes y horas reales: pendiente.
-- Issues y pull requests: pendiente.
-- Pruebas y evidencias: pendiente.
-- Bloqueos y decisiones: pendiente.
-- Revision y criterio de aceptacion: pendiente.
+- Participantes y horas reales:
+  - Integrante 1 (Yessly): 6 h reales (3 h de reproducción y verificación funcional de C secuencial usando solo su guía funcional + 3 h de verificación de consistencia con el informe final, síntesis técnica del algoritmo para el ensayo de exposición y redacción de `docs/acta_c_secuencial.md`). Revisión cruzada (1 h) y coordinación (1 h) pendientes para completar las 8 h del sprint.
+- Issues y pull requests: pendiente (PR de la rama `feature/s10-i01-acta-c-secuencial` a `main`).
+- Pruebas y evidencias:
+  - Ejecución limpia de `scripts/test_windows.ps1 -Version c_secuencial` en Debug y Release: 11/11 errores controlados, 5/5 fixtures verificados bit a bit con `compare_results.ps1`, contratos de memoria/LCG validados y autocomprobación `--smoke-test` exitosa.
+  - Corrida de verificación funcional con `--n 512 --seed 42` generando fila estándar de 20 columnas con `validation_status = OK` en host local `YESSLY-TB14G9`.
+  - Auditoría de consistencia al 100 % entre `resumen_estadistico.csv` (campaña congelada `s08_oficial_integrada_03`), `docs/analisis_c_secuencial.md`, `docs/informe_final.md` y `docs/guion_exposicion.md` (medianas de 0.0237804 s en N=512, 0.2029335 s en N=1024 y 3.8167853 s en N=2048).
+- Bloqueos y decisiones:
+  - Se formalizó que la reproducción local en `YESSLY-TB14G9` valida reproducibilidad de la compilación, paso de tests y determinismo numérico, sin alterar las medianas oficiales congeladas obtenidas en el nodo canónico `PCG1UL14N0`.
+  - Se documentó el entregable [docs/acta_c_secuencial.md](../acta_c_secuencial.md) como soporte formal de aceptación de I1.
+- Revision y criterio de aceptacion: pendiente (revisión cruzada recíproca con el revisor asignado).
