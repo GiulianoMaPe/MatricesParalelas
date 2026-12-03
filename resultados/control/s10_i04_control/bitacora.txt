@@ -1,0 +1,181 @@
+Inicio 2026-11-30T15:48:58Z; ejecucion serial; timeout=600 s
+order=1 cpu_load_percent=12 free_memory_kib=6146536 temperature=unavailable
+order=1 N=512 c_secuencial rep=0 status=OK 
+order=2 cpu_load_percent=9 free_memory_kib=6175540 temperature=unavailable
+order=2 N=512 go_secuencial rep=0 status=OK 
+order=3 cpu_load_percent=10 free_memory_kib=6124740 temperature=unavailable
+order=3 {"rank":0,"pid":7716,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.055086000,"total_s":0.057316800,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=3 N=512 c_paralelo_P1_T1 rep=0 status=OK 
+order=4 cpu_load_percent=6 free_memory_kib=6095668 temperature=unavailable
+order=4 N=512 go_paralelo_W1 rep=0 status=OK 
+order=5 cpu_load_percent=15 free_memory_kib=6056200 temperature=unavailable
+order=5 N=512 go_paralelo_W2 rep=0 status=OK 
+order=6 cpu_load_percent=9 free_memory_kib=6026924 temperature=unavailable
+order=6 N=512 go_paralelo_W4 rep=0 status=OK 
+order=7 cpu_load_percent=17 free_memory_kib=6131484 temperature=unavailable
+order=7 N=512 go_paralelo_W8 rep=0 status=OK 
+order=8 cpu_load_percent=20 free_memory_kib=6093936 temperature=unavailable
+order=8 N=1024 c_secuencial rep=0 status=OK 
+order=9 cpu_load_percent=12 free_memory_kib=6067408 temperature=unavailable
+order=9 N=1024 go_secuencial rep=0 status=OK 
+order=10 cpu_load_percent=4 free_memory_kib=6112156 temperature=unavailable
+order=10 {"rank":0,"pid":23144,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.453534900,"total_s":0.456942700,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=10 N=1024 c_paralelo_P1_T1 rep=0 status=OK 
+order=11 cpu_load_percent=13 free_memory_kib=6223940 temperature=unavailable
+order=11 N=1024 go_paralelo_W1 rep=0 status=OK 
+order=12 cpu_load_percent=6 free_memory_kib=6228204 temperature=unavailable
+order=12 N=1024 go_paralelo_W2 rep=0 status=OK 
+order=13 cpu_load_percent=16 free_memory_kib=6140724 temperature=unavailable
+order=13 N=1024 go_paralelo_W4 rep=0 status=OK 
+order=14 cpu_load_percent=35 free_memory_kib=6165432 temperature=unavailable
+order=14 N=1024 go_paralelo_W8 rep=0 status=OK 
+order=15 cpu_load_percent=7 free_memory_kib=6105812 temperature=unavailable
+order=15 N=512 c_secuencial rep=1 status=OK 
+order=16 cpu_load_percent=37 free_memory_kib=6033020 temperature=unavailable
+order=16 N=512 go_secuencial rep=1 status=OK 
+order=17 cpu_load_percent=4 free_memory_kib=6085156 temperature=unavailable
+order=17 {"rank":0,"pid":21288,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.072107900,"total_s":0.072998600,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=17 N=512 c_paralelo_P1_T1 rep=1 status=OK 
+order=18 cpu_load_percent=10 free_memory_kib=6070040 temperature=unavailable
+order=18 N=512 go_paralelo_W1 rep=1 status=OK 
+order=19 cpu_load_percent=9 free_memory_kib=6057768 temperature=unavailable
+order=19 N=512 go_paralelo_W2 rep=1 status=OK 
+order=20 cpu_load_percent=11 free_memory_kib=6026044 temperature=unavailable
+order=20 N=512 go_paralelo_W4 rep=1 status=OK 
+order=21 cpu_load_percent=16 free_memory_kib=6016364 temperature=unavailable
+order=21 N=512 go_paralelo_W8 rep=1 status=OK 
+order=22 cpu_load_percent=10 free_memory_kib=5996668 temperature=unavailable
+order=22 N=1024 c_secuencial rep=1 status=OK 
+order=23 cpu_load_percent=10 free_memory_kib=6096400 temperature=unavailable
+order=23 N=1024 go_secuencial rep=1 status=OK 
+order=24 cpu_load_percent=13 free_memory_kib=6046920 temperature=unavailable
+order=24 {"rank":0,"pid":21660,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.438746500,"total_s":0.444190500,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=24 N=1024 c_paralelo_P1_T1 rep=1 status=OK 
+order=25 cpu_load_percent=12 free_memory_kib=5947720 temperature=unavailable
+order=25 N=1024 go_paralelo_W1 rep=1 status=OK 
+order=26 cpu_load_percent=20 free_memory_kib=6063656 temperature=unavailable
+order=26 N=1024 go_paralelo_W2 rep=1 status=OK 
+order=27 cpu_load_percent=12 free_memory_kib=5920172 temperature=unavailable
+order=27 N=1024 go_paralelo_W4 rep=1 status=OK 
+order=28 cpu_load_percent=9 free_memory_kib=5977148 temperature=unavailable
+order=28 N=1024 go_paralelo_W8 rep=1 status=OK 
+order=29 cpu_load_percent=35 free_memory_kib=5969592 temperature=unavailable
+order=29 N=1024 go_paralelo_W8 rep=2 status=OK 
+order=30 cpu_load_percent=9 free_memory_kib=5894068 temperature=unavailable
+order=30 N=1024 go_paralelo_W4 rep=2 status=OK 
+order=31 cpu_load_percent=7 free_memory_kib=5954128 temperature=unavailable
+order=31 N=1024 go_paralelo_W2 rep=2 status=OK 
+order=32 cpu_load_percent=14 free_memory_kib=5934932 temperature=unavailable
+order=32 N=1024 go_paralelo_W1 rep=2 status=OK 
+order=33 cpu_load_percent=14 free_memory_kib=5216228 temperature=unavailable
+order=33 {"rank":0,"pid":21660,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.442643000,"total_s":0.445638800,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=33 N=1024 c_paralelo_P1_T1 rep=2 status=OK 
+order=34 cpu_load_percent=5 free_memory_kib=6276088 temperature=unavailable
+order=34 N=1024 go_secuencial rep=2 status=OK 
+order=35 cpu_load_percent=4 free_memory_kib=6290052 temperature=unavailable
+order=35 N=1024 c_secuencial rep=2 status=OK 
+order=36 cpu_load_percent=13 free_memory_kib=6298028 temperature=unavailable
+order=36 N=512 go_paralelo_W8 rep=2 status=OK 
+order=37 cpu_load_percent=51 free_memory_kib=6209744 temperature=unavailable
+order=37 N=512 go_paralelo_W4 rep=2 status=OK 
+order=38 cpu_load_percent=15 free_memory_kib=6224820 temperature=unavailable
+order=38 N=512 go_paralelo_W2 rep=2 status=OK 
+order=39 cpu_load_percent=11 free_memory_kib=6190224 temperature=unavailable
+order=39 N=512 go_paralelo_W1 rep=2 status=OK 
+order=40 cpu_load_percent=12 free_memory_kib=6188800 temperature=unavailable
+order=40 {"rank":0,"pid":25360,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.055686100,"total_s":0.056504300,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=40 N=512 c_paralelo_P1_T1 rep=2 status=OK 
+order=41 cpu_load_percent=3 free_memory_kib=6160372 temperature=unavailable
+order=41 N=512 go_secuencial rep=2 status=OK 
+order=42 cpu_load_percent=21 free_memory_kib=6197244 temperature=unavailable
+order=42 N=512 c_secuencial rep=2 status=OK 
+order=43 cpu_load_percent=6 free_memory_kib=6209616 temperature=unavailable
+order=43 N=512 c_secuencial rep=3 status=OK 
+order=44 cpu_load_percent=16 free_memory_kib=6172064 temperature=unavailable
+order=44 N=512 go_secuencial rep=3 status=OK 
+order=45 cpu_load_percent=20 free_memory_kib=6243828 temperature=unavailable
+order=45 {"rank":0,"pid":22836,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.055473800,"total_s":0.056280900,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=45 N=512 c_paralelo_P1_T1 rep=3 status=OK 
+order=46 cpu_load_percent=5 free_memory_kib=6183260 temperature=unavailable
+order=46 N=512 go_paralelo_W1 rep=3 status=OK 
+order=47 cpu_load_percent=12 free_memory_kib=6191500 temperature=unavailable
+order=47 N=512 go_paralelo_W2 rep=3 status=OK 
+order=48 cpu_load_percent=19 free_memory_kib=6193440 temperature=unavailable
+order=48 N=512 go_paralelo_W4 rep=3 status=OK 
+order=49 cpu_load_percent=9 free_memory_kib=6165480 temperature=unavailable
+order=49 N=512 go_paralelo_W8 rep=3 status=OK 
+order=50 cpu_load_percent=7 free_memory_kib=6145744 temperature=unavailable
+order=50 N=1024 c_secuencial rep=3 status=OK 
+order=51 cpu_load_percent=16 free_memory_kib=6236416 temperature=unavailable
+order=51 N=1024 go_secuencial rep=3 status=OK 
+order=52 cpu_load_percent=22 free_memory_kib=6116180 temperature=unavailable
+order=52 {"rank":0,"pid":2804,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.500742300,"total_s":0.503927800,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=52 N=1024 c_paralelo_P1_T1 rep=3 status=OK 
+order=53 cpu_load_percent=5 free_memory_kib=6642316 temperature=unavailable
+order=53 N=1024 go_paralelo_W1 rep=3 status=OK 
+order=54 cpu_load_percent=23 free_memory_kib=6595640 temperature=unavailable
+order=54 N=1024 go_paralelo_W2 rep=3 status=OK 
+order=55 cpu_load_percent=16 free_memory_kib=6785256 temperature=unavailable
+order=55 N=1024 go_paralelo_W4 rep=3 status=OK 
+order=56 cpu_load_percent=10 free_memory_kib=6724436 temperature=unavailable
+order=56 N=1024 go_paralelo_W8 rep=3 status=OK 
+order=57 cpu_load_percent=19 free_memory_kib=6777720 temperature=unavailable
+order=57 N=1024 go_paralelo_W8 rep=4 status=OK 
+order=58 cpu_load_percent=4 free_memory_kib=6744516 temperature=unavailable
+order=58 N=1024 go_paralelo_W4 rep=4 status=OK 
+order=59 cpu_load_percent=20 free_memory_kib=6763184 temperature=unavailable
+order=59 N=1024 go_paralelo_W2 rep=4 status=OK 
+order=60 cpu_load_percent=21 free_memory_kib=6732164 temperature=unavailable
+order=60 N=1024 go_paralelo_W1 rep=4 status=OK 
+order=61 cpu_load_percent=9 free_memory_kib=6786344 temperature=unavailable
+order=61 {"rank":0,"pid":12412,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.438579400,"total_s":0.441669500,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=61 N=1024 c_paralelo_P1_T1 rep=4 status=OK 
+order=62 cpu_load_percent=17 free_memory_kib=6811176 temperature=unavailable
+order=62 N=1024 go_secuencial rep=4 status=OK 
+order=63 cpu_load_percent=8 free_memory_kib=6786620 temperature=unavailable
+order=63 N=1024 c_secuencial rep=4 status=OK 
+order=64 cpu_load_percent=12 free_memory_kib=6774308 temperature=unavailable
+order=64 N=512 go_paralelo_W8 rep=4 status=OK 
+order=65 cpu_load_percent=3 free_memory_kib=6756876 temperature=unavailable
+order=65 N=512 go_paralelo_W4 rep=4 status=OK 
+order=66 cpu_load_percent=11 free_memory_kib=6774808 temperature=unavailable
+order=66 N=512 go_paralelo_W2 rep=4 status=OK 
+order=67 cpu_load_percent=18 free_memory_kib=6792860 temperature=unavailable
+order=67 N=512 go_paralelo_W1 rep=4 status=OK 
+order=68 cpu_load_percent=13 free_memory_kib=6801740 temperature=unavailable
+order=68 {"rank":0,"pid":15992,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.055593300,"total_s":0.056420800,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=68 N=512 c_paralelo_P1_T1 rep=4 status=OK 
+order=69 cpu_load_percent=26 free_memory_kib=6770676 temperature=unavailable
+order=69 N=512 go_secuencial rep=4 status=OK 
+order=70 cpu_load_percent=8 free_memory_kib=6742136 temperature=unavailable
+order=70 N=512 c_secuencial rep=4 status=OK 
+order=71 cpu_load_percent=9 free_memory_kib=6728880 temperature=unavailable
+order=71 N=512 c_secuencial rep=5 status=OK 
+order=72 cpu_load_percent=22 free_memory_kib=6752180 temperature=unavailable
+order=72 N=512 go_secuencial rep=5 status=OK 
+order=73 cpu_load_percent=25 free_memory_kib=6713724 temperature=unavailable
+order=73 {"rank":0,"pid":23076,"rows":512,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.065255900,"total_s":0.066185700,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=73 N=512 c_paralelo_P1_T1 rep=5 status=OK 
+order=74 cpu_load_percent=7 free_memory_kib=6718184 temperature=unavailable
+order=74 N=512 go_paralelo_W1 rep=5 status=OK 
+order=75 cpu_load_percent=12 free_memory_kib=6707288 temperature=unavailable
+order=75 N=512 go_paralelo_W2 rep=5 status=OK 
+order=76 cpu_load_percent=5 free_memory_kib=6709740 temperature=unavailable
+order=76 N=512 go_paralelo_W4 rep=5 status=OK 
+order=77 cpu_load_percent=30 free_memory_kib=6761736 temperature=unavailable
+order=77 N=512 go_paralelo_W8 rep=5 status=OK 
+order=78 cpu_load_percent=14 free_memory_kib=6730296 temperature=unavailable
+order=78 N=1024 c_secuencial rep=5 status=OK 
+order=79 cpu_load_percent=10 free_memory_kib=6714580 temperature=unavailable
+order=79 N=1024 go_secuencial rep=5 status=OK 
+order=80 cpu_load_percent=11 free_memory_kib=6805096 temperature=unavailable
+order=80 {"rank":0,"pid":13568,"rows":1024,"first_row":0,"requested_threads":1,"timed_observed_threads":1,"kernel_s":0.435052600,"total_s":0.438068800,"process_affinity_mask":65535,"system_affinity_mask":65535}
+order=80 N=1024 c_paralelo_P1_T1 rep=5 status=OK 
+order=81 cpu_load_percent=10 free_memory_kib=6811804 temperature=unavailable
+order=81 N=1024 go_paralelo_W1 rep=5 status=OK 
+order=82 cpu_load_percent=16 free_memory_kib=6785296 temperature=unavailable
+order=82 N=1024 go_paralelo_W2 rep=5 status=OK 
+order=83 cpu_load_percent=4 free_memory_kib=6758600 temperature=unavailable
+order=83 N=1024 go_paralelo_W4 rep=5 status=OK 
+order=84 cpu_load_percent=11 free_memory_kib=6832584 temperature=unavailable
+order=84 N=1024 go_paralelo_W8 rep=5 status=OK 

@@ -25,10 +25,15 @@
 
 .PARAMETER OutputPath
     CSV de salida. Por defecto, resultados/resumen/s09_i04_go_paralelo/analisis_go_paralelo.csv.
+
+.PARAMETER CampaignRoot
+    Carpeta, relativa a la raiz, que contiene las campanas. Por defecto
+    resultados/raw; los controles no oficiales usan resultados/control.
 #>
 param(
     [string[]]$CampaignIds = @('s08_oficial_integrada_03', 's08_i04_go_paralelo_01'),
-    [string]$OutputPath = ''
+    [string]$OutputPath = '',
+    [string]$CampaignRoot = 'resultados\raw'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -63,7 +68,7 @@ function Format-Value {
 
 $output = New-Object System.Collections.Generic.List[object]
 foreach ($campaignId in $CampaignIds) {
-    $source = Join-Path $root "resultados\raw\$campaignId\mediciones.csv"
+    $source = Join-Path $root "$CampaignRoot\$campaignId\mediciones.csv"
     if (-not (Test-Path -LiteralPath $source)) { throw "No existe $source." }
     $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
     $rows = @(Import-Csv -LiteralPath $source | Where-Object {
