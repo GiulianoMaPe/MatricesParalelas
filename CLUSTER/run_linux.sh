@@ -10,16 +10,25 @@ usage() {
 mode=$1
 shift
 
-export OMP_NUM_THREADS=2 OMP_DYNAMIC=FALSE OMP_PLACES=cores OMP_PROC_BIND=close
+threads=${OMP_NUM_THREADS:-2}
+local_processes=${CLUSTER_LOCAL_PROCESSES:-2}
+remote_processes=${CLUSTER_REMOTE_PROCESSES:-1}
+[[ $threads =~ ^[1-9][0-9]*$ && $local_processes =~ ^[1-9][0-9]*$ &&
+   $remote_processes =~ ^[1-9][0-9]*$ ]] || usage
+export OMP_NUM_THREADS=$threads OMP_DYNAMIC=FALSE OMP_PLACES=cores OMP_PROC_BIND=close
+total_processes=$((local_processes + remote_processes))
 options=(
-    --bind-to core -np 2
+    --bind-to core --map-by slot:PE=1
     -x OMP_NUM_THREADS -x OMP_DYNAMIC -x OMP_PLACES -x OMP_PROC_BIND
     --mca pml ob1 --mca btl self,sm,tcp
 )
+if [[ ${CLUSTER_REPORT_BINDINGS:-0} == 1 ]]; then
+    options+=(--report-bindings --display map)
+fi
 
 case "$mode" in
     local)
-        options+=(--host "$(hostname):2" --map-by slot:PE=2)
+        options+=(--host "$(hostname):$local_processes" -np "$local_processes")
         ;;
     cluster)
         : "${CLUSTER_REMOTE_HOST:?Indica la IPv4 de la laptop}"
@@ -32,10 +41,11 @@ case "$mode" in
             exit 2
         }
         options+=(
-            --prefix /usr --host "$(hostname):2,$CLUSTER_REMOTE_HOST:1"
-            --map-by ppr:1:node:PE=2 --wdir /tmp
+            --prefix /usr
+            --host "$(hostname):$local_processes,$CLUSTER_REMOTE_HOST:$remote_processes"
+            -np "$total_processes" --wdir /tmp
             --prtemca plm_ssh_agent ssh
-            --prtemca plm_ssh_args "-l $CLUSTER_REMOTE_USER -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$CLUSTER_KNOWN_HOSTS -o ConnectTimeout=5 -i $CLUSTER_SSH_KEY"
+            --prtemca plm_ssh_args "-l $CLUSTER_REMOTE_USER -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$CLUSTER_KNOWN_HOSTS -o ConnectTimeout=15 -i $CLUSTER_SSH_KEY"
             --prtemca prte_if_include "$CLUSTER_LAN_CIDR"
             --prtemca oob_tcp_dynamic_ipv4_ports 30000-30007
             --mca btl_tcp_if_include "$CLUSTER_LAN_CIDR"

@@ -241,6 +241,36 @@
  }
  
  static int run_hybrid(const Options *options, int rank, int size, int threads) {
+@@ -747,8 +755,8 @@
+-    if (!mpi_check(MPI_Reduce(&kernel_local, &kernel_s, 1, MPI_DOUBLE, MPI_MAX,
+-                              0, MPI_COMM_WORLD), "MPI_Reduce(kernel_s)")) {
++    if (!mpi_check(MPI_Allreduce(&kernel_local, &kernel_s, 1, MPI_DOUBLE, MPI_MAX,
++                                 MPI_COMM_WORLD), "MPI_Allreduce(kernel_s)")) {
+         goto done;
+     }
+-    if (!mpi_check(MPI_Reduce(&total_local, &total_s, 1, MPI_DOUBLE, MPI_MAX,
+-                              0, MPI_COMM_WORLD), "MPI_Reduce(total_s)")) {
++    if (!mpi_check(MPI_Allreduce(&total_local, &total_s, 1, MPI_DOUBLE, MPI_MAX,
++                                 MPI_COMM_WORLD), "MPI_Allreduce(total_s)")) {
+         goto done;
+     }
+@@ -755,10 +763,10 @@
+-    if (!mpi_check(MPI_Reduce(&observed_local, &observed_min, 1, MPI_INT,
+-                              MPI_MIN, 0, MPI_COMM_WORLD),
+-                   "MPI_Reduce(observed_min)")) {
++    if (!mpi_check(MPI_Allreduce(&observed_local, &observed_min, 1, MPI_INT,
++                                 MPI_MIN, MPI_COMM_WORLD),
++                   "MPI_Allreduce(observed_min)")) {
+         goto done;
+     }
+-    if (!mpi_check(MPI_Reduce(&observed_local, &observed_max, 1, MPI_INT,
+-                              MPI_MAX, 0, MPI_COMM_WORLD),
+-                   "MPI_Reduce(observed_max)")) {
++    if (!mpi_check(MPI_Allreduce(&observed_local, &observed_max, 1, MPI_INT,
++                                 MPI_MAX, MPI_COMM_WORLD),
++                   "MPI_Allreduce(observed_max)")) {
+         goto done;
+     }
 @@ -801,19 +809,19 @@
          if (directory != NULL && directory[0] != '\0') {
              char path[4096];

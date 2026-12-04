@@ -4,6 +4,7 @@
 import argparse
 import csv
 import math
+import os
 import statistics
 import subprocess
 import tempfile
@@ -19,20 +20,29 @@ SEED = 42
 REPETITIONS = 5
 
 
-def run(mode, binary, *arguments, timeout=120):
+def run(mode, binary, *arguments, threads=2, local_processes=2,
+        remote_processes=1, timeout=120):
+    environment = os.environ.copy()
+    environment["OMP_NUM_THREADS"] = str(threads)
+    environment["CLUSTER_LOCAL_PROCESSES"] = str(local_processes)
+    environment["CLUSTER_REMOTE_PROCESSES"] = str(remote_processes)
     result = subprocess.run(
         ["bash", str(CLUSTER / "run_linux.sh"), mode, str(binary), *arguments],
         check=True,
         stdout=subprocess.PIPE,
         text=True,
         timeout=timeout,
+        env=environment,
     )
     reader = csv.DictReader(result.stdout.splitlines())
     rows = list(reader)
-    if len(rows) != 1 or len(reader.fieldnames or []) != 20:
-        raise ValueError(f"{mode}: se esperaba una observación CSV de 20 columnas")
+    if len(rows) != 1 or len(reader.fieldnames or []) != 21:
+        raise ValueError(f"{mode}: se esperaba una observación CSV de 21 columnas")
     row = rows[0]
-    expected = {"processes": "2", "threads": "2", "observed_threads": "2",
+    expected_processes = (local_processes if mode == "local" else
+                          local_processes + remote_processes)
+    expected = {"processes": str(expected_processes),
+                "threads": str(threads), "observed_threads": str(threads),
                 "validation_status": "OK"}
     if any(row.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{mode}: ejecución inesperada: {row}")
@@ -43,13 +53,15 @@ def run(mode, binary, *arguments, timeout=120):
     return row
 
 
-def validate_fixture(binary):
+def validate_fixture(binary, *, threads, local_processes, remote_processes, timeout):
     expected = (FIXTURES / "producto2.expected.txt").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory(prefix="matrices-producto2-") as directory:
         for mode in MODES:
             output = Path(directory) / f"{mode}.txt"
             row = run(mode, binary, "--input", str(FIXTURES / "producto2.input.txt"),
-                      "--output", str(output))
+                      "--output", str(output), threads=threads,
+                      local_processes=local_processes,
+                      remote_processes=remote_processes, timeout=timeout)
             if row["n"] != "2" or output.read_text(encoding="utf-8") != expected:
                 raise ValueError(f"{mode}: el resultado de producto2 difiere del esperado")
             print(f"producto2 {mode}: OK", flush=True)
@@ -65,13 +77,23 @@ def main():
                         default=REPETITIONS, help=f"mediciones por modo (por defecto {REPETITIONS})")
     parser.add_argument("--timeout", type=int, default=120,
                         help="límite en segundos por corrida completa (por defecto 120)")
+    parser.add_argument("--threads", type=int, default=2,
+                        help="hilos OpenMP por proceso (por defecto 2)")
+    parser.add_argument("--local-processes", type=int, default=2,
+                        help="procesos MPI en la PC (por defecto 2)")
+    parser.add_argument("--remote-processes", type=int, default=1,
+                        help="procesos MPI en la laptop en modo cluster (por defecto 1)")
     args = parser.parse_args()
     if not 1 <= args.size <= 46340:
         parser.error("--size debe estar entre 1 y 46340")
     if args.timeout < 1:
         parser.error("--timeout debe ser positivo")
+    if args.threads < 1 or args.local_processes < 1 or args.remote_processes < 1:
+        parser.error("--threads y la cantidad de procesos deben ser positivos")
     binary = args.binary.resolve(strict=True)
-    validate_fixture(binary)
+    validate_fixture(binary, threads=args.threads,
+                     local_processes=args.local_processes,
+                     remote_processes=args.remote_processes, timeout=args.timeout)
 
     measurements = []
     for repetition in range(args.repetitions + 1):
@@ -79,11 +101,17 @@ def main():
         for mode in order:
             started = time.monotonic()
             row = run(mode, binary, "--n", str(args.size), "--seed", str(SEED),
-                      "--repetition", str(repetition), timeout=args.timeout)
+                      "--repetition", str(repetition), threads=args.threads,
+                      local_processes=args.local_processes,
+                      remote_processes=args.remote_processes, timeout=args.timeout)
+            expected_processes = (args.local_processes if mode == "local" else
+                                  args.local_processes + args.remote_processes)
             expected = (str(args.size), str(SEED), str(repetition),
                         "true" if repetition == 0 else "false")
             if tuple(row[field] for field in ("n", "seed", "repetition", "is_warmup")) != expected:
                 raise ValueError(f"{mode}: N, semilla o repetición inesperados")
+            if row["processes"] != str(expected_processes) or row["threads"] != str(args.threads):
+                raise ValueError(f"{mode}: distribución inesperada de procesos o hilos")
             if measurements and row["commit"] != measurements[0]["commit"]:
                 raise ValueError(f"{mode}: los binarios no corresponden a la misma revisión")
             measurements.append({"modo": mode, **row})
