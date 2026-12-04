@@ -1,0 +1,270 @@
+--- a/c_paralelo/src/main.c
++++ b/c_paralelo/src/main.c
+@@ -1,14 +1,17 @@
+-#define WIN32_LEAN_AND_MEAN
+-#include <windows.h>
+-#include <winreg.h>
++#define _GNU_SOURCE
+ 
+ #include <errno.h>
+ #include <limits.h>
+ #include <math.h>
+ #include <stdint.h>
++#include <sched.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <strings.h>
++#include <sys/utsname.h>
++#include <time.h>
++#include <unistd.h>
+ 
+ #include <mpi.h>
+ #include <omp.h>
+@@ -26,7 +29,7 @@
+ #endif
+ 
+ #ifndef _OPENMP
+-#error Compile c_paralelo with /openmp.
++#error Compile c_paralelo with -fopenmp.
+ #endif
+ 
+ #define EXIT_OK 0
+@@ -200,7 +203,7 @@
+         }
+         return 0;
+     }
+-    if (_stricmp(dynamic, "FALSE") != 0) {
++    if (strcasecmp(dynamic, "FALSE") != 0) {
+         if (rank == 0) {
+             fputs("ERROR: OMP_DYNAMIC debe ser FALSE para fijar el numero de hilos.\n",
+                   stderr);
+@@ -242,7 +245,8 @@
+         size_t file_n = 0;
+         int input_status, close_status;
+ 
+-        if (fopen_s(&stream, options->input_path, "rb") != 0 || stream == NULL) {
++        stream = fopen(options->input_path, "rb");
++        if (stream == NULL) {
+             fprintf(stderr, "ERROR: no se pudo abrir la entrada: %s\n",
+                     options->input_path);
+             return 0;
+@@ -302,74 +306,60 @@
+     return 1;
+ }
+ 
+-static int registry_string(HKEY root, const char *path, const char *name,
+-                           char *buffer, DWORD capacity) {
+-    DWORD bytes = capacity;
+-    LONG status = RegGetValueA(root, path, name, RRF_RT_REG_SZ, NULL, buffer, &bytes);
+-    if (status != ERROR_SUCCESS || bytes == 0) return 0;
+-    buffer[capacity - 1] = '\0';
+-    return buffer[0] != '\0';
++static void read_cpu_model(char *buffer, size_t capacity, const char *fallback) {
++    char *line = NULL;
++    size_t size = 0;
++    FILE *stream = fopen("/proc/cpuinfo", "r");
++
++    snprintf(buffer, capacity, "%s", fallback);
++    if (stream == NULL) return;
++    while (getline(&line, &size, stream) != -1) {
++        char *value;
++        if (strncmp(line, "model name", sizeof("model name") - 1) != 0) continue;
++        value = strchr(line, ':');
++        if (value == NULL) continue;
++        ++value;
++        value += strspn(value, " \t");
++        value[strcspn(value, "\r\n")] = '\0';
++        if (*value == '\0') continue;
++        snprintf(buffer, capacity, "%s", value);
++        break;
++    }
++    free(line);
++    fclose(stream);
+ }
+ 
+ static int collect_metadata(RunMetadata *metadata) {
+-    DWORD hostname_length = (DWORD)sizeof(metadata->hostname);
+-    MEMORYSTATUSEX memory;
+-    char product[CSV_FIELD_CAPACITY];
+-    char build[64];
+-    DWORD ubr = 0, ubr_bytes = (DWORD)sizeof(ubr);
+-    LONG ubr_status;
+-    HKEY root = HKEY_LOCAL_MACHINE;
+-    const char *cpu_key = "HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0";
+-    const char *windows_key = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion";
++    struct utsname system;
++    long pages = sysconf(_SC_PHYS_PAGES);
++    long page_size = sysconf(_SC_PAGESIZE);
+ 
+     memset(metadata, 0, sizeof(*metadata));
+-    if (!GetComputerNameA(metadata->hostname, &hostname_length) || hostname_length == 0) {
++    if (gethostname(metadata->hostname, sizeof(metadata->hostname)) != 0 ||
++        metadata->hostname[0] == '\0') {
+         fputs("ERROR: no se pudo obtener el nombre del equipo.\n", stderr);
+         return 0;
+     }
+-    if (!registry_string(root, cpu_key, "ProcessorNameString",
+-                         metadata->cpu_model, (DWORD)sizeof(metadata->cpu_model))) {
+-        fputs("ERROR: no se pudo obtener el modelo de CPU.\n", stderr);
+-        return 0;
+-    }
+-    if (!registry_string(root, windows_key, "ProductName", product, (DWORD)sizeof(product)) ||
+-        !registry_string(root, windows_key, "CurrentBuildNumber", build, (DWORD)sizeof(build))) {
+-        fputs("ERROR: no se pudo obtener la version de Windows.\n", stderr);
+-        return 0;
+-    }
+-    memory.dwLength = (DWORD)sizeof(memory);
+-    if (!GlobalMemoryStatusEx(&memory) || memory.ullTotalPhys == 0) {
++    if (uname(&system) != 0) {
++        fputs("ERROR: no se pudo obtener la version de Linux.\n", stderr);
++        return 0;
++    }
++    if (pages <= 0 || page_size <= 0) {
+         fputs("ERROR: no se pudo obtener la memoria RAM total.\n", stderr);
+         return 0;
+     }
+-    if (snprintf(metadata->ram_gb, sizeof(metadata->ram_gb), "%.3f",
+-                 (double)memory.ullTotalPhys / 1073741824.0) < 0) {
+-        fputs("ERROR: no se pudieron formatear los metadatos de RAM.\n", stderr);
+-        return 0;
+-    }
+-    ubr_status = RegGetValueA(root, windows_key, "UBR", RRF_RT_REG_DWORD,
+-                              NULL, &ubr, &ubr_bytes);
+-    if (ubr_status == ERROR_SUCCESS) {
+-        if (snprintf(metadata->os_version, sizeof(metadata->os_version),
+-                     "%s build %s.%lu", product, build, (unsigned long)ubr) < 0) {
+-            fputs("ERROR: no se pudieron formatear los metadatos de Windows.\n", stderr);
+-            return 0;
+-        }
+-    } else if (snprintf(metadata->os_version, sizeof(metadata->os_version),
+-                        "%s build %s", product, build) < 0) {
+-        fputs("ERROR: no se pudieron formatear los metadatos de Windows.\n", stderr);
+-        return 0;
+-    }
+-    return 1;
++    read_cpu_model(metadata->cpu_model, sizeof(metadata->cpu_model), system.machine);
++    return snprintf(metadata->ram_gb, sizeof(metadata->ram_gb), "%.3f",
++                    (double)pages * (double)page_size / 1073741824.0) > 0 &&
++           snprintf(metadata->os_version, sizeof(metadata->os_version),
++                    "%s %s", system.sysname, system.release) > 0;
+ }
+ 
+ static int format_timestamp(char *buffer, size_t capacity) {
+-    SYSTEMTIME utc;
+-    GetSystemTime(&utc);
+-    return snprintf(buffer, capacity, "%04u-%02u-%02uT%02u:%02u:%02uZ",
+-                    (unsigned)utc.wYear, (unsigned)utc.wMonth, (unsigned)utc.wDay,
+-                    (unsigned)utc.wHour, (unsigned)utc.wMinute,
+-                    (unsigned)utc.wSecond) > 0;
++    time_t now = time(NULL);
++    struct tm utc;
++    return now != (time_t)-1 && gmtime_r(&now, &utc) != NULL &&
++           strftime(buffer, capacity, "%Y-%m-%dT%H:%M:%SZ", &utc) > 0;
+ }
+ 
+ static int csv_field(FILE *stream, const char *text) {
+@@ -468,35 +458,35 @@
+ }
+ 
+ static int save_matrix(const char *path, size_t n, const double *data) {
++    static const char suffix[] = ".tmp.XXXXXX";
+     size_t path_length = strlen(path);
+-    size_t temp_capacity;
+     char *temp_path;
+     FILE *stream;
+-    int result;
+-
+-    if (path_length > SIZE_MAX - 48) return 0;
+-    temp_capacity = path_length + 48;
+-    temp_path = (char *)malloc(temp_capacity);
++    int fd, result;
++
++    if (path_length > SIZE_MAX - sizeof(suffix)) return 0;
++    temp_path = malloc(path_length + sizeof(suffix));
+     if (temp_path == NULL) return 0;
+-    if (snprintf(temp_path, temp_capacity, "%s.tmp.%lu", path,
+-                 (unsigned long)GetCurrentProcessId()) < 0) {
++    memcpy(temp_path, path, path_length);
++    memcpy(temp_path + path_length, suffix, sizeof(suffix));
++    fd = mkstemp(temp_path);
++    if (fd == -1) {
+         free(temp_path);
+         return 0;
+     }
+-    if (fopen_s(&stream, temp_path, "wb") != 0 || stream == NULL) {
++    stream = fdopen(fd, "wb");
++    if (stream == NULL) {
++        close(fd);
++        unlink(temp_path);
+         free(temp_path);
+         return 0;
+     }
+     result = write_matrix_stream(stream, n, data);
+     if (fclose(stream) != 0) result = 0;
+-    if (result && MoveFileExA(temp_path, path,
+-                              MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+-        free(temp_path);
+-        return 1;
+-    }
+-    DeleteFileA(temp_path);
++    result = result && rename(temp_path, path) == 0;
++    if (!result) unlink(temp_path);
+     free(temp_path);
+-    return 0;
++    return result;
+ }
+ 
+ static int validate_result(size_t n, const double *actual,
+@@ -584,6 +574,24 @@
+     }
+     return write_csv(options, n, processes, threads, observed_threads,
+                      metadata, kernel_s, total_s);
++}
++
++static void linux_affinity_masks(unsigned long long *process_mask,
++                                 unsigned long long *system_mask) {
++    cpu_set_t allowed;
++    long online = sysconf(_SC_NPROCESSORS_ONLN);
++    int bits = (int)(sizeof(*process_mask) * CHAR_BIT);
++    int cpu;
++
++    *process_mask = 0;
++    *system_mask = 0;
++    if (sched_getaffinity(0, sizeof(allowed), &allowed) == 0) {
++        for (cpu = 0; cpu < bits && cpu < CPU_SETSIZE; ++cpu) {
++            if (CPU_ISSET(cpu, &allowed)) *process_mask |= 1ULL << cpu;
++        }
++    }
++    if (online >= bits) *system_mask = ULLONG_MAX;
++    else if (online > 0) *system_mask = (1ULL << online) - 1;
+ }
+ 
+ static int run_hybrid(const Options *options, int rank, int size, int threads) {
+@@ -801,19 +809,19 @@
+         if (directory != NULL && directory[0] != '\0') {
+             char path[4096];
+             FILE *diagnostic = NULL;
+-            DWORD_PTR process_mask = 0, system_mask = 0;
+-            if (snprintf(path, sizeof(path), "%s/rank-%d.json", directory, rank) > 0 &&
+-                fopen_s(&diagnostic, path, "wb") == 0 && diagnostic != NULL) {
+-                GetProcessAffinityMask(GetCurrentProcess(), &process_mask, &system_mask);
++            unsigned long long process_mask, system_mask;
++            int path_length = snprintf(path, sizeof(path), "%s/rank-%d.json", directory, rank);
++            if (path_length > 0 && (size_t)path_length < sizeof(path) &&
++                (diagnostic = fopen(path, "wb")) != NULL) {
++                linux_affinity_masks(&process_mask, &system_mask);
+                 fprintf(diagnostic,
+                         "{\"rank\":%d,\"pid\":%lu,\"rows\":%d,\"first_row\":%d,"
+                         "\"requested_threads\":%d,\"timed_observed_threads\":%d,"
+                         "\"kernel_s\":%.9f,\"total_s\":%.9f,"
+                         "\"process_affinity_mask\":%llu,\"system_affinity_mask\":%llu}\n",
+-                        rank, (unsigned long)GetCurrentProcessId(), rows[rank], first[rank],
++                        rank, (unsigned long)getpid(), rows[rank], first[rank],
+                         threads, local_count == 0 ? 0 : observed_local,
+-                        kernel_local, total_local, (unsigned long long)process_mask,
+-                        (unsigned long long)system_mask);
++                        kernel_local, total_local, process_mask, system_mask);
+                 fclose(diagnostic);
+             } else {
+                 fprintf(stderr, "ERROR S06: no se pudo escribir diagnostico de rank %d.\n", rank);
