@@ -75,7 +75,8 @@ def main():
             if measurements and row["commit"] != measurements[0]["commit"]:
                 raise ValueError(f"{mode}: los binarios no corresponden a la misma revisión")
             measurements.append({"modo": mode, **row})
-            print(f"{mode} repetición {repetition}: {row['total_s']} s", flush=True)
+            print(f"{mode} repetición {repetition}: {row['kernel_s']} s de cálculo",
+                  flush=True)
 
     with args.csv_output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(measurements[0]), lineterminator="\n")
@@ -85,11 +86,9 @@ def main():
     for mode in MODES:
         measured = [row for row in measurements if row["modo"] == mode
                     and row["is_warmup"] == "false"]
-        kernel = statistics.median(float(row["kernel_s"]) for row in measured)
-        totals = [float(row["total_s"]) for row in measured]
-        print(f"{mode}: mediana kernel {kernel:.6f} s, "
-              f"mediana total {statistics.median(totals):.6f} s, "
-              f"total mínimo {min(totals):.6f} s, máximo {max(totals):.6f} s")
+        kernel_times = [float(row["kernel_s"]) for row in measured]
+        print(f"{mode}: mediana de cálculo {statistics.median(kernel_times):.6f} s, "
+              f"mínimo {min(kernel_times):.6f} s, máximo {max(kernel_times):.6f} s")
 
 
 if __name__ == "__main__":

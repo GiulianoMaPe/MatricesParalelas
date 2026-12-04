@@ -17,14 +17,16 @@ El [parche para Linux](c_paralelo-linux.patch) sustituye las llamadas a Windows 
 
 Se compiló la revisión `a7099a092501665a27d543697079d0ff4c337f7a` con GCC 15.2.0 en WSL y GCC 16.2.1 en Omarchy. Los dos nodos usaron Open MPI 5.0.11. El lanzador confirmó dos procesos en la PC en modo local y un proceso por equipo en modo clúster. En ambas modalidades, `producto2` devolvió exactamente la matriz esperada.
 
-| Modalidad | Mediana de cálculo | Mediana total | Rango del tiempo total |
-| --- | ---: | ---: | ---: |
-| Dos procesos en la PC | 0,108937 s | 0,128471 s | 0,118654–0,147036 s |
-| Un proceso en cada equipo | 0,217616 s | 4,244031 s | 3,807393–9,505180 s |
+La comparación usa `kernel_s`, el mayor tiempo de multiplicación OpenMP entre los dos procesos de cada corrida. El cronómetro cubre la multiplicación local y su sincronización OpenMP. La difusión de B, el reparto de A, la recolección de C y el vaciado de la matriz quedan fuera de ese intervalo.
 
-El tiempo total mediano del clúster fue **33,03 veces** el tiempo local para este tamaño. El total incluye la difusión de B, el reparto de A y la recolección de C. La PC se conectó por Ethernet y la laptop por Wi-Fi de 2,4 GHz. Esta comparación también incluye las diferencias entre CPUs y compiladores, así que no mide de forma aislada el efecto de la red.
+| Modalidad | Mediana de cálculo | Rango del tiempo de cálculo |
+| --- | ---: | ---: |
+| Dos procesos en la PC | 0,108937 s | 0,100640–0,127789 s |
+| Un proceso en cada equipo | 0,217616 s | 0,214527–0,224230 s |
 
-[CSV de las corridas](resultados_piloto.csv). Las doce filas incluyen dos calentamientos, excluidos de la tabla. Los metadatos de equipo del CSV identifican el rango 0, que corrió en WSL en ambos modos. La columna `modo` distingue ambas configuraciones.
+El tiempo de cálculo mediano del clúster fue **2,00 veces** el tiempo local para este tamaño. La comparación refleja el rendimiento de los dos equipos y sus compiladores durante el cálculo.
+
+El [CSV de las corridas](resultados_piloto.csv) contiene `kernel_s` y `total_s`. Las doce filas incluyen dos calentamientos, excluidos de la tabla. Los metadatos de equipo del CSV identifican el rango 0, que corrió en WSL en ambos modos. La columna `modo` distingue ambas configuraciones.
 
 ## Cómo repetir el piloto
 
