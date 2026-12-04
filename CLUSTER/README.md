@@ -17,6 +17,8 @@ El [parche para Linux](c_paralelo-linux.patch) sustituye las llamadas a Windows 
 
 Se compiló la revisión `a7099a092501665a27d543697079d0ff4c337f7a` con GCC 15.2.0 en WSL y GCC 16.2.1 en Omarchy. Los dos nodos usaron Open MPI 5.0.11. El lanzador confirmó dos procesos en la PC en modo local y un proceso por equipo en modo clúster. En ambas modalidades, `producto2` devolvió exactamente la matriz esperada.
 
+2048 × 2048 es el mayor tamaño de la campaña oficial en el [protocolo del proyecto](../docs/protocolo_medicion.md). El protocolo reserva 4096 × 4096 para una extensión condicionada a memoria y duración.
+
 El **tiempo sin envíos** (`kernel_s`) es el mayor tiempo de multiplicación OpenMP entre los dos procesos de cada corrida. Cubre el cálculo local y su sincronización OpenMP. El **tiempo con envíos** (`total_s`) incluye la difusión de B, el reparto de A, el vaciado de C, el cálculo y la recolección de C. La diferencia entre ambas columnas incluye varias tareas además de la comunicación.
 
 | Tamaño | Modalidad | Mediana sin envíos | Mediana con envíos |
@@ -25,10 +27,12 @@ El **tiempo sin envíos** (`kernel_s`) es el mayor tiempo de multiplicación Ope
 | 1024 × 1024 | Un proceso en cada equipo | 0,217616 s | 4,244031 s |
 | 1536 × 1536 | Dos procesos en la PC | 0,669506 s | 0,724099 s |
 | 1536 × 1536 | Un proceso en cada equipo | 0,721960 s | 9,258879 s |
+| 2048 × 2048 | Dos procesos en la PC | 1,700805 s | 1,811745 s |
+| 2048 × 2048 | Un proceso en cada equipo | 1,730183 s | 17,580506 s |
 
-En 1536 × 1536 el clúster tardó **7,8 % más** durante el cálculo. Su tiempo total fue **12,79 veces** el de la PC. Los dos tamaños usaron los mismos binarios y la misma configuración de procesos e hilos. La PC se conectó por Ethernet y la laptop por Wi-Fi de 2,4 GHz.
+En 2048 × 2048, el cálculo del clúster tardó **1,7 % más** y su tiempo total fue **9,70 veces** el de la PC. La relación entre los tiempos totales bajó de **12,79 veces** en 1536 a **9,70 veces** en 2048. La PC obtuvo el menor tiempo total en los tres tamaños. Las pruebas usaron los mismos binarios y la misma configuración de procesos e hilos. La PC se conectó por Ethernet y la laptop por Wi-Fi de 2,4 GHz.
 
-Los CSV de [1024 × 1024](resultados_piloto.csv) y [1536 × 1536](resultados_piloto_n1536.csv) contienen `kernel_s` y `total_s`. Cada uno contiene doce corridas, con dos calentamientos excluidos de las medianas. Los metadatos de equipo del CSV identifican el rango 0, que corrió en WSL en ambos modos. La columna `modo` distingue ambas configuraciones.
+Los CSV de [1024 × 1024](resultados_piloto.csv), [1536 × 1536](resultados_piloto_n1536.csv) y [2048 × 2048](resultados_piloto_n2048.csv) contienen `kernel_s` y `total_s`. Las medianas usan cinco corridas por modo para 1024 y 1536, y tres por modo para 2048. Cada CSV incluye un calentamiento por modo, excluido de la mediana. Los metadatos de equipo del CSV identifican el rango 0, que corrió en WSL en ambos modos. La columna `modo` distingue ambas configuraciones.
 
 ## Cómo repetir el piloto
 
@@ -48,8 +52,9 @@ export CLUSTER_REMOTE_USER=usuario
 export CLUSTER_LAN_CIDR=192.168.0.0/24
 mkdir -p CLUSTER/build
 python3 CLUSTER/piloto_linux.py --size 1536 /tmp/matrices-cluster/bin/c_paralelo CLUSTER/build/piloto-n1536.csv
+python3 CLUSTER/piloto_linux.py --size 2048 --repetitions 3 --timeout 300 /tmp/matrices-cluster/bin/c_paralelo CLUSTER/build/piloto-n2048.csv
 ```
 
 El lanzador usa TCP 30000–30007 para el control de MPI y TCP 30008–30031 para los datos. Los firewalls deben permitir esos rangos entre ambos nodos. La laptop también debe aceptar el puerto SSH desde la PC.
 
-El piloto ejecuta `producto2` en ambas modalidades. Luego usa el tamaño indicado por `--size` (1024 por defecto), semilla 42, dos procesos y dos hilos OpenMP por proceso. Se reserva un núcleo físico para cada hilo, se alterna el orden de las modalidades y se hace un calentamiento y cinco repeticiones medidas por modalidad.
+El piloto ejecuta `producto2` en ambas modalidades. Luego usa el tamaño indicado por `--size` (1024 por defecto), semilla 42, dos procesos y dos hilos OpenMP por proceso. Se reserva un núcleo físico para cada hilo, se alterna el orden de las modalidades y se hace un calentamiento por modalidad. `--repetitions` fija el número de corridas medidas (cinco por defecto) y `--timeout` limita la duración de cada corrida, incluida la validación.

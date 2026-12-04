@@ -7,6 +7,7 @@ import math
 import statistics
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -18,13 +19,13 @@ SEED = 42
 REPETITIONS = 5
 
 
-def run(mode, binary, *arguments):
+def run(mode, binary, *arguments, timeout=120):
     result = subprocess.run(
         ["bash", str(CLUSTER / "run_linux.sh"), mode, str(binary), *arguments],
         check=True,
         stdout=subprocess.PIPE,
         text=True,
-        timeout=120,
+        timeout=timeout,
     )
     reader = csv.DictReader(result.stdout.splitlines())
     rows = list(reader)
@@ -60,18 +61,25 @@ def main():
     parser.add_argument("csv_output", type=Path)
     parser.add_argument("--size", type=int, default=DEFAULT_SIZE,
                         help=f"dimensión de las matrices (por defecto {DEFAULT_SIZE})")
+    parser.add_argument("--repetitions", type=int, choices=range(1, REPETITIONS + 1),
+                        default=REPETITIONS, help=f"mediciones por modo (por defecto {REPETITIONS})")
+    parser.add_argument("--timeout", type=int, default=120,
+                        help="límite en segundos por corrida completa (por defecto 120)")
     args = parser.parse_args()
     if not 1 <= args.size <= 46340:
         parser.error("--size debe estar entre 1 y 46340")
+    if args.timeout < 1:
+        parser.error("--timeout debe ser positivo")
     binary = args.binary.resolve(strict=True)
     validate_fixture(binary)
 
     measurements = []
-    for repetition in range(REPETITIONS + 1):
+    for repetition in range(args.repetitions + 1):
         order = MODES if repetition % 2 == 0 else MODES[::-1]
         for mode in order:
+            started = time.monotonic()
             row = run(mode, binary, "--n", str(args.size), "--seed", str(SEED),
-                      "--repetition", str(repetition))
+                      "--repetition", str(repetition), timeout=args.timeout)
             expected = (str(args.size), str(SEED), str(repetition),
                         "true" if repetition == 0 else "false")
             if tuple(row[field] for field in ("n", "seed", "repetition", "is_warmup")) != expected:
@@ -80,7 +88,8 @@ def main():
                 raise ValueError(f"{mode}: los binarios no corresponden a la misma revisión")
             measurements.append({"modo": mode, **row})
             print(f"{mode} repetición {repetition}: "
-                  f"{row['kernel_s']} s de cálculo, {row['total_s']} s totales", flush=True)
+                  f"{row['kernel_s']} s de cálculo, {row['total_s']} s totales "
+                  f"({time.monotonic() - started:.1f} s de ejecución completa)", flush=True)
 
     with args.csv_output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(measurements[0]), lineterminator="\n")
