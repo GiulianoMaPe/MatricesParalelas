@@ -229,15 +229,16 @@ static int test_ssh_connectivity(void) {
         "sistema@26.107.24.235 -p 2222"
     };
     const int num_hosts = 2;
+    const char *wsl_distro = "Ubuntu-24.04";
     
     for (int i = 0; i < num_hosts; i++) {
         printf("\nProbando: ssh %s ...\n", hosts[i]);
         
         char cmd[512];
         snprintf(cmd, sizeof(cmd),
-                 "wsl.exe -d Ubuntu-24.04 -- bash -c "
+                 "wsl.exe -d %s -- bash -c "
                  "\"ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no %s 'echo OK'\" 2>&1",
-                 hosts[i]);
+                 wsl_distro, hosts[i]);
         
         int rc = system(cmd);
         if (rc == 0) {
@@ -253,11 +254,12 @@ static int test_ssh_connectivity(void) {
     }
     
     // También verifica claves locales
-    printf("\nVerificando claves SSH en WSL...\n");
+    printf("\nVerificando claves SSH en WSL (%s)...\n", wsl_distro);
     char check_keys[512];
     snprintf(check_keys, sizeof(check_keys),
-             "wsl.exe -d Ubuntu-24.04 -- bash -c "
-             "\"ls -la /home/giuli/.ssh/id_ed25519_cluster /home/giuli/.ssh/known_hosts_matrices_cluster 2>&1\"");
+             "wsl.exe -d %s -- bash -c "
+             "\"ls -la /home/giuli/.ssh/id_ed25519_cluster /home/giuli/.ssh/known_hosts_matrices_cluster 2>&1\"",
+             wsl_distro);
     system(check_keys);
     
     printf("========================================\n");
