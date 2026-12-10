@@ -1,0 +1,8 @@
+C = A × B
+Dimension: 20248 × 20248
+Semilla: 42 (generador del repositorio)
+Formato: float64 little-endian, por filas, sin encabezado
+Bytes: 3279852032
+Filas 0 a 10123 (GTX 1660 Ti) SHA-256: 8dbc0a274dc7449f36fe1d5c02bda7ac806799210d98842f5d083c7f0e8e65b9
+Filas 10124 a 20247 (GTX 1070) SHA-256: c8435630292140e80f5acf9c17b227f4498838b3899b9fc2446b4119796a0c72
+d9e2f7a9c339933412513b90beea9be944e6b8b31d2a2e9057c0c7864949dd6d  C_20248x20248_distribuida.f64

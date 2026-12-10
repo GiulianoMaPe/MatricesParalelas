@@ -1,0 +1,40 @@
+{
+  "dimension": 2048,
+  "semilla": 42,
+  "archivo": "C_2048x2048_distribuida.f64",
+  "bytes": 33554432,
+  "sha256": "b12e5a6194bfd935c4e77ad9aae77b6a2c36b6576df6d30f1d3cfa9f5d55fd26",
+  "sha256_bloques": {
+    "sistema": "3e2e9d0c3571b53f05a0ec7eda539dd9ee846f184f9bf0e28fcb5e71f33c0b64",
+    "giuli": "e3235dff5bdb437d35a00f8a09f0690b206355ed4c15123c3eff3b2744a3886f"
+  },
+  "procesos_s": 12.437094482000248,
+  "desde_barrera_s": 0.9654203850004706,
+  "copia_s": 12.493424125999809,
+  "equipos": {
+    "sistema": {
+      "gpu": "NVIDIA GeForce GTX 1660 Ti",
+      "n": 2048,
+      "seed": 42,
+      "first_row": 0,
+      "rows": 1024,
+      "gpu_s": 0.0901844,
+      "wall_s": 4.23933,
+      "max_projection_error": 1.09139e-11
+    },
+    "giuli": {
+      "gpu": "NVIDIA GeForce GTX 1070",
+      "n": 2048,
+      "seed": 42,
+      "first_row": 1024,
+      "rows": 1024,
+      "gpu_s": 0.0922991,
+      "wall_s": 0.443636,
+      "max_projection_error": 8.6402e-12
+    }
+  },
+  "referencia_cpu": {
+    "muestras": 12,
+    "error_absoluto_maximo": 2.6645352591003757e-14
+  }
+}

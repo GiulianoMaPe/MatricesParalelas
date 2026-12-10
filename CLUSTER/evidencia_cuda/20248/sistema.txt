@@ -1,0 +1,11 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+name, driver_version, memory.free [MiB], compute_cap
+NVIDIA GeForce GTX 1660 Ti, 596.21, 4998 MiB, 7.5
+gpu="NVIDIA GeForce GTX 1660 Ti" n=17 seed=42 first_row=0 rows=8 gpu_s=0.0047553 wall_s=1.40884 max_projection_error=4.44089e-15
+Referencia CPU confirmada para 136 elementos
+gpu="NVIDIA GeForce GTX 1660 Ti" n=20248 seed=42 first_row=0 rows=10124 gpu_s=50.6607 wall_s=223.32 max_projection_error=4.03816e-10
+8dbc0a274dc7449f36fe1d5c02bda7ac806799210d98842f5d083c7f0e8e65b9  bloque.f64

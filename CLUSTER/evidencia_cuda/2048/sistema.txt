@@ -1,0 +1,2 @@
+LISTO
+gpu="NVIDIA GeForce GTX 1660 Ti" n=2048 seed=42 first_row=0 rows=1024 gpu_s=0.0901844 wall_s=4.23933 max_projection_error=1.09139e-11

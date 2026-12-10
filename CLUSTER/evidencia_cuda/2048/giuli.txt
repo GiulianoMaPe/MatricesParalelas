@@ -1,0 +1,2 @@
+LISTO
+gpu="NVIDIA GeForce GTX 1070" n=2048 seed=42 first_row=1024 rows=1024 gpu_s=0.0922991 wall_s=0.443636 max_projection_error=8.6402e-12

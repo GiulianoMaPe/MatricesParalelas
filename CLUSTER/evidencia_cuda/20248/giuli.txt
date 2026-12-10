@@ -1,0 +1,11 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+name, driver_version, memory.free [MiB], compute_cap
+NVIDIA GeForce GTX 1070, 582.78, 6157 MiB, 6.1
+gpu="NVIDIA GeForce GTX 1070" n=17 seed=42 first_row=8 rows=9 gpu_s=0.029143 wall_s=0.339295 max_projection_error=3.55271e-15
+Referencia CPU confirmada para 153 elementos
+gpu="NVIDIA GeForce GTX 1070" n=20248 seed=42 first_row=10124 rows=10124 gpu_s=62.084 wall_s=70.6873 max_projection_error=3.9654e-10
+c8435630292140e80f5acf9c17b227f4498838b3899b9fc2446b4119796a0c72  bloque.f64

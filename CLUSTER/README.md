@@ -2,6 +2,8 @@
 
 Este piloto compara el programa híbrido en Ubuntu WSL con el mismo programa repartido entre Ubuntu WSL y Omarchy. El [inventario de hardware](inventario_hardware.md) describe ambas máquinas.
 
+La [guía de CUDA](CUDA.md) incluye el ejecutable para dos GPU en WSL y los resultados de las pruebas de 20 248 × 20 248 y 2 048 × 2 048.
+
 ## Qué se reutiliza
 
 | Ubicación original | Uso en el piloto |
