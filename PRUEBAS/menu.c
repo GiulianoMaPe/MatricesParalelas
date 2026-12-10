@@ -43,6 +43,10 @@ static void clear_stdin(void) {
     while ((c = getchar()) != '\n' && c != EOF) { }
 }
 
+/* Tamaños de matriz predefinidos para elegir en el menú */
+static const int MATRIX_SIZES[] = {64, 128, 256, 512, 1024, 1536, 2048, 20248};
+static const int NUM_MATRIX_SIZES = sizeof(MATRIX_SIZES) / sizeof(MATRIX_SIZES[0]);
+
 /* Lee un entero positivo; devuelve 1 si tuvo exito. */
 static int read_positive_int(const char *prompt, int *out) {
     int v;
@@ -60,6 +64,38 @@ static int read_positive_int(const char *prompt, int *out) {
         }
         *out = v;
         return 1;
+    }
+}
+
+/* Muestra el menú de tamaños de matriz y devuelve el tamaño seleccionado */
+static int select_matrix_size(void) {
+    int opcion = 0;
+    for (;;) {
+        printf("\n========================================\n");
+        printf("   SELECCIONE TAMANO DE MATRIZ (N x N)\n");
+        printf("========================================\n");
+        for (int i = 0; i < NUM_MATRIX_SIZES; ++i) {
+            printf("%d. N = %d\n", i + 1, MATRIX_SIZES[i]);
+        }
+        printf("%d. Otro (ingresar manualmente)\n", NUM_MATRIX_SIZES + 1);
+        printf("----------------------------------------\n");
+        printf("Seleccione una opcion: ");
+        if (scanf("%d", &opcion) != 1) {
+            clear_stdin();
+            printf("Opcion invalida.\n");
+            continue;
+        }
+        clear_stdin();
+
+        if (opcion >= 1 && opcion <= NUM_MATRIX_SIZES) {
+            return MATRIX_SIZES[opcion - 1];
+        } else if (opcion == NUM_MATRIX_SIZES + 1) {
+            int n = 0;
+            read_positive_int("Ingrese tamano de la matriz N (NxN): ", &n);
+            return n;
+        } else {
+            printf("Opcion invalida. Elija entre 1 y %d.\n", NUM_MATRIX_SIZES + 1);
+        }
     }
 }
 
@@ -141,13 +177,13 @@ static int run_c(int n, int t) {
     return ok ? 0 : 1;
 }
 
-/* Ejecuta la multiplicacion en Go lanzando el binario externo ./matmul_go. */
+/* Ejecuta la multiplicacion en Go lanzando el binario externo. */
 static int run_go(int n, int t) {
-    const char *path = "./matmul_go";
+    const char *path = "./matmul_go.exe";
     if (access(path, X_OK) != 0) {
-        fprintf(stderr, "\nERROR: no se encontro el binario Go './matmul_go'.\n");
+        fprintf(stderr, "\nERROR: no se encontro el binario Go './matmul_go.exe'.\n");
         fprintf(stderr, "Compilalo primero con:\n");
-        fprintf(stderr, "    go build -o matmul_go matmul_go.go\n");
+        fprintf(stderr, "    go build -o matmul_go.exe matmul_go.go\n");
         return 1;
     }
 
@@ -176,6 +212,67 @@ static int run_go(int n, int t) {
     return 1;
 }
 
+/* Obtiene el número máximo de hilos disponibles (núcleos lógicos) */
+static int get_max_threads(void) {
+    int max_threads = omp_get_max_threads();
+    return max_threads > 0 ? max_threads : 1;
+}
+
+/* Ejecuta la prueba en Cluster (llama a script/ejecutable externo) */
+static int run_cluster(int n) {
+    int max_threads = get_max_threads();
+    printf("\n========================================\n");
+    printf("       EJECUTANDO PRUEBA CLUSTER\n");
+    printf("========================================\n");
+    printf("Tamano N: %d\n", n);
+    printf("Hilos (max): %d\n", max_threads);
+    printf("----------------------------------------\n");
+
+    /* Aquí se llamaría al script/ejecutable del cluster.
+     * Ejemplo: python3 CLUSTER/piloto_linux.py --size N ... */
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd),
+             "cd /d/Escritorio/Proyectos/MatricesParalelas && "
+             "python3 CLUSTER/piloto_linux.py --size %d --repetitions 3 --timeout 300 "
+             "--threads 2 --local-processes 6 --remote-processes 2 "
+             "/tmp/matrices-cluster/bin/c_paralelo CLUSTER/resultados_piloto_n%d.csv 2>&1",
+             n, n);
+
+    printf("Comando: %s\n", cmd);
+    int rc = system(cmd);
+
+    printf("========================================\n");
+    printf("Cluster finalizado (codigo: %d)\n", rc);
+    printf("========================================\n");
+    return rc;
+}
+
+/* Ejecuta la prueba en CUDA (llama a ejecutable externo) */
+static int run_cuda(int n) {
+    int max_threads = get_max_threads();  /* No usado directamente en CUDA, pero informativo */
+    printf("\n========================================\n");
+    printf("        EJECUTANDO PRUEBA CUDA\n");
+    printf("========================================\n");
+    printf("Tamano N: %d\n", n);
+    printf("----------------------------------------\n");
+
+    /* Aquí se llamaría al ejecutable CUDA.
+     * Ejemplo: ./CLUSTER/build/multiplicar_cuda N seed ... */
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd),
+             "cd /d/Escritorio/Proyectos/MatricesParalelas && "
+             "./CLUSTER/build/multiplicar_cuda %d 42 0 %d C_%dx%d_cuda.f64 2>&1",
+             n, n, n, n);
+
+    printf("Comando: %s\n", cmd);
+    int rc = system(cmd);
+
+    printf("========================================\n");
+    printf("CUDA finalizado (codigo: %d)\n", rc);
+    printf("========================================\n");
+    return rc;
+}
+
 int main(void) {
     int opcion = 0;
 
@@ -185,7 +282,9 @@ int main(void) {
         printf("========================================\n");
         printf("1. Ejecutar en C (OpenMP)\n");
         printf("2. Ejecutar en Go\n");
-        printf("3. Salir\n");
+        printf("3. Ejecutar en Cluster (hilos: max)\n");
+        printf("4. Ejecutar en CUDA (hilos: max)\n");
+        printf("5. Salir\n");
         printf("----------------------------------------\n");
         printf("Seleccione una opcion: ");
         if (scanf("%d", &opcion) != 1) {
@@ -195,28 +294,41 @@ int main(void) {
         }
         clear_stdin();
 
-        if (opcion == 3) {
+        if (opcion == 5) {
             printf("Saliendo...\n");
             break;
         }
-        if (opcion != 1 && opcion != 2) {
-            printf("Opcion invalida. Elija 1, 2 o 3.\n");
+        if (opcion < 1 || opcion > 4) {
+            printf("Opcion invalida. Elija entre 1 y 5.\n");
             continue;
         }
 
-        int n = 0, t = 0;
-        read_positive_int("Ingrese tamano de la matriz N (NxN): ", &n);
-        read_positive_int("Ingrese cantidad de hilos T: ", &t);
+        int n = select_matrix_size();
+        int t = 0;
+        int rc = 0;
 
-        printf("\nConfiguracion: lenguaje=%s, N=%d, T=%d\n",
-               opcion == 1 ? "C" : "Go", n, t);
+        if (opcion == 1 || opcion == 2) {
+            read_positive_int("Ingrese cantidad de hilos T: ", &t);
+            printf("\nConfiguracion: lenguaje=%s, N=%d, T=%d\n",
+                   opcion == 1 ? "C" : "Go", n, t);
+        } else if (opcion == 3) {
+            t = get_max_threads();
+            printf("\nConfiguracion: Cluster, N=%d, T=%d (max)\n", n, t);
+        } else if (opcion == 4) {
+            t = get_max_threads();
+            printf("\nConfiguracion: CUDA, N=%d\n", n);
+        }
+
         printf("Ejecutando una prueba...\n\n");
 
-        int rc;
         if (opcion == 1) {
             rc = run_c(n, t);
-        } else {
+        } else if (opcion == 2) {
             rc = run_go(n, t);
+        } else if (opcion == 3) {
+            rc = run_cluster(n);
+        } else if (opcion == 4) {
+            rc = run_cuda(n);
         }
 
         if (rc != 0) {
