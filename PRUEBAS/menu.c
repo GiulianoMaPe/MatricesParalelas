@@ -218,27 +218,48 @@ static int get_max_threads(void) {
     return max_threads > 0 ? max_threads : 1;
 }
 
-/* Ejecuta la prueba en Cluster (llama a script/ejecutable externo) */
+/* Ejecuta la prueba en Cluster (MPI distribuido via WSL) */
 static int run_cluster(int n) {
     int max_threads = get_max_threads();
     printf("\n========================================\n");
-    printf("       EJECUTANDO PRUEBA CLUSTER\n");
+    printf("       EJECUTANDO PRUEBA CLUSTER (MPI)\n");
     printf("========================================\n");
     printf("Tamano N: %d\n", n);
-    printf("Hilos (max): %d\n", max_threads);
+    printf("Hilos OpenMP por proceso: 2\n");
+    printf("Procesos locales: 6\n");
+    printf("Procesos remotos: 2\n");
     printf("----------------------------------------\n");
 
-    /* Aquí se llamaría al script/ejecutable del cluster.
-     * Ejemplo: python3 CLUSTER/piloto_linux.py --size N ... */
-    char cmd[512];
+    /* Variables de entorno para el cluster SSH */
+    setenv("CLUSTER_REMOTE_HOST", "26.156.102.200", 1);
+    setenv("CLUSTER_REMOTE_USER", "giuli", 1);
+    setenv("CLUSTER_LAN_CIDR", "26.156.102.0/24", 1);
+    setenv("CLUSTER_SSH_KEY", "/home/giuli/.ssh/id_ed25519_cluster", 1);
+    setenv("CLUSTER_KNOWN_HOSTS", "/home/giuli/.ssh/known_hosts_matrices_cluster", 1);
+    setenv("OMP_NUM_THREADS", "2", 1);
+    setenv("CLUSTER_LOCAL_PROCESSES", "6", 1);
+    setenv("CLUSTER_REMOTE_PROCESSES", "2", 1);
+
+    /* Llamada al piloto via WSL */
+    char cmd[1024];
     snprintf(cmd, sizeof(cmd),
-             "cd /d/Escritorio/Proyectos/MatricesParalelas && "
+             "wsl.exe -d Ubuntu-24.04 -- bash -c "
+             "\"cd /mnt/d/Escritorio/Proyectos/MatricesParalelas && "
+             "export CLUSTER_REMOTE_HOST=26.156.102.200 "
+             "CLUSTER_REMOTE_USER=giuli "
+             "CLUSTER_LAN_CIDR=26.156.102.0/24 "
+             "CLUSTER_SSH_KEY=/home/giuli/.ssh/id_ed25519_cluster "
+             "CLUSTER_KNOWN_HOSTS=/home/giuli/.ssh/known_hosts_matrices_cluster "
+             "OMP_NUM_THREADS=2 "
+             "CLUSTER_LOCAL_PROCESSES=6 "
+             "CLUSTER_REMOTE_PROCESSES=2 && "
              "python3 CLUSTER/piloto_linux.py --size %d --repetitions 3 --timeout 300 "
              "--threads 2 --local-processes 6 --remote-processes 2 "
-             "/tmp/matrices-cluster/bin/c_paralelo CLUSTER/resultados_piloto_n%d.csv 2>&1",
+             "/tmp/matrices-cluster/bin/c_paralelo CLUSTER/resultados_piloto_n%d.csv\" 2>&1",
              n, n);
 
-    printf("Comando: %s\n", cmd);
+    printf("Ejecutando cluster MPI distribuido...\n");
+    printf("(Esto puede tardar varios minutos)\n");
     int rc = system(cmd);
 
     printf("========================================\n");
@@ -247,24 +268,24 @@ static int run_cluster(int n) {
     return rc;
 }
 
-/* Ejecuta la prueba en CUDA (llama a ejecutable externo) */
+/* Ejecuta la prueba en CUDA (distribuido via WSL) */
 static int run_cuda(int n) {
-    int max_threads = get_max_threads();  /* No usado directamente en CUDA, pero informativo */
     printf("\n========================================\n");
-    printf("        EJECUTANDO PRUEBA CUDA\n");
+    printf("        EJECUTANDO PRUEBA CUDA (Cluster GPU)\n");
     printf("========================================\n");
     printf("Tamano N: %d\n", n);
     printf("----------------------------------------\n");
 
-    /* Aquí se llamaría al ejecutable CUDA.
-     * Ejemplo: ./CLUSTER/build/multiplicar_cuda N seed ... */
-    char cmd[512];
+    /* Llamada al script CUDA cluster via WSL */
+    char cmd[1024];
     snprintf(cmd, sizeof(cmd),
-             "cd /d/Escritorio/Proyectos/MatricesParalelas && "
-             "./CLUSTER/build/multiplicar_cuda %d 42 0 %d C_%dx%d_cuda.f64 2>&1",
-             n, n, n, n);
+             "wsl.exe -d Ubuntu-24.04 -- bash -c "
+             "\"cd /mnt/d/Escritorio/Proyectos/MatricesParalelas && "
+             "python3 CLUSTER/cuda_cluster.py %d --seed 42 --output-dir CLUSTER/salidas_cuda\" 2>&1",
+             n);
 
-    printf("Comando: %s\n", cmd);
+    printf("Ejecutando multiplicación CUDA distribuida...\n");
+    printf("(Esto puede tardar varios minutos, requiere 2 GPUs remotas)\n");
     int rc = system(cmd);
 
     printf("========================================\n");
