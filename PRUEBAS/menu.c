@@ -218,6 +218,54 @@ static int get_max_threads(void) {
     return max_threads > 0 ? max_threads : 1;
 }
 
+/* Prueba conectividad SSH a los nodos remotos */
+static int test_ssh_connectivity(void) {
+    printf("\n========================================\n");
+    printf("       PRUEBA DE CONECTIVIDAD SSH\n");
+    printf("========================================\n");
+    
+    const char *hosts[] = {
+        "giuli@26.156.102.200 -p 2222",
+        "sistema@26.107.24.235 -p 2222"
+    };
+    const int num_hosts = 2;
+    
+    for (int i = 0; i < num_hosts; i++) {
+        printf("\nProbando: ssh %s ...\n", hosts[i]);
+        
+        char cmd[512];
+        snprintf(cmd, sizeof(cmd),
+                 "wsl.exe -d Ubuntu-24.04 -- bash -c "
+                 "\"ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no %s 'echo OK'\" 2>&1",
+                 hosts[i]);
+        
+        int rc = system(cmd);
+        if (rc == 0) {
+            printf("✓ Conexión exitosa a %s\n", hosts[i]);
+        } else {
+            printf("✗ FALLO conexión a %s (codigo: %d)\n", hosts[i], rc);
+            printf("  Verifica:\n");
+            printf("  - Clave SSH en ~/.ssh/id_ed25519_cluster\n");
+            printf("  - known_hosts en ~/.ssh/known_hosts_matrices_cluster\n");
+            printf("  - Puerto 2222 abierto en firewall/router\n");
+            printf("  - Usuario correcto (giuli/sistema)\n");
+        }
+    }
+    
+    // También verifica claves locales
+    printf("\nVerificando claves SSH en WSL...\n");
+    char check_keys[512];
+    snprintf(check_keys, sizeof(check_keys),
+             "wsl.exe -d Ubuntu-24.04 -- bash -c "
+             "\"ls -la /home/giuli/.ssh/id_ed25519_cluster /home/giuli/.ssh/known_hosts_matrices_cluster 2>&1\"");
+    system(check_keys);
+    
+    printf("========================================\n");
+    printf("Presione Enter para continuar...");
+    clear_stdin();
+    return 0;
+}
+
 /* Ejecuta la prueba en Cluster (MPI distribuido via WSL) */
 static int run_cluster(int n) {
     int max_threads = get_max_threads();
@@ -305,7 +353,8 @@ int main(void) {
         printf("2. Ejecutar en Go\n");
         printf("3. Ejecutar en Cluster (hilos: max)\n");
         printf("4. Ejecutar en CUDA (hilos: max)\n");
-        printf("5. Salir\n");
+        printf("5. Probar conectividad SSH (cluster/CUDA)\n");
+        printf("6. Salir\n");
         printf("----------------------------------------\n");
         printf("Seleccione una opcion: ");
         if (scanf("%d", &opcion) != 1) {
@@ -315,41 +364,46 @@ int main(void) {
         }
         clear_stdin();
 
-        if (opcion == 5) {
+        if (opcion == 6) {
             printf("Saliendo...\n");
             break;
         }
-        if (opcion < 1 || opcion > 4) {
-            printf("Opcion invalida. Elija entre 1 y 5.\n");
+        if (opcion < 1 || opcion > 5) {
+            printf("Opcion invalida. Elija entre 1 y 6.\n");
             continue;
         }
 
-        int n = select_matrix_size();
-        int t = 0;
+        int n = 0, t = 0;
         int rc = 0;
 
-        if (opcion == 1 || opcion == 2) {
-            read_positive_int("Ingrese cantidad de hilos T: ", &t);
-            printf("\nConfiguracion: lenguaje=%s, N=%d, T=%d\n",
-                   opcion == 1 ? "C" : "Go", n, t);
-        } else if (opcion == 3) {
-            t = get_max_threads();
-            printf("\nConfiguracion: Cluster, N=%d, T=%d (max)\n", n, t);
-        } else if (opcion == 4) {
-            t = get_max_threads();
-            printf("\nConfiguracion: CUDA, N=%d\n", n);
-        }
+        if (opcion == 5) {
+            rc = test_ssh_connectivity();
+        } else {
+            n = select_matrix_size();
 
-        printf("Ejecutando una prueba...\n\n");
+            if (opcion == 1 || opcion == 2) {
+                read_positive_int("Ingrese cantidad de hilos T: ", &t);
+                printf("\nConfiguracion: lenguaje=%s, N=%d, T=%d\n",
+                       opcion == 1 ? "C" : "Go", n, t);
+            } else if (opcion == 3) {
+                t = get_max_threads();
+                printf("\nConfiguracion: Cluster, N=%d, T=%d (max)\n", n, t);
+            } else if (opcion == 4) {
+                t = get_max_threads();
+                printf("\nConfiguracion: CUDA, N=%d\n", n);
+            }
 
-        if (opcion == 1) {
-            rc = run_c(n, t);
-        } else if (opcion == 2) {
-            rc = run_go(n, t);
-        } else if (opcion == 3) {
-            rc = run_cluster(n);
-        } else if (opcion == 4) {
-            rc = run_cuda(n);
+            printf("Ejecutando una prueba...\n\n");
+
+            if (opcion == 1) {
+                rc = run_c(n, t);
+            } else if (opcion == 2) {
+                rc = run_go(n, t);
+            } else if (opcion == 3) {
+                rc = run_cluster(n);
+            } else if (opcion == 4) {
+                rc = run_cuda(n);
+            }
         }
 
         if (rc != 0) {
